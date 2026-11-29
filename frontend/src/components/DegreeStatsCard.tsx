@@ -1,8 +1,14 @@
-import { Badge, Button, Card, HStack, Link, Separator, SimpleGrid, Stack, Stat, Text } from "@chakra-ui/react";
+import { Badge, Box, Button, Card, Flex, HStack, Link, Separator, SimpleGrid, Stack, Stat, Text } from "@chakra-ui/react";
 import { memo } from "react";
 import { HiLocationMarker, HiPlus } from "react-icons/hi";
 import { slugify } from "@/lib/slug";
-import { formatCount, formatSisaanpaasyprosentti, getHakijapaine, getTier } from "@/lib/statistics";
+import {
+  formatCount,
+  formatSisaanpaasyprosentti,
+  getHakijapaine,
+  getPaineLevel,
+  PAINE_LEVELS,
+} from "@/lib/statistics";
 import type { StatisticsEntry } from "@/types.gen";
 
 interface DegreeStatsCardProps {
@@ -13,6 +19,39 @@ interface DegreeStatsCardProps {
   schoolLink?: boolean;
 }
 
+const PAINE_SEGMENTS = Array.from({ length: PAINE_LEVELS }, (_, i) => i + 1);
+
+// Brand green to red; mixing in oklch goes through yellow and orange instead of a muddy brown.
+const paineColor = (segment: number) =>
+  `color-mix(in oklch, var(--chakra-colors-brand), #D64535 ${Math.round(((segment - 1) / (PAINE_LEVELS - 1)) * 100)}%)`;
+
+/** level is 1–8, or 0 when the pressure can't be calculated. */
+function HakijapaineMeter({ level }: { level: number }) {
+  return (
+    <Stack gap={1} width="12rem">
+      <Text fontSize="xs" fontWeight="semibold">
+        Hakijapaine
+      </Text>
+      <HStack
+        aria-label={level ? `Hakijapaine ${level}/${PAINE_LEVELS}` : "Hakijapaine määrittämätön"}
+        gap="2px"
+        height={5}
+        overflow="hidden"
+        role="img"
+        rounded="sm"
+      >
+        {PAINE_SEGMENTS.map((segment) => (
+          <Box bg={segment <= level ? paineColor(segment) : "gray.300"} flex={1} height="100%" key={segment} />
+        ))}
+      </HStack>
+      <Flex color="fg.muted" fontSize="2xs" justify="space-between">
+        <Text as="span">Matala</Text>
+        <Text as="span">Korkea</Text>
+      </Flex>
+    </Stack>
+  );
+}
+
 function DegreeStatsCard({
   degree,
   isSelected,
@@ -21,7 +60,7 @@ function DegreeStatsCard({
   schoolLink = true,
 }: DegreeStatsCardProps) {
   const hakijapaine = getHakijapaine(degree);
-  const tier = hakijapaine != null ? getTier(hakijapaine) : null;
+  const paineLevel = hakijapaine != null ? getPaineLevel(hakijapaine) : 0;
 
   const stats = (
     <SimpleGrid columns={{ base: 2, md: 4 }}>
@@ -121,16 +160,7 @@ function DegreeStatsCard({
 
   const footer = (
     <HStack flexWrap="wrap" gap={2} justify="space-between">
-      <Badge
-        bg={tier?.bg}
-        color={tier?.color}
-        fontWeight="semibold"
-        height={6}
-        rounded="sm"
-        size={{ base: "sm", md: "md" }}
-      >
-        {tier ? `${tier.label} hakijapaine` : "Määrittämätön hakijapaine"}
-      </Badge>
+      <HakijapaineMeter level={paineLevel} />
       {onToggleCompare ? (
         <Button
           _hover={isSelected ? { bg: "accentFg", color: "bg" } : undefined}
