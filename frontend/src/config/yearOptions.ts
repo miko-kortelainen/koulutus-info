@@ -5,7 +5,7 @@ type RoundLabelId = YearOption | typeof import("@/generated/dataManifest").HAKIJ
 
 export function statisticsRoundLabel(round: RoundLabelId) {
   const [year, season] = round.split("_");
-  return `${season === "kevat" ? "Kevään" : "Syksyn"} yhteishaku ${year}`;
+  return `${season === "kevat" ? "Kevät" : "Syksy"}, ${year}`;
 }
 
 export function statisticsRoundShortLabel(round: RoundLabelId) {

@@ -8,8 +8,8 @@ const SORT_OPTIONS: { label: string; value: SortOption }[] = [
   { label: "Vähiten hakijoita", value: "least_popular" },
   { label: "Eniten ensisijaisia hakijoita", value: "most_first_choice" },
   { label: "Vähiten ensisijaisia hakijoita", value: "least_first_choice" },
-  { label: "Matalin hakijapaine", value: "lowest_pressure" },
   { label: "Korkein hakijapaine", value: "highest_pressure" },
+  { label: "Matalin hakijapaine", value: "lowest_pressure" },
   { label: "Korkein sisäänpääsyprosentti", value: "highest_acceptance_rate" },
   { label: "Matalin sisäänpääsyprosentti", value: "lowest_acceptance_rate" },
 ];
@@ -24,6 +24,7 @@ export default function SortControl({ value, onChange }: SortControlProps) {
     <OptionSelect
       ariaLabel="Järjestys"
       items={SORT_OPTIONS}
+      mobileContentMinWidth="17rem"
       onChange={onChange}
       placeholder="Valitse järjestys"
       size="sm"

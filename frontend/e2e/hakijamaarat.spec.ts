@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { TOINEN_ASTE_YEARS } from "@/config/toinenAsteYears";
 
 const pages = [
-  { path: "/hakijamaarat/korkeakoulut/", option: "Syksyn yhteishaku 2025", data: "hakijamaarat-2025-syksy.json" },
+  { path: "/hakijamaarat/korkeakoulut/", option: "Syksy, 2025", data: "hakijamaarat-2025-syksy.json" },
   {
     path: "/hakijamaarat/toinen-aste/",
     option: `Yhteishaku ${TOINEN_ASTE_YEARS[1]}`,

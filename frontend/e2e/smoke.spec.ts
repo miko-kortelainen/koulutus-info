@@ -686,7 +686,7 @@ test("/hakijamaarat: joint application switcher fetches different data", async (
   await page.getByRole("combobox", { name: "Yhteishaku" }).click();
   const [response] = await Promise.all([
     page.waitForResponse((r) => r.url().includes("hakijamaarat-2025-syksy.json")),
-    page.getByRole("option", { name: "Syksyn yhteishaku 2025" }).click(),
+    page.getByRole("option", { name: "Syksy, 2025" }).click(),
   ]);
   expect(response.status()).toBe(200);
   await expect(page.getByText("Hakijat").first()).toBeVisible({ timeout: 10000 });
@@ -723,7 +723,7 @@ test("/hakijamaarat: sorts results by acceptance rate", async ({ page }) => {
   await page.getByRole("combobox", { name: "Yhteishaku" }).click();
   await Promise.all([
     page.waitForResponse((r) => r.url().includes("hakijamaarat-2026-kevat.json")),
-    page.getByRole("option", { name: "Kevään yhteishaku 2026", exact: true }).click(),
+    page.getByRole("option", { name: "Kevät, 2026", exact: true }).click(),
   ]);
   const cards = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Vertaile", exact: true }) });
   await expect(cards.first()).toBeVisible({ timeout: 10000 });
@@ -770,7 +770,7 @@ test("/hakijamaarat: shows error alert when year fetch fails", async ({ page }) 
   await page.goto("/hakijamaarat/korkeakoulut/");
   await expect(page.getByText("Hakijat").first()).toBeVisible({ timeout: 10000 });
 
-  await selectOption(page, "Yhteishaku", "Syksyn yhteishaku 2025");
+  await selectOption(page, "Yhteishaku", "Syksy, 2025");
   await expect(page.getByText("Jotain meni vikaan, yritä uudelleen.")).toBeVisible({ timeout: 10000 });
 });
 
@@ -967,7 +967,7 @@ test("/vertaile: compares hakukohteet from different yhteishaku rounds", async (
     await page.getByRole("button", { name: "Vertaile", exact: true }).first().click();
     await expect(page.getByRole("button", { name: "Valittu ✓" })).toHaveCount(1, { timeout: 500 });
   }).toPass({ timeout: 10000 });
-  await selectOption(page, "Yhteishaku", "Syksyn yhteishaku 2025");
+  await selectOption(page, "Yhteishaku", "Syksy, 2025");
   await expect(page.getByRole("button", { name: "Vertaile", exact: true }).first()).toBeVisible();
   await page.getByRole("button", { name: "Vertaile", exact: true }).first().click();
   await page.getByRole("link", { name: "Vertaile" }).click();
@@ -987,11 +987,11 @@ test("/koulut: switches which yhteishaku hakijamäärät are shown", async ({ pa
   await page.setViewportSize({ width: 1280, height: 1200 });
   await page.goto("/koulut/");
   const aalto = page.getByRole("tabpanel").getByRole("link", { name: /^Aalto-yliopisto(\s|$)/ });
-  await expect(page.getByRole("combobox", { name: "Yhteishaku" })).toContainText("Kevään yhteishaku 2026");
+  await expect(page.getByRole("combobox", { name: "Yhteishaku" })).toContainText("Kevät, 2026");
   await expect(aalto.getByText(numberFormat.format(23476))).toBeVisible();
   await expect(aalto.getByText(numberFormat.format(9742))).toBeVisible();
 
-  await selectOption(page, "Yhteishaku", "Syksyn yhteishaku 2026");
+  await selectOption(page, "Yhteishaku", "Syksy, 2026");
 
   await expect(aalto).toHaveAccessibleName(/Hakijat – Ensisijaiset hakijat –/);
   await expect(aalto.getByText("alle 5")).toHaveCount(0);
@@ -1093,10 +1093,10 @@ test("/koulut/:slug: switches which yhteishaku hakijamäärät are shown", async
   await page.goto("/koulut/centria-ammattikorkeakoulu/");
   await selectTab(page, "Hakijamäärät");
 
-  await expect(page.getByRole("combobox", { name: "Yhteishaku" })).toContainText("Syksyn yhteishaku 2026");
+  await expect(page.getByRole("combobox", { name: "Yhteishaku" })).toContainText("Syksy, 2026");
   await expect(page.getByRole("tabpanel").getByText("Sosionomi (AMK), monimuotototeutus / Kokkola")).toBeVisible();
 
-  await selectOption(page, "Yhteishaku", "Kevään yhteishaku 2026");
+  await selectOption(page, "Yhteishaku", "Kevät, 2026");
 
   await expect(page.getByRole("tabpanel").getByText("Sosionomi (AMK), monimuotototeutus / Ylivieska")).toBeVisible();
   await expect(page.getByRole("tabpanel").getByText("Sosionomi (AMK), monimuotototeutus / Kokkola")).toHaveCount(0);
@@ -1413,7 +1413,7 @@ test("/trendit: shows a comparison loading error", async ({ page }) => {
   );
   await page.goto("/trendit/");
   await expect(page.getByText("Hakijaa").first()).toBeVisible({ timeout: 10000 });
-  await selectOption(page, "Vertailuyhteishaku", "Syksyn yhteishaku 2025");
+  await selectOption(page, "Vertailuyhteishaku", "Syksy, 2025");
   await expect(page.getByText("Vertailutietojen lataaminen epäonnistui.")).toBeVisible({ timeout: 15000 });
   await expect(page.getByText("uusi", { exact: true })).toHaveCount(0);
 });
@@ -1457,9 +1457,9 @@ test("/hakijaprofiili: selects a school, switches scopes, sorts, switches round 
   await page.getByRole("combobox", { name: "Yhteishaku" }).click();
   await Promise.all([
     page.waitForResponse((r) => r.url().includes("hakijaprofiili-2025-syksy.json")),
-    page.getByRole("option", { name: "Syksyn yhteishaku 2025", exact: true }).click(),
+    page.getByRole("option", { name: "Syksy, 2025", exact: true }).click(),
   ]);
-  await expectSelectedOption(page, "Yhteishaku", "Syksyn yhteishaku 2025");
+  await expectSelectedOption(page, "Yhteishaku", "Syksy, 2025");
   await page.getByRole("button", { name: "Estenomi (ylempi AMK)" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Estenomi (ylempi AMK)" })).toBeVisible();
 });
@@ -1471,7 +1471,7 @@ test("/hakijaprofiili: shows error alert when round fetch fails", async ({ page 
   await page.goto("/hakijaprofiili/");
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Hakijaprofiili" })).toBeVisible();
 
-  await selectOption(page, "Yhteishaku", "Syksyn yhteishaku 2025");
+  await selectOption(page, "Yhteishaku", "Syksy, 2025");
   await expect(page.getByText("Hakijaprofiilia ei voitu ladata. Yritä hetken kuluttua uudelleen.")).toBeVisible({
     timeout: 10000,
   });
