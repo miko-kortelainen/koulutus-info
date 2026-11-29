@@ -2,7 +2,6 @@ import { HStack, Link, Stack, Tabs } from "@chakra-ui/react";
 import { useState } from "react";
 import { HiOutlineChatAlt2, HiOutlineSparkles } from "react-icons/hi";
 import { useData } from "vike-react/useData";
-import BackLink from "@/components/BackLink";
 import Pagination from "@/components/Pagination";
 import SchoolCard from "@/components/SchoolCard";
 import { CURRENT_PROGRAMME_ROUND } from "@/config/programmeRounds";
@@ -94,7 +93,6 @@ export default function SchoolPage() {
         title={schoolName}
       />
       <PageContainer align="flex-start">
-        <BackLink href="/koulut/" />
         {subLinks}
         {tabs.length > 0 ? (
           <Tabs.Root defaultValue={tabs[0].value} size="sm" width="full">

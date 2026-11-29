@@ -1,6 +1,5 @@
 import { Heading, Stack } from "@chakra-ui/react";
 import { useData } from "vike-react/useData";
-import BackLink from "@/components/BackLink";
 import { LUKIO_KESKIARVOT_YEAR } from "@/config/lukioKeskiarvot";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
@@ -25,7 +24,6 @@ export default function LukioKuntaPage() {
         }
       />
       <PageContainer align="flex-start">
-        <BackLink href="/lukiot/kaupungit/" />
         <Stack as="ul" gap={6} listStyleType="none" width="full">
           {schools.map((school) => (
             <Stack as="li" gap={2} key={school.slug}>

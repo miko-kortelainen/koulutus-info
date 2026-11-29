@@ -32,12 +32,7 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
   3. Yksittäiset opas-artikkelit `/oppaat/<slug>/` ([src/pages/oppaat/components/GuideLayout.tsx](src/pages/oppaat/components/GuideLayout.tsx)) – kapea (`42rem`) lukuleveys, päivämäärä ja TL;DR-nosto.
 - Kaikilla muilla sivuilla — mukaan lukien tukisivut (`/oppaat/`, `/ukk/`, `/palaute/`, `/asenna/`, `/mediakortti/`, `/tietosuojaseloste/`) ja dynaamiset alasivut (`/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/koulut/@slug/opiskelijapalautteet/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`) — käytetään `PageIntro`-komponenttia.
 
-### 1.2 Alasivujen paluulinkki (`BackLink`)
-
-Kun käyttäjä on hierarkkisella alasivulla (esim. `/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/koulut/@slug/opiskelijapalautteet/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`):
-- Sijoita `<BackLink href="..." />` ([src/components/BackLink.tsx](src/components/BackLink.tsx)) ensimmäiseksi elementiksi `PageContainer`in sisälle.
-
-### 1.3 Sivutyypit (3 arkkityyppiä)
+### 1.2 Sivutyypit (3 arkkityyppiä)
 
 Valitse sivulle jokin näistä kolmesta asettelusta sen sijaan, että keksit uuden sijoittelun:
 
@@ -199,7 +194,7 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
   - Triggerin pystytäyte on `py={4}` ja avautuvan `Accordion.ItemBody`n alatäyte `pb={6}`.
 
 ### 5.6 Linkit ja painikkeet
-- **Toiminnalliset/navigoivat nostolinkit** (`BackLink`, korttien toimintolinkit, hakemistolinkit):
+- **Toiminnalliset/navigoivat nostolinkit** (korttien toimintolinkit, hakemistolinkit):
   - `textDecoration="underline"`, `textDecorationColor="fg.accent"`, `textDecorationStyle="dotted"`.
 - **Leipätekstin sisäiset linkit**:
   - `textDecoration="underline"` (ulkoisille linkeille aina `rel="noopener noreferrer" target="_blank"`).

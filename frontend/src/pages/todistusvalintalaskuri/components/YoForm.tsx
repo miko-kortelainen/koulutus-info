@@ -122,7 +122,7 @@ export default function YoForm({ errors, onChange, value }: YoFormProps) {
       ) : null}
       <Box>
         <Button
-          borderColor="fg.accent"
+          borderColor="brand"
           mt={2}
           onClick={addAine}
           size="xs"

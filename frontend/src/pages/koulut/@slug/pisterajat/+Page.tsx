@@ -2,7 +2,6 @@ import { Accordion, Box, Heading, Stack, Tag, Text } from "@chakra-ui/react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useData } from "vike-react/useData";
 import { usePageContext } from "vike-react/usePageContext";
-import BackLink from "@/components/BackLink";
 import CutoffCard from "@/components/CutoffCard";
 import OptionSelect from "@/components/OptionSelect";
 import PistelaskuriCta from "@/components/PistelaskuriCta";
@@ -133,7 +132,6 @@ export default function CutoffPage() {
         title={`${schoolName} pisterajat ${cutoffRoundYear(activeRound)}`}
       />
       <PageContainer align="flex-start">
-        <BackLink href="../" />
         <PistelaskuriCta />
         <Stack align="flex-start" gap={4} width="full" zIndex={10}>
           <SearchInput onChange={setSearchTerm} placeholder="Hae toteutusta" value={searchTerm} />
