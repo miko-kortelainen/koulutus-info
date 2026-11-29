@@ -1,6 +1,8 @@
-import { Box, Heading, HStack, Link, Stack, Table, Text } from "@chakra-ui/react";
+import { Box, Heading, HStack, Link, SimpleGrid, Stack, Table, Text } from "@chakra-ui/react";
 import type { MDXComponents, MDXProps } from "mdx/types.js";
 import type { ComponentProps, ComponentType, ReactNode } from "react";
+import QuickLinkCard from "@/components/quickLinks/QuickLinkCard";
+import { quickLinkSections } from "@/components/quickLinks/quickLinks";
 import PageContainer from "@/layout/PageContainer";
 import { slugify } from "@/lib/slug";
 import GuideAccordion from "@/pages/oppaat/components/GuideAccordion";
@@ -17,23 +19,10 @@ interface GuideHeading {
   label: string;
 }
 
-const defaultRelated = [
-  {
-    href: "/todistusvalintalaskuri/",
-    label: "Pistelaskuri",
-    description: "Arvioi yhteishaun pistemääräsi omilla arvosanoillasi.",
-  },
-  {
-    href: "/pisterajat/",
-    label: "Pisterajat",
-    description: "Selaa korkeakoulujen pisterajoja eri hakukierroksilta.",
-  },
-  {
-    href: "/hakijamaarat/korkeakoulut/",
-    label: "Hakijamäärät",
-    description: "Katso hakijamäärät ja hakupaine koulutuksittain.",
-  },
-];
+// The same entries as the quick links, so labels, descriptions and icons stay in sync.
+const defaultRelated = ["/todistusvalintalaskuri/", "/pisterajat/", "/hakijamaarat/korkeakoulut/"].flatMap((href) =>
+  quickLinkSections.flatMap((section) => section.links.filter((link) => link.href === href)),
+);
 
 export function getGuideHeadings(source: string): GuideHeading[] {
   const headings: GuideHeading[] = [];
@@ -242,41 +231,11 @@ export default function GuideLayout({ slug, Content, source }: GuideLayoutProps)
           <Heading as="h2" size="md">
             Jatka seuraavaksi
           </Heading>
-          <Stack direction={{ base: "column", md: "row" }} gap={3}>
-            {defaultRelated.map((item, index) => {
-              const primary = index === 0;
-              return (
-                <Link
-                  _hover={
-                    primary
-                      ? { textDecoration: "none", transform: "translateY(-2px)" }
-                      : { borderColor: "fg.accent", textDecoration: "none" }
-                  }
-                  bg={primary ? "accent" : undefined}
-                  borderColor={primary ? "accent" : "border"}
-                  borderRadius="lg"
-                  borderWidth="1px"
-                  color={primary ? "onAccent" : undefined}
-                  display="block"
-                  flex={1}
-                  href={item.href}
-                  key={item.href}
-                  p={4}
-                  transition={primary ? "transform 0.15s ease" : undefined}
-                >
-                  <Text fontWeight="semibold">
-                    {item.label}{" "}
-                    <Text as="span" color={primary ? undefined : "fg.accent"}>
-                      →
-                    </Text>
-                  </Text>
-                  <Text color={primary ? "onAccent" : "fg.muted"} fontSize="sm" mt={1}>
-                    {item.description}
-                  </Text>
-                </Link>
-              );
-            })}
-          </Stack>
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap={6}>
+            {defaultRelated.map((item) => (
+              <QuickLinkCard {...item} key={item.href} />
+            ))}
+          </SimpleGrid>
         </Stack>
 
         {!!meta.sources?.length && (

@@ -26,7 +26,7 @@ export default function HeroButtons() {
           transitionProperty="transform, background-color, color"
           transitionTimingFunction="ease-out"
           variant="solid"
-          width={{ base: "auto", md: "100%" }}
+          width="100%"
         >
           <a
             aria-busy={isPending || undefined}

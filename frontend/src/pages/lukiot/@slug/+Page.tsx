@@ -1,3 +1,4 @@
+import { Link } from "@chakra-ui/react";
 import { useData } from "vike-react/useData";
 import { LUKIO_KESKIARVOT_YEAR } from "@/config/lukioKeskiarvot";
 import PageContainer from "@/layout/PageContainer";
@@ -21,6 +22,15 @@ export default function LukioSchoolPage() {
         title={`${schoolName} keskiarvot ${LUKIO_KESKIARVOT_YEAR}`}
       />
       <PageContainer align="flex-start">
+        <Link
+          fontSize="sm"
+          href="/lukiot/"
+          textDecoration="underline"
+          textDecorationColor="fg.accent"
+          textDecorationStyle="dotted"
+        >
+          Katso muiden lukioiden keskiarvorajat
+        </Link>
         <LukioSchoolCard entries={entries} koulu={schoolName} />
       </PageContainer>
     </>

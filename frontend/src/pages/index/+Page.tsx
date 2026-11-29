@@ -73,9 +73,11 @@ export default function LandingPage() {
         zIndex={1}
       >
         <Stack align="center" gap={8} textAlign="center">
-          <LandingHeadline />
-
-          <HeroButtons />
+          {/* On mobile the wrapper shrinks to the headline's width, so the hero button matches it. */}
+          <Stack align="center" gap={8} width={{ base: "fit-content", md: "100%" }}>
+            <LandingHeadline />
+            <HeroButtons />
+          </Stack>
         </Stack>
       </Box>
     </Box>
