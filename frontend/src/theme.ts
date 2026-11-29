@@ -58,7 +58,7 @@ const config = defineConfig({
       colors: {
         bg: {
           DEFAULT: { value: PALETTE.bg },
-          panel: { value: PALETTE.surfaceMuted },
+          panel: { value: `color-mix(in srgb, ${PALETTE.surfaceMuted} 50%, ${PALETTE.bg})` },
           muted: { value: PALETTE.surfaceMuted },
         },
         text: { value: PALETTE.text },

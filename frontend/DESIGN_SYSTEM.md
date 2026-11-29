@@ -132,7 +132,8 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 | Korostettu täyttöpinta (`accent`) | `DARK_GREEN` |
 | Teksti ja ikonit täyttöpinnalla (`onAccent`) | `LIME` |
 | Reunat | `DARK_GREEN` läpikuultavana; `fg.accent`-reunat `#1A1A1A` |
-| Korttien ja vaimeiden pintojen tausta (`bg.panel`, `bg.muted`) | Neutraali vaaleanharmaa |
+| Korttien tausta (`bg.panel`) | Hyvin vaalea harmaa |
+| Vaimeiden pintojen tausta (`bg.muted`) | Neutraali vaaleanharmaa |
 
 - Täytetyt painikkeet ovat `#7DB35B`-taustalla `#1A1A1A`-tekstillä (`brand`, `brand.fg`). `PageIntro`n tausta on `#7DB35B` ja teksti `#1A1A1A`.
 - Älä käytä `LIME`ä tekstin tai ikonin värinä vaalealla taustalla, koska kontrasti ei riitä. 
@@ -143,7 +144,8 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 | Semanttinen token | Käyttötarkoitus |
 | --- | --- |
 | `bg` | Sivun oletustausta. |
-| `bg.muted` / `bg.panel` | Neutraali vaimea pinta: korttien tausta, pudotusvalikot, taulukon otsikkorivi, mittaripalkin tausta (`BAR_TRACK`), `Callout`-laatikko, valitun välilehden indikaattori (`Tabs.Indicator`). |
+| `bg.panel` | Korttien ja muiden paneelipintojen hyvin vaalea harmaa tausta. |
+| `bg.muted` | Neutraali vaimea pinta: taulukon otsikkorivi, mittaripalkin tausta (`BAR_TRACK`), `Callout`-laatikko, valitun välilehden indikaattori (`Tabs.Indicator`). |
 | `fg` (tai `text`) | Ensisijainen tekstiväri. |
 | `fg.muted` | Toissijainen teksti, aputekstit, kuvaukset, lähteet ja otsikot (`Stat.Label`, `Field.Label`). |
 | `fg.accent` | Korostusteksti, linkkien korostus, aktiiviset ikonit ja korostetut tilastoluvut (täyttää ≥ 4.5:1 kontrastin taustaa vasten). |
@@ -184,6 +186,8 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 - Käytä `<Tabs.Root size="sm">`.
 - `Tabs.List` sisältää aina kuvaavan `aria-label`-attribuutin ja `<Tabs.Indicator bg="bg.muted" />`-elementin.
 - `Tabs.Trigger`-vakiointi: `flex={1}`, `fontWeight="semibold"`, `justifyContent="center"`, `letterSpacing="wide"`.
+
+- **Pikalinkit** (`QuickLinkCard`): tausta `bg.panel`, reunaviiva `brand` (`borderColor="brand"`). Ei varjoa eikä liukuväriä.
 
 ### 5.5 Kortit (`Card.Root`) ja Haitarit (`Accordion.Root`)
 - **Sisältökortit** (`SchoolCard`, `DegreeStatsCard`, `CutoffCard`, `TrendCard`):
