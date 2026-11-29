@@ -18,7 +18,18 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <Box as="footer" borderColor="border" borderTopWidth="1px" minH="8rem" mt={12} p={4}>
+    <Box
+      as="footer"
+      borderColor="border"
+      borderTopWidth="1px"
+      // Same width as the page column, so the top border stays out of the gutters.
+      maxW="63rem"
+      minH="8rem"
+      mt={12}
+      mx="auto"
+      p={4}
+      width="100%"
+    >
       <Flex direction="column" gap={6} margin="0 auto" maxW="60rem">
         <VStack align="flex-start" gap={0}>
           <HStack gap={2}>

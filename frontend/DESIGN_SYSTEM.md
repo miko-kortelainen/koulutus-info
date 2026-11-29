@@ -26,7 +26,7 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
 
 - **`PageIntro` sisältää sivun ainoan `h1`-otsikon.** Sekä `title` että `description` ovat pakollisia propseja. Sivun sisällössä osiot alkavat aina `h2`-tasolta.
 - **`PageIntro`n väritys:** yksivärinen vihreä tausta (`bg="brand"`), aaltoilevat ylä- ja alareunat (CSS-maski) ja lähes musta teksti (`color="brand.fg"`).
-- **`PageIntro`n leveys:** mobiilissa koko näytön levyinen. `md`-koosta alkaen tausta on keskitetty ja yhtä leveä kuin `PageContainer`in sisältö (enintään `60rem`).
+- **`PageIntro`n leveys:** tausta täyttää koko `63rem`in sisältöpalstan reunasta reunaan ja kapeammilla näytöillä koko näytön. Teksti on samalla linjalla `PageContainer`in sisällön kanssa.
 - **Poikkeukset, joilla ei ole `PageIntro`-komponenttia:**
   1. Etusivu `/` ([src/pages/index/+Page.tsx](src/pages/index/+Page.tsx)) – käyttää koko näkymän Hero-osiota.
   2. Virhesivu (`404` / virhe, [src/pages/_error/+Page.tsx](src/pages/_error/+Page.tsx)) – keskitetty tilanäkymä.
@@ -88,6 +88,8 @@ Käyttökohteet: `/pisterajat/`, `/oppaat/`, `/ukk/`, `/palaute/`, `/tietosuojas
 | **Haitarilista (`Accordion`)** | `gap={3}` | `0.75rem` (`12px`) | Erillisten haitaririvien väli, kun haitari toimii korttimaisena listana. |
 | **Otsikko + kappale / lista** | `gap={2}` | `0.5rem` (`8px`) | Osion `h2`-otsikon ja sitä seuraavan tekstin tai listan väli tiiviissä osioissa. |
 | **Label + arvo / otsikko + alaotsikko** | `gap={1}` | `0.25rem` (`4px`) | Kentän otsikko (`Field.Label`) ja kenttä, tai otsikko ja sen välitön selite. |
+
+**Sivun reunat (työpöytä):** muilla sivuilla kuin etusivulla `lg`-koosta alkaen `63rem`in sisältöpalstan ulkopuoliset reunat ovat brändiväriset (`brand`). Myös `Header`in sisältö sekä `Footer` yläreunaviivoineen rajataan palstaan. Toteutus: [src/pages/+Layout.tsx](src/pages/+Layout.tsx).
 
 ---
 

@@ -25,10 +25,11 @@ const links = [
 /** Locked bar height so page gradients can pull up under the transparent nav. */
 export const HEADER_HEIGHT = "3.5rem";
 
-export default function Header() {
+export default function Header({ columned = false }: { columned?: boolean }) {
   return (
     <Box as="header" bg="transparent" height={HEADER_HEIGHT} position="relative" zIndex={1}>
-      <HStack gap={2} height="100%" justifyContent="space-between" px={2}>
+      {/* Kept inside the page column: the brand-colored ".app" would disappear on the brand-colored gutters. */}
+      <HStack gap={2} height="100%" justifyContent="space-between" maxW={columned ? "63rem" : undefined} mx="auto" px={2}>
         <Link
           _hover={{ textDecoration: "none" }}
           alignItems="center"

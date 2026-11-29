@@ -35,12 +35,13 @@ export default function PageIntro({ title, description }: PageIntroProps) {
       justifyContent="center"
       mb={{ base: 6, md: 10 }}
       minH={{ base: "184px", md: "192px" }}
-      // On desktop the background is as wide as PageContainer's content, keeping the same side gutters.
-      mx={{ md: "auto" }}
+      // The background spans the whole 63rem page column; px lines the text up with PageContainer's content.
+      maxW="63rem"
+      mx="auto"
       pb={{ base: 8, md: 0 }}
       pt={{ base: 8, md: 0 }}
       px={{ base: 4, md: 6 }}
-      width={{ base: "100%", md: "min(60rem, calc(100% - 3rem))" }}
+      width="100%"
     >
       <Stack alignItems="start" gap={1} width="100%">
         <Heading
