@@ -104,12 +104,12 @@ function DegreeStatsCard({
           href={`/koulut/${slugify(degree.korkeakoulu ?? "")}/`}
           textDecor="none"
         >
-          <Badge bg="accent" color="onAccent" size="sm">
+          <Badge bg="brand" color="brand.fg" size="sm">
             <HiLocationMarker aria-hidden="true" /> {degree.korkeakoulu}
           </Badge>
         </Link>
       ) : (
-        <Badge alignSelf="flex-start" bg="accent" color="onAccent" size="sm">
+        <Badge alignSelf="flex-start" bg="brand" color="brand.fg" size="sm">
           <HiLocationMarker aria-hidden="true" /> {degree.korkeakoulu}
         </Badge>
       )}
@@ -134,9 +134,9 @@ function DegreeStatsCard({
       {onToggleCompare ? (
         <Button
           _hover={isSelected ? { bg: "accentFg", color: "bg" } : undefined}
-          bg={isSelected ? "cta.bg" : undefined}
+          bg={isSelected ? "brand" : undefined}
           borderColor="accent"
-          color={isSelected ? "cta.fg" : "fg.accent"}
+          color={isSelected ? "brand.fg" : "fg.accent"}
           disabled={!isSelected && selectionFull}
           height={6}
           onClick={() => onToggleCompare(degree)}

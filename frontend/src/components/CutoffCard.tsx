@@ -79,7 +79,7 @@ export default function CutoffCard({
                 href={`/koulut/${slugify(schoolName)}/`}
                 textDecor="none"
               >
-                <Badge bg="accent" color="onAccent" size="sm">
+                <Badge bg="brand" color="brand.fg" size="sm">
                   <HiLocationMarker aria-hidden="true" /> {schoolName}
                 </Badge>
               </Link>

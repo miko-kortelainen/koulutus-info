@@ -1,12 +1,13 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 
 // ─── TWEAK THESE TO TRY DIFFERENT PALETTES ───────────────────────────────────
-// Light theme only: two brand colors plus tints. Use plain values (not { base }) so they
+// Light theme only: the brand green plus supporting colors. Use plain values (not { base }) so they
 // replace Chakra's light/dark defaults instead of merging under them.
 export const LIME = "#b5e45e";
 export const DARK_GREEN = "#0c2e16";
 
 const TEXT = "#1A1A1A";
+const BRAND = "#7DB35B";
 
 const PALETTE = {
   bg: "oklch(0.997 0.004 197.089)", // white page/card bg
@@ -81,12 +82,11 @@ const config = defineConfig({
         gray: {
           fg: { value: "{colors.text}" },
         },
-        // Filled buttons: PageIntro green with near-black text.
-        cta: {
-          bg: { value: "#7DB35B" },
+        // Brand surfaces (PageIntro, CTA buttons, school badges) with near-black text; also the wordmark's ".app".
+        brand: {
+          DEFAULT: { value: BRAND },
           fg: { value: TEXT },
         },
-        wordmarkAccent: { value: "#7DB35B" },
         // Chart/status fills — ≥3:1 vs page bg.
         viz: {
           field: { value: DARK_GREEN },

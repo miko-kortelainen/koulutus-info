@@ -47,8 +47,9 @@ export default function CompareBar({ selected, onRemove }: CompareBarProps) {
             <Button
               _hover={{ bg: "accentFg", color: "bg" }}
               asChild={!!compareHref}
-              bg="cta.bg"
-              color="cta.fg"
+              bg="brand"
+              boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
+              color="brand.fg"
               disabled={!compareHref}
               size={{ base: "xs", md: "sm" }}
               variant="solid"

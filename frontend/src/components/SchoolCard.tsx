@@ -24,8 +24,8 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
   const schoolBadge = (
     <Badge
       asChild
-      bg="accent"
-      color="onAccent"
+      bg="brand"
+      color="brand.fg"
       fontWeight="semibold"
       letterSpacing="wide"
       mb={2}

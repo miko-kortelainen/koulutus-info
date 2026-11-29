@@ -20,8 +20,8 @@ export default function PageIntro({ title, description }: PageIntroProps) {
     <Flex
       alignItems="center"
       as="header"
-      bg="#7DB35B"
-      color="#1A1A1A"
+      bg="brand"
+      color="brand.fg"
       css={{ mask: WAVY_MASK, WebkitMask: WAVY_MASK }}
       justifyContent="center"
       mb={{ base: 6, md: 10 }}
@@ -41,7 +41,7 @@ export default function PageIntro({ title, description }: PageIntroProps) {
           {title}
         </Heading>
         <Text
-          color="#1A1A1A"
+          color="brand.fg"
           fontSize={{ base: "14px", md: "18px" }}
           lineHeight={{ base: "20px", md: "25px" }}
           textWrap="pretty"
