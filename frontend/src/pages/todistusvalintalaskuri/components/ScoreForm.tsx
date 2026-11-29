@@ -221,10 +221,7 @@ function ScoreForm({ applied, onModeChange, onSubmit, round }: ScoreFormProps) {
           </Tabs.Content>
           <Box display="flex" justifyContent="flex-end">
             <Button
-              _hover={{ bg: "accentFg", color: "bg" }}
-              bg="brand"
-              boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
-              color="brand.fg"
+              layerStyle="primaryCta"
               loading={isCalculating}
               mt={6}
               size="md"

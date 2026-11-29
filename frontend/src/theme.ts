@@ -48,6 +48,16 @@ const config = defineConfig({
     },
   },
   theme: {
+    layerStyles: {
+      primaryCta: {
+        value: {
+          bg: "brand",
+          color: "brand.fg",
+          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2)",
+          _hover: { bg: "accentFg", color: "bg" },
+        },
+      },
+    },
     tokens: {
       fonts: {
         heading: { value: "'Google Sans Flex', sans-serif" },

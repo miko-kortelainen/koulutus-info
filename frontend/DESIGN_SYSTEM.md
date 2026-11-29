@@ -202,7 +202,7 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 - **Leipätekstin sisäiset linkit**:
   - `textDecoration="underline"` (ulkoisille linkeille aina `rel="noopener noreferrer" target="_blank"`).
 - **Ensisijainen CTA-painike** (esim. `PistelaskuriCta`, lomakkeen lähetys):
-  - `bg="brand"`, `color="brand.fg"`, `boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"`, `_hover={{ bg: "accentFg", color: "bg" }}`, `size="sm"`.
+  - `layerStyle="primaryCta"` määrittää taustan, tekstivärin, varjon ja hover-tilan. Valitse koko käyttökohteen mukaan.
 
 ### 5.7 Sivutus (`Pagination`)
 - Käytä aina `@/components/Pagination` ([src/components/Pagination.tsx](src/components/Pagination.tsx)) tuloslistan alapuolella.

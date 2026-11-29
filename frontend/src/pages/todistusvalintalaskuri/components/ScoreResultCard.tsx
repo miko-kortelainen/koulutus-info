@@ -32,7 +32,7 @@ const scoreFormatter = new Intl.NumberFormat("fi-FI", {
 function QualificationBadge({ kynnysehtoPassed, scorePasses }: { kynnysehtoPassed?: boolean; scorePasses: boolean }) {
   if (scorePasses && kynnysehtoPassed !== false) {
     return (
-      <Badge alignSelf="flex-start" bg="accent" color="onAccent" flexShrink={0} size="sm">
+      <Badge alignSelf="flex-start" bg="brand" color="brand.fg" flexShrink={0} size="sm">
         Pisteet riittävät
       </Badge>
     );

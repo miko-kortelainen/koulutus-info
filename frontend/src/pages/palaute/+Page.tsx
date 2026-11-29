@@ -47,16 +47,7 @@ export default function PalautePage() {
           value={message}
         />
 
-        <Button
-          _hover={{ bg: "accentFg", color: "bg" }}
-          alignSelf="flex-end"
-          bg="brand"
-          boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
-          color="brand.fg"
-          loading={status === "sending"}
-          size="sm"
-          type="submit"
-        >
+        <Button alignSelf="flex-end" layerStyle="primaryCta" loading={status === "sending"} size="sm" type="submit">
           Lähetä
         </Button>
 

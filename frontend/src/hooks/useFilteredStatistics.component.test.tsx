@@ -206,6 +206,25 @@ test.each<[SortOption, string[]]>([
   expect(ids(statistics)).toEqual(originalOrder);
 });
 
+test.each<[SortOption, string[]]>([
+  ["highest_pressure", ["beta", "gamma", "alpha", "no-places", "masked"]],
+  ["lowest_pressure", ["alpha", "gamma", "beta", "no-places", "masked"]],
+])("sorts by exact pressure with %s and keeps unknown values last", (sortOrder, expected) => {
+  const rows = [
+    { ...statistics[0], kooditHakukohde: "no-places", aloituspaikatLkm: 0 },
+    ...statistics,
+    { ...statistics[0], kooditHakukohde: "masked", ensisijaisetHakijatLkm: 4 },
+  ];
+  const originalOrder = ids(rows);
+  const empty = new Set<string>();
+  const { result } = renderHook(() =>
+    useFilteredStatistics(rows, "", sortOrder, empty, empty, empty, empty, empty, empty),
+  );
+
+  expect(ids(result.current)).toEqual(expected);
+  expect(ids(rows)).toEqual(originalOrder);
+});
+
 test.each<SortOption>([
   "highest_acceptance_rate",
   "lowest_acceptance_rate",

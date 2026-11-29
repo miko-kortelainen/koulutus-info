@@ -24,7 +24,7 @@ export default function SortControl({ value, onChange }: SortControlProps) {
     <OptionSelect
       ariaLabel="Järjestys"
       items={SORT_OPTIONS}
-      mobileContentMinWidth="17rem"
+      mobileContentMinWidth="min(17rem, calc(100vw - 2rem))"
       onChange={onChange}
       placeholder="Valitse järjestys"
       size="sm"

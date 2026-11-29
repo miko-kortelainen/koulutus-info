@@ -45,12 +45,9 @@ export default function CompareBar({ selected, onRemove }: CompareBarProps) {
             </HStack>
             <ActionBar.Separator />
             <Button
-              _hover={{ bg: "accentFg", color: "bg" }}
               asChild={!!compareHref}
-              bg="brand"
-              boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
-              color="brand.fg"
               disabled={!compareHref}
+              layerStyle="primaryCta"
               size={{ base: "xs", md: "sm" }}
               variant="solid"
             >
