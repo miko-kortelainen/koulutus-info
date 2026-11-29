@@ -1,8 +1,23 @@
 import { Flex, Heading, Stack, Text } from "@chakra-ui/react";
 import type { ReactNode } from "react";
 
-import { HEADER_HEIGHT } from "@/layout/Header";
-import { COLORS } from "@/theme";
+const TOP = "M0 10C30 10 50 0 90 0S170 16 230 16S300 4 340 4S450 10 480 10V16H0Z";
+const BOTTOM = "M0 6C40 6 90 16 150 16S210 2 260 2S350 12 390 12S450 6 480 6V0H0Z";
+
+/** CSS mask with wavy top and bottom edges. The wave tile is stretched to tileWidth x waveHeight px and repeated sideways. */
+function wavyMask(tileWidth: number, waveHeight: number) {
+  const size = `${tileWidth}px ${waveHeight}px`;
+  const wave = (path: string) =>
+    `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${tileWidth}' height='${waveHeight}' viewBox='0 0 480 16' preserveAspectRatio='none'%3E%3Cpath d='${path}'/%3E%3C/svg%3E")`;
+  return [
+    `${wave(TOP)} top left / ${size} repeat-x`,
+    // The solid middle layer overlaps each wave by 1px to hide seams.
+    `linear-gradient(#000, #000) center / 100% calc(100% - ${2 * waveHeight - 2}px) no-repeat`,
+    `${wave(BOTTOM)} bottom left / ${size} repeat-x`,
+  ].join(", ");
+}
+
+const WAVY_MASK = wavyMask(480, 16);
 
 interface PageIntroProps {
   title: ReactNode;
@@ -14,16 +29,21 @@ export default function PageIntro({ title, description }: PageIntroProps) {
     <Flex
       alignItems="center"
       as="header"
-      backgroundImage={`linear-gradient(to top, color-mix(in srgb, ${COLORS.accent} 16%, ${COLORS.bg}), ${COLORS.bg})`}
+      bg="brand"
+      color="brand.fg"
+      css={{ mask: WAVY_MASK, WebkitMask: WAVY_MASK }}
       justifyContent="center"
       mb={{ base: 6, md: 10 }}
-      minH={{ base: `calc(184px + ${HEADER_HEIGHT})`, md: `calc(192px + ${HEADER_HEIGHT})` }}
-      mt={`calc(-1 * ${HEADER_HEIGHT})`}
+      minH={{ base: "184px", md: "192px" }}
+      // The background spans the whole 63rem page column; px lines the text up with PageContainer's content.
+      maxW="63rem"
+      mx="auto"
       pb={{ base: 8, md: 0 }}
-      pt={{ base: `calc(${HEADER_HEIGHT} + 2rem)`, md: HEADER_HEIGHT }}
+      pt={{ base: 8, md: 0 }}
       px={{ base: 4, md: 6 }}
+      width="100%"
     >
-      <Stack alignItems="start" gap={1} width={{ base: "100%", md: "60rem" }}>
+      <Stack alignItems="start" gap={1} width="100%">
         <Heading
           as="h1"
           fontSize={{ base: "24px", md: "36px" }}
@@ -33,7 +53,13 @@ export default function PageIntro({ title, description }: PageIntroProps) {
         >
           {title}
         </Heading>
-        <Text color="fg.muted" fontSize={{ base: "14px", md: "18px" }} lineHeight="27px" textWrap="pretty" width="100%">
+        <Text
+          color="brand.fg"
+          fontSize={{ base: "14px", md: "18px" }}
+          lineHeight={{ base: "20px", md: "25px" }}
+          textWrap="pretty"
+          width="100%"
+        >
           {description}
         </Text>
       </Stack>

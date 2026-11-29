@@ -96,8 +96,8 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000041975",
         "toteutusNimi": {
-          "fi": "Design, Bachelor and Master of Arts (Art and Design) (3 + 2 yrs)",
-          "en": "Bachelor’s Degree Programme in Design, Bachelor and Master of Arts (Art and Design) (3+2 years)"
+          "fi": "Design, Bachelor and Master of Arts (Art and Design) (3 + 2 years)",
+          "en": "Design, Bachelor and Master of Arts (Art and Design) (3 + 2 years)"
         },
         "oppilaitosNimi": {
           "fi": "Lapin yliopisto",
@@ -1513,7 +1513,7 @@
         "toteutusOid": "1.2.246.562.17.00000000000000010051",
         "toteutusNimi": {
           "fi": "Klassisen musiikin lauluopinnot, musiikin kandidaatti ja maisteri (3 v + 2,5 v)",
-          "sv": "Vokalstudier i klassisk musik, musikkandidat och musikmagister (3 år + 2,5 år)",
+          "sv": "Sångstudier i klassisk musik, musikkandidat och musikmagister (3 år + 2,5 år)",
           "en": "Classical Music Performance / Voice, Bachelor and Master of Music (3 yr + 2.5 yr)"
         },
         "oppilaitosNimi": {
@@ -1543,7 +1543,7 @@
         "toteutusOid": "1.2.246.562.17.00000000000000010050",
         "toteutusNimi": {
           "fi": "Klassisen musiikin lauluopinnot, musiikin maisteri (2,5 v)",
-          "sv": "Vokalstudier i klassisk musik, musikmagister (2,5 år)",
+          "sv": "Sångstudier i klassisk musik, musikmagister (2,5 år)",
           "en": "Classical Music Performance / Voice, Master of Music (2.5 yr)"
         },
         "oppilaitosNimi": {
@@ -2849,23 +2849,6 @@
         ]
       },
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000026366",
-        "toteutusNimi": {
-          "en": "Bachelor of Health Care, Nursing, KAMK"
-        },
-        "oppilaitosNimi": {
-          "fi": "Kajaanin ammattikorkeakoulu",
-          "sv": "Kajaanin ammattikorkeakoulu",
-          "en": "Kajaani University of Applied Sciences"
-        },
-        "kunnat": [
-          "Kajaani"
-        ],
-        "koulutusalat": [
-          "Terveys- ja hyvinvointialat"
-        ]
-      },
-      {
         "toteutusOid": "1.2.246.562.17.00000000000000020580",
         "toteutusNimi": {
           "en": "Bachelor of Health Care, Nursing, full-time studies, Savonlinna"
@@ -3245,6 +3228,35 @@
         ],
         "koulutusalat": [
           "Taiteet ja kulttuurialat"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Hallintot. maist., hallintotieteet",
+      "sv": "Förv. mag., förvaltningsvetenskaper",
+      "en": "Master of Administrative Sciences, Administrative Sciences"
+    },
+    "sektori": "yo",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000037015",
+        "toteutusNimi": {
+          "fi": "Varautumisen ja resilienssin maisteriohjelma, hallintotieteiden maisteri (2 v)",
+          "en": "Master's Programme in Preparedness and Resilience, Master of Administrative Sciences (2 years)"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan yliopisto",
+          "sv": "Vasa universitet",
+          "en": "University of Vaasa"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Yhteiskunnalliset alat"
         ]
       }
     ]
@@ -5424,6 +5436,34 @@
         ],
         "koulutusalat": [
           "Luonnontieteet"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Kauppat. kand. (alempi), liiketaloustieteet",
+      "sv": "Ekon. kand. (lägre), företagsekonomi",
+      "en": "Bachelor of Science (Economics and Business Administration), Business Economics"
+    },
+    "sektori": "yo",
+    "tutkintotaso": "alempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000029868",
+        "toteutusNimi": {
+          "en": "Business Administration, Bachelor and Master of Science (Economics and Business Administration) (3 + 2 years)"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan yliopisto",
+          "sv": "Vasa universitet",
+          "en": "University of Vaasa"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Kauppa, hallinto ja oikeustieteet"
         ]
       }
     ]

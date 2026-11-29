@@ -2,7 +2,6 @@ import { Stack, Text } from "@chakra-ui/react";
 import Fuse from "fuse.js";
 import { useMemo, useState } from "react";
 import { useData } from "vike-react/useData";
-import BackLink from "@/components/BackLink";
 import OptionSelect from "@/components/OptionSelect";
 import PistelaskuriCta from "@/components/PistelaskuriCta";
 import SearchInput from "@/components/SearchInput";
@@ -54,7 +53,6 @@ export default function AlaCutoffPage() {
         title={`${alaName} pisterajat ${DEFAULT_CUTOFF_YEAR}`}
       />
       <PageContainer align="flex-start">
-        <BackLink href="/pisterajat/" />
         <PistelaskuriCta />
         <Stack align="flex-start" gap={4} width="full" zIndex={10}>
           <SearchInput onChange={setSearchTerm} placeholder="Hae koulutusta tai korkeakoulua" value={searchTerm} />

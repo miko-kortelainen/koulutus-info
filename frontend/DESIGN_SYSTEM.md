@@ -25,18 +25,15 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
 ```
 
 - **`PageIntro` sisältää sivun ainoan `h1`-otsikon.** Sekä `title` että `description` ovat pakollisia propseja. Sivun sisällössä osiot alkavat aina `h2`-tasolta.
+- **`PageIntro`n väritys:** yksivärinen vihreä tausta (`bg="brand"`), aaltoilevat ylä- ja alareunat (CSS-maski) ja lähes musta teksti (`color="brand.fg"`).
+- **`PageIntro`n leveys:** tausta täyttää koko `63rem`in sisältöpalstan reunasta reunaan ja kapeammilla näytöillä koko näytön. Teksti on samalla linjalla `PageContainer`in sisällön kanssa.
 - **Poikkeukset, joilla ei ole `PageIntro`-komponenttia:**
   1. Etusivu `/` ([src/pages/index/+Page.tsx](src/pages/index/+Page.tsx)) – käyttää koko näkymän Hero-osiota.
   2. Virhesivu (`404` / virhe, [src/pages/_error/+Page.tsx](src/pages/_error/+Page.tsx)) – keskitetty tilanäkymä.
   3. Yksittäiset opas-artikkelit `/oppaat/<slug>/` ([src/pages/oppaat/components/GuideLayout.tsx](src/pages/oppaat/components/GuideLayout.tsx)) – kapea (`42rem`) lukuleveys, päivämäärä ja TL;DR-nosto.
 - Kaikilla muilla sivuilla — mukaan lukien tukisivut (`/oppaat/`, `/ukk/`, `/palaute/`, `/asenna/`, `/mediakortti/`, `/tietosuojaseloste/`) ja dynaamiset alasivut (`/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/koulut/@slug/opiskelijapalautteet/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`) — käytetään `PageIntro`-komponenttia.
 
-### 1.2 Alasivujen paluulinkki (`BackLink`)
-
-Kun käyttäjä on hierarkkisella alasivulla (esim. `/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/koulut/@slug/opiskelijapalautteet/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`):
-- Sijoita `<BackLink href="..." />` ([src/components/BackLink.tsx](src/components/BackLink.tsx)) ensimmäiseksi elementiksi `PageContainer`in sisälle.
-
-### 1.3 Sivutyypit (3 arkkityyppiä)
+### 1.2 Sivutyypit (3 arkkityyppiä)
 
 Valitse sivulle jokin näistä kolmesta asettelusta sen sijaan, että keksit uuden sijoittelun:
 
@@ -92,6 +89,8 @@ Käyttökohteet: `/pisterajat/`, `/oppaat/`, `/ukk/`, `/palaute/`, `/tietosuojas
 | **Otsikko + kappale / lista** | `gap={2}` | `0.5rem` (`8px`) | Osion `h2`-otsikon ja sitä seuraavan tekstin tai listan väli tiiviissä osioissa. |
 | **Label + arvo / otsikko + alaotsikko** | `gap={1}` | `0.25rem` (`4px`) | Kentän otsikko (`Field.Label`) ja kenttä, tai otsikko ja sen välitön selite. |
 
+**Sivun reunat (työpöytä):** muilla sivuilla kuin etusivulla `lg`-koosta alkaen `63rem`in sisältöpalstan ulkopuoliset reunat ovat brändiväriset (`brand`). Myös `Header`in sisältö sekä `Footer` yläreunaviivoineen rajataan palstaan. Toteutus: [src/pages/+Layout.tsx](src/pages/+Layout.tsx).
+
 ---
 
 ## 3. Typografia ja otsikkohierarkia
@@ -101,7 +100,7 @@ Jokaisessa `<Heading>`-komponentissa on aina oltava eksplisiittinen `as`-prop (`
 | Rooli | Toteutus | Tyyli ja käyttö |
 | --- | --- | --- |
 | **Sivun pääotsikko (`h1`)** | `<PageIntro title="..." />` | `fontSize={{ base: "24px", md: "36px" }}`, `fontWeight="semibold"`, `textWrap="balance"`. Vain yksi per sivu. |
-| **Sivun kuvausteksti** | `<PageIntro description="..." />` | `color="fg.muted"`, `fontSize={{ base: "14px", md: "18px" }}`, `textWrap="pretty"`. |
+| **Sivun kuvausteksti** | `<PageIntro description="..." />` | `color="brand.fg"`, `fontSize={{ base: "14px", md: "18px" }}`, `textWrap="pretty"`. |
 | **Osion otsikko (`h2`)** | `<Heading as="h2" size="md">` | Sivun pääosiot (`PageContainer`in sisällä). |
 | **Kortti- tai haitariosion otsikko (`h2` / `h3`)** | `<Heading as="h2" size="sm">` (tai `as="h3"`) | `TrendCard`, haitaririvien otsikot (`Accordion.ItemTrigger`), alaotsikot. |
 | **Leipäteksti** | `<Text fontSize="sm">` tai oletus (`md`) | Työkalu- ja datasivuilla tiivis aputeksti on `fontSize="sm"`, oppaissa ja artikkeleissa `fontSize="md" lineHeight="tall"`. Käytä `textWrap="pretty"` monirivisissä teksteissä. |
@@ -115,19 +114,46 @@ Jokaisessa `<Heading>`-komponentissa on aina oltava eksplisiittinen `as`-prop (`
 
 Käytä Chakra-komponenteissa aina semanttisia tokeneita. Älä kovakoodaa OKLCH-, RGB- tai HEX-arvoja komponentteihin.
 
+### 4.1 Brändivärit
+
+Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B` (token `brand`). Lisäksi käytössä on kaksi muuta väriä, jotka määritellään vain `src/theme.ts`-tiedostossa:
+
+| Vakio | Arvo |
+| --- | --- |
+| `LIME` | `#b5e45e` |
+| `DARK_GREEN` | `#0c2e16` |
+
+| Käyttö | Väri |
+| --- | --- |
+| Sivun tausta (`bg`) | Lähes valkoinen |
+| Teksti (`fg`, `fg.muted`, `fg.accent`) | `#1A1A1A` |
+| Korostettu täyttöpinta (`accent`) | `DARK_GREEN` |
+| Teksti ja ikonit täyttöpinnalla (`onAccent`) | `LIME` |
+| Reunat | `DARK_GREEN` läpikuultavana; `fg.accent`-reunat `#1A1A1A` |
+| Korttien tausta (`bg.panel`) | Hyvin vaalea harmaa |
+| Vaimeiden pintojen tausta (`bg.muted`) | Neutraali vaaleanharmaa |
+
+- Täytetyt painikkeet ovat `#7DB35B`-taustalla `#1A1A1A`-tekstillä (`brand`, `brand.fg`). `PageIntro`n tausta on `#7DB35B` ja teksti `#1A1A1A`.
+- Älä käytä `LIME`ä tekstin tai ikonin värinä vaalealla taustalla, koska kontrasti ei riitä. 
+- Kun Chakra-tokeneita ei voi käyttää (esim. jakokuvan canvas-piirto, [hakulistaImage.ts](src/pages/oma-hakulista/lib/hakulistaImage.ts)), tuo `LIME` ja `DARK_GREEN` teemasta.
+
+### 4.2 Semanttiset tokenit
+
 | Semanttinen token | Käyttötarkoitus |
 | --- | --- |
-| `bg` | Sivun ja korttien oletustausta. |
-| `bg.muted` / `bg.panel` | Vaimea pinta: pudotusvalikot, taulukon otsikkorivi, mittaripalkin tausta (`BAR_TRACK`), `Callout`-laatikko, valitun välilehden indikaattori (`Tabs.Indicator`). |
+| `bg` | Sivun oletustausta. |
+| `bg.panel` | Korttien ja muiden paneelipintojen hyvin vaalea harmaa tausta. |
+| `bg.muted` | Neutraali vaimea pinta: taulukon otsikkorivi, mittaripalkin tausta (`BAR_TRACK`), `Callout`-laatikko, valitun välilehden indikaattori (`Tabs.Indicator`). |
 | `fg` (tai `text`) | Ensisijainen tekstiväri. |
 | `fg.muted` | Toissijainen teksti, aputekstit, kuvaukset, lähteet ja otsikot (`Stat.Label`, `Field.Label`). |
 | `fg.accent` | Korostusteksti, linkkien korostus, aktiiviset ikonit ja korostetut tilastoluvut (täyttää ≥ 4.5:1 kontrastin taustaa vasten). |
-| `accent` + `onAccent` | Korostetut täyttöpinnat: ensisijaiset CTA-painikkeet (`bg="accent" color="onAccent"`) ja koulubadget (`Badge bg="accent" color="onAccent"`). |
+| `accent` + `onAccent` | Muut korostetut täyttöpinnat. |
 | `border` | Korttien, syötekenttien ja valitsimien oletusreuna. |
 | `border.subtle` | Kevyemmät erottimet, taulukon solureunat ja lohkojen väliviivat. |
-| `viz.field`, `viz.school`, `viz.sector`, `viz.trend`, `viz.ylituotos` | Kaavioiden ja datapalkkien värit. |
-| `tier.lowBg`, `tier.mediumBg`, `tier.highBg`, `tier.fg` | Hakupaineen tasobadget (`DegreeStatsCard`). |
-| `toastBg`, `toastFg` | Toast-ilmoitusten tausta ja teksti (`Toaster`). |
+| `viz.field`, `viz.school`, `viz.sector`, `viz.trend`, `viz.ylituotos` | Kaavioiden ja datapalkkien värit. `viz.field` käyttää brändivärejä; muut ovat erillisiä värejä, jotta sarjat erottuvat toisistaan. |
+| `tier.lowBg`, `tier.mediumBg`, `tier.highBg`, `tier.fg` | Hakupaineen tasobadget (`SchoolListCard`, `ComparisonTable`). `DegreeStatsCard` näyttää hakijapaineen 8-portaisena mittarina (portaiden väri vaihtuu `brand`-vihreästä punaiseen `#D64535`, tyhjät portaat `gray.300`). |
+| `toastBg`, `toastFg` | Toast-ilmoitusten tausta ja teksti (`Toaster`): `DARK_GREEN` ja `LIME`. |
+| `brand`, `brand.fg` | Brändiväri (`#7DB35B`) ja sen tekstiväri: `PageIntro`, täytetyt painikkeet ja koulubadget. `brand` on myös logotekstin `.app`-osan väri. |
 
 **Milloin käytetään `COLORS.*`-vakiota (`src/theme.ts`)?**
 - Käytä `COLORS.*`-vakioita (`bg`, `text`, `accent`, `accentFg`, `border`, `surfaceMuted`, `onAccent`) **vain** silloin, kun arvo annetaan CSS-merkkijonon sisällä (esim. `linear-gradient(...)`, `borderBottom={`1px solid ${COLORS.accentFg}`}`) tai kolmannen osapuolen komponentille kuten `react-icons`-ikonin `color`-ominaisuudelle.
@@ -159,22 +185,24 @@ Käytä Chakra-komponenteissa aina semanttisia tokeneita. Älä kovakoodaa OKLCH
 - `Tabs.List` sisältää aina kuvaavan `aria-label`-attribuutin ja `<Tabs.Indicator bg="bg.muted" />`-elementin.
 - `Tabs.Trigger`-vakiointi: `flex={1}`, `fontWeight="semibold"`, `justifyContent="center"`, `letterSpacing="wide"`.
 
+- **Pikalinkit** (`QuickLinkCard`): tausta `bg.panel`, reunaviiva `brand` (`borderColor="brand"`). Ei varjoa eikä liukuväriä.
+
 ### 5.5 Kortit (`Card.Root`) ja Haitarit (`Accordion.Root`)
 - **Sisältökortit** (`SchoolCard`, `DegreeStatsCard`, `CutoffCard`, `TrendCard`):
   - Käytä `<Card.Root size="md">` (kompakteissa hakemisto- ja kuntakorteissa `size="sm"`).
   - Kun kortti on osa tuloslistaa (`<Stack as="ul">`), kortin juuri on `as="li"` (tai kääritty `<li>`-elementtiin).
-  - Korkeakoulun nimi merkitään yhtenäisellä badgella: `<Badge bg="accent" color="onAccent">` ja `<HiLocationMarker aria-hidden="true" />`.
+  - Korkeakoulun nimi merkitään yhtenäisellä badgella: `<Badge bg="brand" color="brand.fg">` ja `<HiLocationMarker aria-hidden="true" />`.
 - **Sivun pääsisällön haitarilistat** (`/lukiot/`, `/koulut/@slug/pisterajat/`, `/todistusvalintalaskuri/`, `/ukk/`):
   - Jokainen `Accordion.ItemTrigger` kääritään semanttiseen otsikkoon (`<Heading as="h2" size="sm">` tai `as="h3"`).
   - Triggerin pystytäyte on `py={4}` ja avautuvan `Accordion.ItemBody`n alatäyte `pb={6}`.
 
 ### 5.6 Linkit ja painikkeet
-- **Toiminnalliset/navigoivat nostolinkit** (`BackLink`, korttien toimintolinkit, hakemistolinkit):
+- **Toiminnalliset/navigoivat nostolinkit** (korttien toimintolinkit, hakemistolinkit):
   - `textDecoration="underline"`, `textDecorationColor="fg.accent"`, `textDecorationStyle="dotted"`.
 - **Leipätekstin sisäiset linkit**:
   - `textDecoration="underline"` (ulkoisille linkeille aina `rel="noopener noreferrer" target="_blank"`).
 - **Ensisijainen CTA-painike** (esim. `PistelaskuriCta`, lomakkeen lähetys):
-  - `bg="accent"`, `color="onAccent"`, `size="sm"`.
+  - `layerStyle="primaryCta"` määrittää taustan, tekstivärin, varjon ja hover-tilan. Valitse koko käyttökohteen mukaan.
 
 ### 5.7 Sivutus (`Pagination`)
 - Käytä aina `@/components/Pagination` ([src/components/Pagination.tsx](src/components/Pagination.tsx)) tuloslistan alapuolella.

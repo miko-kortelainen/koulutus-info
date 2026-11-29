@@ -7,7 +7,6 @@ import {
   HiOutlineQuestionMarkCircle,
   HiOutlineUserGroup,
 } from "react-icons/hi";
-import { ColorModeButton } from "@/components/color-mode";
 import { COLORS } from "@/theme";
 
 const links = [
@@ -26,10 +25,11 @@ const links = [
 /** Locked bar height so page gradients can pull up under the transparent nav. */
 export const HEADER_HEIGHT = "3.5rem";
 
-export default function Header() {
+export default function Header({ columned = false }: { columned?: boolean }) {
   return (
     <Box as="header" bg="transparent" height={HEADER_HEIGHT} position="relative" zIndex={1}>
-      <HStack gap={2} height="100%" justifyContent="space-between" px={2}>
+      {/* Kept inside the page column: the brand-colored ".app" would disappear on the brand-colored gutters. */}
+      <HStack gap={2} height="100%" justifyContent="space-between" maxW={columned ? "63rem" : undefined} mx="auto" px={2}>
         <Link
           _hover={{ textDecoration: "none" }}
           alignItems="center"
@@ -43,7 +43,7 @@ export default function Header() {
           <Image alt="" boxSize={6} src="/images/logo.webp" />
           <Text as="span" fontSize="md">
             yhteishaku
-            <Text as="span" color="fg.accent">
+            <Text as="span" color="brand">
               .app
             </Text>
           </Text>
@@ -62,7 +62,7 @@ export default function Header() {
                 <Drawer.Header>
                   <Drawer.Title fontWeight="bold" letterSpacing="widest">
                     yhteishaku
-                    <Text as="span" color="fg.accent">
+                    <Text as="span" color="brand">
                       .app
                     </Text>
                   </Drawer.Title>
@@ -93,9 +93,6 @@ export default function Header() {
                           </Drawer.ActionTrigger>
                         </Box>
                       ))}
-                      <Box as="li">
-                        <ColorModeButton />
-                      </Box>
                     </Stack>
                   </Box>
                 </Drawer.Body>

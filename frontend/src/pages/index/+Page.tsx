@@ -34,14 +34,7 @@ function LandingBackground() {
         src="/images/nature.avif"
         width="100%"
       />
-      <Box
-        backgroundImage={{
-          _light: landingOverlay(55, 8, "70%"),
-          _dark: landingOverlay(75, 42, "60%"),
-        }}
-        inset={0}
-        position="absolute"
-      />
+      <Box backgroundImage={landingOverlay(55, 8, "70%")} inset={0} position="absolute" />
     </Box>
   );
 }
@@ -80,9 +73,11 @@ export default function LandingPage() {
         zIndex={1}
       >
         <Stack align="center" gap={8} textAlign="center">
-          <LandingHeadline />
-
-          <HeroButtons />
+          {/* On mobile the wrapper shrinks to the headline's width, so the hero button matches it. */}
+          <Stack align="center" gap={8} width={{ base: "fit-content", md: "100%" }}>
+            <LandingHeadline />
+            <HeroButtons />
+          </Stack>
         </Stack>
       </Box>
     </Box>

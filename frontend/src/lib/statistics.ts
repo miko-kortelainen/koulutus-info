@@ -6,6 +6,13 @@ const TIERS = [
 
 export const getTier = (ratio: number) => TIERS.find((t) => ratio < t.maxExclusive) ?? TIERS[TIERS.length - 1];
 
+/** Lower limits of levels 2–8, in first-choice applicants per place. Steps widen upwards so top level stays rare. */
+const PAINE_LIMITS = [0.5, 0.75, 1, 1.5, 2, 3, 5];
+
+export const PAINE_LEVELS = PAINE_LIMITS.length + 1;
+
+export const getPaineLevel = (ratio: number) => 1 + PAINE_LIMITS.filter((limit) => ratio >= limit).length;
+
 export const getHakijapaine = (entry: { aloituspaikatLkm: number | null; ensisijaisetHakijatLkm: number | null }) =>
   entry.aloituspaikatLkm && entry.ensisijaisetHakijatLkm != null && entry.ensisijaisetHakijatLkm >= 5
     ? entry.ensisijaisetHakijatLkm / entry.aloituspaikatLkm

@@ -46,9 +46,8 @@ export default function CompareBar({ selected, onRemove }: CompareBarProps) {
             <ActionBar.Separator />
             <Button
               asChild={!!compareHref}
-              bg="accent"
-              color="onAccent"
               disabled={!compareHref}
+              layerStyle="primaryCta"
               size={{ base: "xs", md: "sm" }}
               variant="solid"
             >

@@ -172,7 +172,7 @@ test("updates filtered search on filter and data changes and retains relevance f
   const data = [alphabet, statistics[0], statistics[1]];
   const { result, rerender } = renderHook(
     ({ rows, term, schools }) =>
-      useFilteredStatistics(rows, term, "most_spots", empty, empty, empty, empty, empty, schools),
+      useFilteredStatistics(rows, term, "least_first_choice", empty, empty, empty, empty, empty, schools),
     { initialProps: { rows: data, term: "Alpha", schools: empty } },
   );
   expect(ids(result.current)).toEqual(["alpha", "alphabet"]);
@@ -194,8 +194,6 @@ test.each<[SortOption, string[]]>([
   ["least_popular", ["alpha", "gamma", "beta"]],
   ["most_first_choice", ["gamma", "beta", "alpha"]],
   ["least_first_choice", ["alpha", "beta", "gamma"]],
-  ["most_spots", ["alpha", "gamma", "beta"]],
-  ["least_spots", ["beta", "gamma", "alpha"]],
   ["highest_acceptance_rate", ["alpha", "gamma", "beta"]],
   ["lowest_acceptance_rate", ["beta", "gamma", "alpha"]],
 ])("sorts statistics with %s without mutating the source", (sortOrder, expected) => {
@@ -206,6 +204,25 @@ test.each<[SortOption, string[]]>([
 
   expect(ids(result.current)).toEqual(expected);
   expect(ids(statistics)).toEqual(originalOrder);
+});
+
+test.each<[SortOption, string[]]>([
+  ["highest_pressure", ["beta", "gamma", "alpha", "no-places", "masked"]],
+  ["lowest_pressure", ["alpha", "gamma", "beta", "no-places", "masked"]],
+])("sorts by exact pressure with %s and keeps unknown values last", (sortOrder, expected) => {
+  const rows = [
+    { ...statistics[0], kooditHakukohde: "no-places", aloituspaikatLkm: 0 },
+    ...statistics,
+    { ...statistics[0], kooditHakukohde: "masked", ensisijaisetHakijatLkm: 4 },
+  ];
+  const originalOrder = ids(rows);
+  const empty = new Set<string>();
+  const { result } = renderHook(() =>
+    useFilteredStatistics(rows, "", sortOrder, empty, empty, empty, empty, empty, empty),
+  );
+
+  expect(ids(result.current)).toEqual(expected);
+  expect(ids(rows)).toEqual(originalOrder);
 });
 
 test.each<SortOption>([

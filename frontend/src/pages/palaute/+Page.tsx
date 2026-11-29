@@ -47,14 +47,7 @@ export default function PalautePage() {
           value={message}
         />
 
-        <Button
-          alignSelf="flex-end"
-          bg="accent"
-          color="onAccent"
-          loading={status === "sending"}
-          size="sm"
-          type="submit"
-        >
+        <Button alignSelf="flex-end" layerStyle="primaryCta" loading={status === "sending"} size="sm" type="submit">
           Lähetä
         </Button>
 

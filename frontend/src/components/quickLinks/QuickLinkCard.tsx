@@ -13,7 +13,7 @@ interface QuickLinkCardProps {
 
 export default function QuickLinkCard({ href, label, description, icon: Icon }: QuickLinkCardProps) {
   return (
-    <Card.Root alignItems="start" asChild borderColor="fg.accent" size="sm">
+    <Card.Root alignItems="start" asChild bg="bg.panel" borderColor="brand" size="sm">
       <Link _hover={{ textDecoration: "none" }} href={href}>
         <Card.Body alignItems="center" flexDirection="row" gap={4} justifyContent="space-between" width="100%">
           <Stack alignItems="start" gap={0}>
@@ -23,13 +23,7 @@ export default function QuickLinkCard({ href, label, description, icon: Icon }: 
                 {label}
               </Text>
             </HStack>
-            <Text
-              color="fg.muted"
-              fontSize="sm"
-              textDecor="underline"
-              textDecorationColor="fg.accent"
-              textDecorationStyle="dotted"
-            >
+            <Text fontSize="sm">
               {description}
             </Text>
           </Stack>

@@ -2,7 +2,6 @@ import { Box, Card, Link, Stack, Text } from "@chakra-ui/react";
 import Fuse from "fuse.js";
 import { useMemo, useState } from "react";
 import { useData } from "vike-react/useData";
-import BackLink from "@/components/BackLink";
 import Pagination from "@/components/Pagination";
 import SearchInput from "@/components/SearchInput";
 import { LUKIO_KESKIARVOT_YEAR } from "@/config/lukioKeskiarvot";
@@ -36,7 +35,6 @@ export default function LukiotKaupungitPage() {
         title="Lukiot kunnittain"
       />
       <PageContainer align="flex-start">
-        <BackLink href="/lukiot/" />
         <SearchInput
           onChange={(value) => {
             setSearchTerm(value);

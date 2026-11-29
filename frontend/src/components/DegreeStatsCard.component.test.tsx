@@ -40,7 +40,7 @@ test("shows the degree statistics, school link, and application pressure", () =>
   expect(screen.getByRole("listitem")).toHaveTextContent(
     /Kaikki hakijat\s*281\s*Ensisijaiset hakijat\s*50\s*Aloituspaikat\s*20/,
   );
-  expect(screen.getByText("Korkea hakijapaine")).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "Hakijapaine 6/8" })).toBeInTheDocument();
 });
 
 test("allows removing a selected degree while disabling a new selection when the comparison is full", async () => {

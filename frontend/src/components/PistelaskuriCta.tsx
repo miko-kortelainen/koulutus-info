@@ -5,11 +5,9 @@ export default function PistelaskuriCta() {
   return (
     <Button
       _active={{ transform: "scale(0.96)" }}
-      _hover={{ bg: "accentFg", color: "bg" }}
       alignSelf={{ md: "flex-start" }}
       asChild
-      bg="accent"
-      color="onAccent"
+      layerStyle="primaryCta"
       size={{ base: "xs", md: "sm" }}
       transitionDuration="0.15s"
       transitionProperty="transform, background-color, color"

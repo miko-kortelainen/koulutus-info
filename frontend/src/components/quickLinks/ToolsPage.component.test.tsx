@@ -17,7 +17,7 @@ test("shows tools for the selected education level", async () => {
   renderWithChakra(<ToolsPage />);
 
   expect(
-    within(screen.getByRole("tabpanel", { name: "Toinen aste" })).getByRole("link", { name: /^lukiot/ }),
+    within(screen.getByRole("tabpanel", { name: "Toinen aste" })).getByRole("link", { name: /^keskiarvorajat/ }),
   ).toHaveAttribute("href", "/lukiot/");
   expect(
     within(screen.getByRole("tabpanel", { name: "Toinen aste" })).getByRole("link", { name: /^hakijamäärät/ }),

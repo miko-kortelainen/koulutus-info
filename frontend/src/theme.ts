@@ -1,39 +1,30 @@
 import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 
 // ─── TWEAK THESE TO TRY DIFFERENT PALETTES ───────────────────────────────────
-// One restrained hue plus role-specific shades. Dark values are tuned (not mirrored).
-// Use _light/_dark (not base) so values replace Chakra defaults instead of merging under them.
-const LIGHT = {
+// Light theme only: the brand green plus supporting colors. Use plain values (not { base }) so they
+// replace Chakra's light/dark defaults instead of merging under them.
+export const LIME = "#b5e45e";
+export const DARK_GREEN = "#0c2e16";
+
+const TEXT = "#1A1A1A";
+const BRAND = "#7DB35B";
+
+const PALETTE = {
   bg: "oklch(0.997 0.004 197.089)", // white page/card bg
-  text: "oklch(0.266 0.008 17.636)", // dark grey/near-black — text, borders, icons
-  accent: "oklch(0.65 0.156 126.033)", // CTA/badge fill — ≥3:1 vs bg with dark onAccent
-  accentFg: "oklch(0.38 0.165 125.721)", // accent text/icons/outlines on light bg (≥4.5:1)
-  border: "oklch(0.266 0.008 17.636 / 0.75)", // stronger outlines via COLORS.border / borderColor token
+  text: TEXT,
+  accent: DARK_GREEN,
+  accentFg: TEXT,
+  border: `color-mix(in srgb, ${DARK_GREEN} 75%, transparent)`,
   surfaceMuted: "oklch(0.965 0.002 17.636)", // solid — portaled overlays must not be see-through
-  muted: "oklch(0.266 0.008 17.636 / 0.72)",
-  borderSubtle: "oklch(0.266 0.008 17.636 / 0.45)", // ≥3:1 blended vs bg (tracks, separators)
-  onAccent: "oklch(0.266 0.008 17.636)", // text/icons on accent fills
+  muted: TEXT,
+  borderSubtle: `color-mix(in srgb, ${DARK_GREEN} 50%, transparent)`,
+  onAccent: LIME,
 } as const;
 
-const DARK = {
-  bg: "oklch(0.18 0.008 197)",
-  text: "oklch(0.93 0.006 17.636)",
-  accent: "oklch(0.72 0.14 126)",
-  accentFg: "oklch(0.82 0.13 126)", // lighter for readable accent text/icons on dark bg
-  border: "oklch(0.93 0.006 17.636 / 0.4)",
-  surfaceMuted: "oklch(0.24 0.006 17.636)",
-  muted: "oklch(0.82 0.006 17.636)", // raised L for muted copy on dark bg
-  borderSubtle: "oklch(0.93 0.006 17.636 / 0.45)", // ≥3:1 blended vs bg (tracks, separators)
-  onAccent: "oklch(0.22 0.008 17.636)", // stays dark on mid-green accent fills
-} as const;
+/** sRGB of PALETTE.bg. Safari theme-color cannot use oklch or CSS variables. */
+export const THEME_COLOR = "#fbffff";
 
-/** sRGB of LIGHT.bg / DARK.bg. Safari theme-color cannot use oklch or CSS variables. */
-export const THEME_COLOR = {
-  light: "#fbffff",
-  dark: "#0e1313",
-} as const;
-
-/** CSS variables that track the active appearance (prefer these over hardcoded oklch). */
+/** CSS variables of the theme colors (prefer these over hardcoded oklch). */
 export const COLORS = {
   bg: "var(--chakra-colors-bg)",
   text: "var(--chakra-colors-text)",
@@ -49,7 +40,7 @@ const config = defineConfig({
   globalCss: {
     html: {
       backgroundColor: "bg",
-      colorScheme: "light dark",
+      colorScheme: "light",
     },
     body: {
       backgroundColor: "bg",
@@ -57,6 +48,16 @@ const config = defineConfig({
     },
   },
   theme: {
+    layerStyles: {
+      primaryCta: {
+        value: {
+          bg: "brand",
+          color: "brand.fg",
+          boxShadow: "0 2px 4px rgba(0, 0, 0, 0.2)",
+          _hover: { bg: "accentFg", color: "bg" },
+        },
+      },
+    },
     tokens: {
       fonts: {
         heading: { value: "'Google Sans Flex', sans-serif" },
@@ -66,38 +67,43 @@ const config = defineConfig({
     semanticTokens: {
       colors: {
         bg: {
-          DEFAULT: { value: { _light: LIGHT.bg, _dark: DARK.bg } },
-          panel: { value: { _light: LIGHT.surfaceMuted, _dark: DARK.surfaceMuted } },
-          muted: { value: { _light: LIGHT.surfaceMuted, _dark: DARK.surfaceMuted } },
+          DEFAULT: { value: PALETTE.bg },
+          panel: { value: `color-mix(in srgb, ${PALETTE.surfaceMuted} 50%, ${PALETTE.bg})` },
+          muted: { value: PALETTE.surfaceMuted },
         },
-        text: { value: { _light: LIGHT.text, _dark: DARK.text } },
-        accent: { value: { _light: LIGHT.accent, _dark: DARK.accent } },
-        accentFg: { value: { _light: LIGHT.accentFg, _dark: DARK.accentFg } },
-        borderColor: { value: { _light: LIGHT.border, _dark: DARK.border } },
-        surfaceMuted: { value: { _light: LIGHT.surfaceMuted, _dark: DARK.surfaceMuted } },
-        onAccent: { value: { _light: LIGHT.onAccent, _dark: DARK.onAccent } },
-        toastBg: { value: LIGHT.accentFg },
-        toastFg: { value: "#fff" },
+        text: { value: PALETTE.text },
+        accent: { value: PALETTE.accent },
+        accentFg: { value: PALETTE.accentFg },
+        borderColor: { value: PALETTE.border },
+        surfaceMuted: { value: PALETTE.surfaceMuted },
+        onAccent: { value: PALETTE.onAccent },
+        toastBg: { value: DARK_GREEN },
+        toastFg: { value: LIME },
         border: {
           // Keep Chakra's default border (gray.200 / gray.800) for Select, Input, and other outline controls.
-          subtle: { value: { _light: LIGHT.borderSubtle, _dark: DARK.borderSubtle } },
+          subtle: { value: PALETTE.borderSubtle },
         },
         fg: {
           DEFAULT: { value: "{colors.text}" },
           accent: { value: "{colors.accentFg}" },
-          muted: { value: { _light: LIGHT.muted, _dark: DARK.muted } },
+          muted: { value: PALETTE.muted },
         },
         // Chakra's Link (and other gray-colorPalette defaults) reads gray.fg, not fg.DEFAULT.
         gray: {
           fg: { value: "{colors.text}" },
         },
-        // Chart/status fills — appearance-tuned for ≥3:1 vs page bg.
+        // Brand surfaces (PageIntro, CTA buttons, school badges) with near-black text; also the wordmark's ".app".
+        brand: {
+          DEFAULT: { value: BRAND },
+          fg: { value: TEXT },
+        },
+        // Chart/status fills — ≥3:1 vs page bg.
         viz: {
-          field: { value: { _light: "oklch(0.55 0.13 132)", _dark: "oklch(0.75 0.13 132)" } },
-          school: { value: { _light: "oklch(0.55 0.072 214)", _dark: "oklch(0.75 0.072 214)" } },
-          sector: { value: { _light: "oklch(0.55 0.108 46)", _dark: "oklch(0.75 0.108 46)" } },
-          trend: { value: { _light: "oklch(0.55 0.098 101)", _dark: "oklch(0.75 0.098 101)" } },
-          ylituotos: { value: { _light: "oklch(0.55 0.14 55)", _dark: "oklch(0.75 0.14 55)" } },
+          field: { value: DARK_GREEN },
+          school: { value: "oklch(0.55 0.072 214)" },
+          sector: { value: "oklch(0.55 0.108 46)" },
+          trend: { value: "oklch(0.55 0.098 101)" },
+          ylituotos: { value: "oklch(0.55 0.14 55)" },
         },
         // Application pressure tier badge tokens.
         tier: {

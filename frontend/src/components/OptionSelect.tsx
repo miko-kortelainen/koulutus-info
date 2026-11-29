@@ -3,6 +3,8 @@ import { useMemo } from "react";
 
 interface OptionSelectProps<T extends string> {
   ariaLabel?: string;
+  /** Lets the open list be wider than the trigger on mobile. It grows to the right, so use only on left-side selects. */
+  mobileContentMinWidth?: string;
   items: readonly { label: string; value: T }[];
   label?: string;
   onChange: (value: T) => void;
@@ -16,6 +18,7 @@ export default function OptionSelect<T extends string>({
   ariaLabel,
   items,
   label,
+  mobileContentMinWidth,
   onChange,
   placeholder,
   pt,
@@ -46,7 +49,7 @@ export default function OptionSelect<T extends string>({
         </Select.IndicatorGroup>
       </Select.Control>
       <Select.Positioner>
-        <Select.Content>
+        <Select.Content minW={mobileContentMinWidth ? { base: mobileContentMinWidth, md: "100%" } : undefined}>
           {items.map((option) => (
             <Select.Item item={option} key={option.value}>
               {option.label}

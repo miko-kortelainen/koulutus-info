@@ -35,9 +35,9 @@ test("renders the real MDX guide with registry metadata, navigation and sources"
     expect(screen.getByRole("heading", { level: 2, name: heading.label })).toHaveAttribute("id", heading.id);
   }
 
-  expect(screen.getByRole("link", { name: /Pistelaskuri/ })).toHaveAttribute("href", "/todistusvalintalaskuri/");
-  expect(screen.getByRole("link", { name: /Pisterajat/ })).toHaveAttribute("href", "/pisterajat/");
-  expect(screen.getByRole("link", { name: /Hakijamäärät/ })).toHaveAttribute("href", "/hakijamaarat/korkeakoulut/");
+  expect(screen.getByRole("link", { name: /^todistusvalintalaskuri/ })).toHaveAttribute("href", "/todistusvalintalaskuri/");
+  expect(screen.getByRole("link", { name: /^pisterajat/ })).toHaveAttribute("href", "/pisterajat/");
+  expect(screen.getByRole("link", { name: /^hakijamäärät/ })).toHaveAttribute("href", "/hakijamaarat/korkeakoulut/");
 
   for (const citation of screen.getAllByRole("link", { name: "[1]" })) {
     expect(citation).toHaveAttribute("href", "#lahde-1");
