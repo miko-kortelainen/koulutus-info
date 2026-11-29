@@ -15,7 +15,7 @@ export const quickLinkSections = [
     links: [
       {
         href: "/lukiot/",
-        label: "lukiot",
+        label: "keskiarvorajat",
         description: "Katso lukioiden keskiarvorajat",
         icon: HiOutlineOfficeBuilding,
       },

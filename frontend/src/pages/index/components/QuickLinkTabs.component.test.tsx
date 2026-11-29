@@ -38,7 +38,7 @@ test("shows toinen aste quick links by default", () => {
       .slice(0, 2)
       .map((link) => link.getAttribute("href")),
   ).toEqual(["/lukiot/", "/yo-pisterajat/"]);
-  expect(within(panel).getByRole("link", { name: /^lukiot(\s|$)/ })).toHaveAttribute("href", "/lukiot/");
+  expect(within(panel).getByRole("link", { name: /^keskiarvorajat(\s|$)/ })).toHaveAttribute("href", "/lukiot/");
   expect(within(panel).getByRole("link", { name: /^yo-kokeiden pisterajat(\s|$)/ })).toHaveAttribute(
     "href",
     "/yo-pisterajat/",
@@ -63,6 +63,6 @@ test("switches to korkeakoulutus quick links", async () => {
     "href",
     "/todistusvalintalaskuri/",
   );
-  expect(within(panel).queryByRole("link", { name: /^lukiot(\s|$)/ })).not.toBeInTheDocument();
+  expect(within(panel).queryByRole("link", { name: /^keskiarvorajat(\s|$)/ })).not.toBeInTheDocument();
   expect(within(panel).queryByRole("link", { name: /^yo-kokeiden pisterajat(\s|$)/ })).not.toBeInTheDocument();
 });

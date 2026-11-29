@@ -146,7 +146,7 @@ test("homepage quick links point to their pages", async ({ page }) => {
     "/yhteishaku-2027/",
   );
 
-  await expect(page.getByRole("tabpanel").getByRole("link", { name: /^lukiot(\s|$)/ })).toHaveAttribute(
+  await expect(page.getByRole("tabpanel").getByRole("link", { name: /^keskiarvorajat(\s|$)/ })).toHaveAttribute(
     "href",
     "/lukiot/",
   );
@@ -177,7 +177,7 @@ for (const [link, heading] of [
     await page.getByRole("link", { name: link, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
     await expect(
-      page.getByRole("tabpanel", { name: "Toinen aste" }).getByRole("link", { name: /^lukiot/ }),
+      page.getByRole("tabpanel", { name: "Toinen aste" }).getByRole("link", { name: /^keskiarvorajat/ }),
     ).toBeVisible();
     await selectTab(page, "Korkeakoulutus");
     await expect(
