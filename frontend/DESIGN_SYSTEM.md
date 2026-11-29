@@ -26,6 +26,7 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
 
 - **`PageIntro` sisältää sivun ainoan `h1`-otsikon.** Sekä `title` että `description` ovat pakollisia propseja. Sivun sisällössä osiot alkavat aina `h2`-tasolta.
 - **`PageIntro`n väritys:** yksivärinen vihreä tausta (`bg="brand"`), aaltoilevat ylä- ja alareunat (CSS-maski) ja lähes musta teksti (`color="brand.fg"`).
+- **`PageIntro`n leveys:** mobiilissa koko näytön levyinen. `md`-koosta alkaen tausta on keskitetty ja yhtä leveä kuin `PageContainer`in sisältö (enintään `60rem`).
 - **Poikkeukset, joilla ei ole `PageIntro`-komponenttia:**
   1. Etusivu `/` ([src/pages/index/+Page.tsx](src/pages/index/+Page.tsx)) – käyttää koko näkymän Hero-osiota.
   2. Virhesivu (`404` / virhe, [src/pages/_error/+Page.tsx](src/pages/_error/+Page.tsx)) – keskitetty tilanäkymä.

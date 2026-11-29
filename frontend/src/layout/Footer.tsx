@@ -7,12 +7,12 @@ const FOOTER_LINKS = [
   ["Lukiot", "/lukiot/"],
   ["Koulutukset", "/koulutukset/"],
   ["Oppaat", "/oppaat/"],
-  ["UKK", "/ukk/"],
   ["Ennakointi", "/ennakointi/"],
   ["Hakijaprofiili", "/hakijaprofiili/"],
   ["Koulut", "/koulut/"],
-  ["Anna palautetta", "/palaute/"],
   ["Mediakortti", "/mediakortti/"],
+  ["UKK", "/ukk/"],
+  ["Anna palautetta", "/palaute/"],
   ["Tietosuojaseloste", "/tietosuojaseloste/"],
 ] as const;
 
@@ -34,7 +34,16 @@ export default function Footer() {
             Kouluun hakevan paras työkalu!
           </Text>
         </VStack>
-        <SimpleGrid aria-label="Alatunnisteen navigointi" as="nav" columnGap={7} columns={2} rowGap={7}>
+        <SimpleGrid
+          aria-label="Alatunnisteen navigointi"
+          as="nav"
+          columnGap={7}
+          columns={{ base: 2, md: 4 }}
+          // On desktop the links fill each column top to bottom, four per column.
+          gridAutoFlow={{ md: "column" }}
+          gridTemplateRows={{ md: "repeat(4, auto)" }}
+          rowGap={{ base: 5, md: 3 }}
+        >
           {FOOTER_LINKS.map(([label, href]) => (
             <Link color="fg.muted" fontSize="xs" href={href} key={href}>
               {label}
