@@ -25,7 +25,7 @@ export default function Footer() {
             <Image alt="" boxSize={6} src="/images/logo.webp" />
             <Text fontSize="lg" fontWeight="bold" letterSpacing="widest">
               yhteishaku
-              <Text as="span" color="fg.accent">
+              <Text as="span" color="wordmarkAccent">
                 .app
               </Text>
             </Text>

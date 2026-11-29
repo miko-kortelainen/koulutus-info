@@ -42,7 +42,7 @@ export default function Header() {
           <Image alt="" boxSize={6} src="/images/logo.webp" />
           <Text as="span" fontSize="md">
             yhteishaku
-            <Text as="span" color="fg.accent">
+            <Text as="span" color="wordmarkAccent">
               .app
             </Text>
           </Text>
@@ -61,7 +61,7 @@ export default function Header() {
                 <Drawer.Header>
                   <Drawer.Title fontWeight="bold" letterSpacing="widest">
                     yhteishaku
-                    <Text as="span" color="fg.accent">
+                    <Text as="span" color="wordmarkAccent">
                       .app
                     </Text>
                   </Drawer.Title>

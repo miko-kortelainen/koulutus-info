@@ -6,14 +6,16 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 export const LIME = "#b5e45e";
 export const DARK_GREEN = "#0c2e16";
 
+const TEXT = "#1A1A1A";
+
 const PALETTE = {
   bg: "oklch(0.997 0.004 197.089)", // white page/card bg
-  text: DARK_GREEN,
+  text: TEXT,
   accent: DARK_GREEN,
-  accentFg: DARK_GREEN,
+  accentFg: TEXT,
   border: `color-mix(in srgb, ${DARK_GREEN} 75%, transparent)`,
   surfaceMuted: "oklch(0.965 0.002 17.636)", // solid — portaled overlays must not be see-through
-  muted: `color-mix(in srgb, ${DARK_GREEN} 75%, transparent)`,
+  muted: TEXT,
   borderSubtle: `color-mix(in srgb, ${DARK_GREEN} 50%, transparent)`,
   onAccent: LIME,
 } as const;
@@ -64,7 +66,7 @@ const config = defineConfig({
         borderColor: { value: PALETTE.border },
         surfaceMuted: { value: PALETTE.surfaceMuted },
         onAccent: { value: PALETTE.onAccent },
-        toastBg: { value: PALETTE.accentFg },
+        toastBg: { value: DARK_GREEN },
         toastFg: { value: LIME },
         border: {
           // Keep Chakra's default border (gray.200 / gray.800) for Select, Input, and other outline controls.
@@ -79,11 +81,12 @@ const config = defineConfig({
         gray: {
           fg: { value: "{colors.text}" },
         },
-        // Lime surfaces (landing hero CTA, PageIntro) with dark green text.
+        // Lime surface (landing hero CTA) with near-black text.
         heroButton: {
           bg: { value: LIME },
-          fg: { value: DARK_GREEN },
+          fg: { value: TEXT },
         },
+        wordmarkAccent: { value: "#7DB35B" },
         // Chart/status fills — ≥3:1 vs page bg.
         viz: {
           field: { value: DARK_GREEN },
