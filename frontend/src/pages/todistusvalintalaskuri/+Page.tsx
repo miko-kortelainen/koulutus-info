@@ -319,8 +319,11 @@ export default function ScoreCalculatorPage() {
     startTransition(() => setSearchTerm(value));
   }, []);
   const handleModeChange = useCallback((nextSelectionMethod: ScoreType) => {
-    setSelectionMethod(nextSelectionMethod);
-    setCalculation(null);
+    // Switching rebuilds the whole cutoff list. As a transition, it doesn't hold back the tab's repaint (INP).
+    startTransition(() => {
+      setSelectionMethod(nextSelectionMethod);
+      setCalculation(null);
+    });
   }, []);
   const handleFirstTimeChange = useCallback((checked: boolean) => {
     setIsFirstTimeApplicant(checked);
