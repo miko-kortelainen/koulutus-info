@@ -8,8 +8,8 @@ export default function PistelaskuriCta() {
       _hover={{ bg: "accentFg", color: "bg" }}
       alignSelf={{ md: "flex-start" }}
       asChild
-      bg="accent"
-      color="onAccent"
+      bg="cta.bg"
+      color="cta.fg"
       size={{ base: "xs", md: "sm" }}
       transitionDuration="0.15s"
       transitionProperty="transform, background-color, color"

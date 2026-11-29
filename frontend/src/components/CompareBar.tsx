@@ -45,9 +45,10 @@ export default function CompareBar({ selected, onRemove }: CompareBarProps) {
             </HStack>
             <ActionBar.Separator />
             <Button
+              _hover={{ bg: "accentFg", color: "bg" }}
               asChild={!!compareHref}
-              bg="accent"
-              color="onAccent"
+              bg="cta.bg"
+              color="cta.fg"
               disabled={!compareHref}
               size={{ base: "xs", md: "sm" }}
               variant="solid"

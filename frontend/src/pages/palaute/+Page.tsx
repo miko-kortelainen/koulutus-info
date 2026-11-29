@@ -48,9 +48,10 @@ export default function PalautePage() {
         />
 
         <Button
+          _hover={{ bg: "accentFg", color: "bg" }}
           alignSelf="flex-end"
-          bg="accent"
-          color="onAccent"
+          bg="cta.bg"
+          color="cta.fg"
           loading={status === "sending"}
           size="sm"
           type="submit"

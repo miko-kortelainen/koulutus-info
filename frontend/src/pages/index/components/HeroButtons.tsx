@@ -17,10 +17,10 @@ export default function HeroButtons() {
           _active={{ transform: "scale(0.96)" }}
           _hover={{ bg: "accentFg", color: "bg" }}
           asChild
-          bg="heroButton.bg"
+          bg="cta.bg"
           borderWidth="0"
           boxShadow="0 3px 6px rgba(0, 0, 0, 0.2), 0 8px 18px rgba(0, 0, 0, 0.25)"
-          color="heroButton.fg"
+          color="cta.fg"
           height={{ base: "2.5rem", md: "3rem" }}
           transitionDuration="0.15s"
           transitionProperty="transform, background-color, color"

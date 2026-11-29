@@ -133,9 +133,10 @@ function DegreeStatsCard({
       </Badge>
       {onToggleCompare ? (
         <Button
-          bg={isSelected ? "accent" : undefined}
+          _hover={isSelected ? { bg: "accentFg", color: "bg" } : undefined}
+          bg={isSelected ? "cta.bg" : undefined}
           borderColor="accent"
-          color={isSelected ? "onAccent" : "fg.accent"}
+          color={isSelected ? "cta.fg" : "fg.accent"}
           disabled={!isSelected && selectionFull}
           height={6}
           onClick={() => onToggleCompare(degree)}

@@ -81,9 +81,9 @@ const config = defineConfig({
         gray: {
           fg: { value: "{colors.text}" },
         },
-        // Lime surface (landing hero CTA) with near-black text.
-        heroButton: {
-          bg: { value: LIME },
+        // Filled buttons: PageIntro green with near-black text.
+        cta: {
+          bg: { value: "#7DB35B" },
           fg: { value: TEXT },
         },
         wordmarkAccent: { value: "#7DB35B" },

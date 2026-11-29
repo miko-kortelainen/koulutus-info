@@ -221,8 +221,9 @@ function ScoreForm({ applied, onModeChange, onSubmit, round }: ScoreFormProps) {
           </Tabs.Content>
           <Box display="flex" justifyContent="flex-end">
             <Button
-              bg="accent"
-              color="onAccent"
+              _hover={{ bg: "accentFg", color: "bg" }}
+              bg="cta.bg"
+              color="cta.fg"
               loading={isCalculating}
               mt={6}
               size="md"

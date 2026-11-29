@@ -134,8 +134,8 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändissä on kaksi pä
 | Reunat | `DARK_GREEN` läpikuultavana; `fg.accent`-reunat `#1A1A1A` |
 | Korttien ja vaimeiden pintojen tausta (`bg.panel`, `bg.muted`) | Neutraali vaaleanharmaa |
 
-- Etusivun hero-painike on limeä `#1A1A1A`-tekstillä (`heroButton.*`). `PageIntro`n tausta on `#7DB35B` ja teksti `#1A1A1A`.
-- Älä käytä `LIME`ä tekstin tai ikonin värinä vaalealla taustalla, koska kontrasti ei riitä. Limellä `heroButton.bg`-pinnalla käytä `heroButton.fg`-väriä.
+- Täytetyt painikkeet ovat `#7DB35B`-taustalla `#1A1A1A`-tekstillä (`cta.*`). `PageIntro`n tausta on `#7DB35B` ja teksti `#1A1A1A`.
+- Älä käytä `LIME`ä tekstin tai ikonin värinä vaalealla taustalla, koska kontrasti ei riitä. 
 - Kun Chakra-tokeneita ei voi käyttää (esim. jakokuvan canvas-piirto, [hakulistaImage.ts](src/pages/oma-hakulista/lib/hakulistaImage.ts)), tuo `LIME` ja `DARK_GREEN` teemasta.
 
 ### 4.2 Semanttiset tokenit
@@ -147,13 +147,13 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändissä on kaksi pä
 | `fg` (tai `text`) | Ensisijainen tekstiväri. |
 | `fg.muted` | Toissijainen teksti, aputekstit, kuvaukset, lähteet ja otsikot (`Stat.Label`, `Field.Label`). |
 | `fg.accent` | Korostusteksti, linkkien korostus, aktiiviset ikonit ja korostetut tilastoluvut (täyttää ≥ 4.5:1 kontrastin taustaa vasten). |
-| `accent` + `onAccent` | Korostetut täyttöpinnat: ensisijaiset CTA-painikkeet (`bg="accent" color="onAccent"`) ja koulubadget (`Badge bg="accent" color="onAccent"`). |
+| `accent` + `onAccent` | Korostetut täyttöpinnat: koulubadget (`Badge bg="accent" color="onAccent"`). |
 | `border` | Korttien, syötekenttien ja valitsimien oletusreuna. |
 | `border.subtle` | Kevyemmät erottimet, taulukon solureunat ja lohkojen väliviivat. |
 | `viz.field`, `viz.school`, `viz.sector`, `viz.trend`, `viz.ylituotos` | Kaavioiden ja datapalkkien värit. `viz.field` käyttää brändivärejä; muut ovat erillisiä värejä, jotta sarjat erottuvat toisistaan. |
 | `tier.lowBg`, `tier.mediumBg`, `tier.highBg`, `tier.fg` | Hakupaineen tasobadget (`DegreeStatsCard`). |
 | `toastBg`, `toastFg` | Toast-ilmoitusten tausta ja teksti (`Toaster`): `DARK_GREEN` ja `LIME`. |
-| `heroButton.bg`, `heroButton.fg` | Etusivun hero-painikkeen tausta ja teksti. |
+| `cta.bg`, `cta.fg` | Täytettyjen painikkeiden tausta ja teksti. |
 | `wordmarkAccent` | Logotekstin `.app`-osa (`#7DB35B`) ylätunnisteessa, navigointivalikossa ja alatunnisteessa. |
 
 **Milloin käytetään `COLORS.*`-vakiota (`src/theme.ts`)?**
@@ -201,7 +201,7 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändissä on kaksi pä
 - **Leipätekstin sisäiset linkit**:
   - `textDecoration="underline"` (ulkoisille linkeille aina `rel="noopener noreferrer" target="_blank"`).
 - **Ensisijainen CTA-painike** (esim. `PistelaskuriCta`, lomakkeen lähetys):
-  - `bg="accent"`, `color="onAccent"`, `size="sm"`.
+  - `bg="cta.bg"`, `color="cta.fg"`, `_hover={{ bg: "accentFg", color: "bg" }}`, `size="sm"`.
 
 ### 5.7 Sivutus (`Pagination`)
 - Käytä aina `@/components/Pagination` ([src/components/Pagination.tsx](src/components/Pagination.tsx)) tuloslistan alapuolella.
