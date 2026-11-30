@@ -2,7 +2,7 @@ export interface Haku {
   title: string;
   description: string;
   descriptionItems?: string[];
-  cta?: "pistelaskuri" | "lukiot";
+  cta?: "pistelaskuri" | "lukiot" | "koulutukset";
   rows: [label: string, value: string][];
 }
 
@@ -35,7 +35,7 @@ export const HAUT: Haku[] = [
       "Taideyliopiston koulutuksiin",
       "Tampereen yliopiston teatteritaiteen koulutukseen.",
     ],
-    cta: "pistelaskuri",
+    cta: "koulutukset",
     rows: [
       ["Haku alkaa", "7.1.2027 klo 8.00"],
       ["Haku loppuu", "21.1.2027 klo 15.00"],

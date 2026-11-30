@@ -1,5 +1,6 @@
 import { Accordion, Flex, Heading, Link, List, Separator, Stack, Text } from "@chakra-ui/react";
 import { Fragment } from "react";
+import KoulutuksetCta from "@/components/KoulutuksetCta";
 import LukiotCta from "@/components/LukiotCta";
 import PistelaskuriCta from "@/components/PistelaskuriCta";
 import PageContainer from "@/layout/PageContainer";
@@ -62,6 +63,7 @@ export default function Yhteishaku2027Page() {
                           </Fragment>
                         ))}
                       </Stack>
+                      {haku.cta === "koulutukset" ? <KoulutuksetCta /> : null}
                       {haku.cta === "lukiot" ? <LukiotCta /> : null}
                       {haku.cta === "pistelaskuri" ? <PistelaskuriCta /> : null}
                     </Stack>
