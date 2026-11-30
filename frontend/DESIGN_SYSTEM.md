@@ -150,7 +150,7 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 | `accent` + `onAccent` | Muut korostetut täyttöpinnat. |
 | `border` | Korttien, syötekenttien ja valitsimien oletusreuna. |
 | `border.subtle` | Kevyemmät erottimet, taulukon solureunat ja lohkojen väliviivat. |
-| `viz.field`, `viz.school`, `viz.sector`, `viz.trend`, `viz.ylituotos` | Kaavioiden ja datapalkkien värit. `viz.field` käyttää brändivärejä; muut ovat erillisiä värejä, jotta sarjat erottuvat toisistaan. |
+| `viz.field`, `viz.school`, `viz.sector`, `viz.trend`, `viz.ylituotos` | Kaavioiden ja datapalkkien värit. Vihreät palkit ja viivat käyttävät brändiväriä (`brand`, myös `viz.field` ja `viz.trend`); muut ovat erillisiä värejä, jotta sarjat erottuvat toisistaan. |
 | `tier.lowBg`, `tier.mediumBg`, `tier.highBg`, `tier.fg` | Hakupaineen tasobadget (`SchoolListCard`, `ComparisonTable`). `DegreeStatsCard` näyttää hakijapaineen 8-portaisena mittarina (portaiden väri vaihtuu `brand`-vihreästä punaiseen `#D64535`, tyhjät portaat `gray.300`). |
 | `toastBg`, `toastFg` | Toast-ilmoitusten tausta ja teksti (`Toaster`): `DARK_GREEN` ja `LIME`. |
 | `brand`, `brand.fg` | Brändiväri (`#7DB35B`) ja sen tekstiväri: `PageIntro`, täytetyt painikkeet ja koulubadget. `brand` on myös logotekstin `.app`-osan väri. |

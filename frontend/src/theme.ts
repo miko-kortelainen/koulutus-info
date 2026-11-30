@@ -97,12 +97,12 @@ const config = defineConfig({
           DEFAULT: { value: BRAND },
           fg: { value: TEXT },
         },
-        // Chart/status fills — ≥3:1 vs page bg.
+        // Chart/status fills — ≥3:1 vs page bg, except the brand green.
         viz: {
-          field: { value: DARK_GREEN },
+          field: { value: "{colors.brand}" },
           school: { value: "oklch(0.55 0.072 214)" },
           sector: { value: "oklch(0.55 0.108 46)" },
-          trend: { value: "oklch(0.55 0.098 101)" },
+          trend: { value: "{colors.brand}" },
           ylituotos: { value: "oklch(0.55 0.14 55)" },
         },
         // Application pressure tier badge tokens.

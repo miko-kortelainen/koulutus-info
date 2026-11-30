@@ -2,6 +2,7 @@ import { Heading, SimpleGrid, Stack } from "@chakra-ui/react";
 import { HiOutlineChatAlt2, HiOutlineMail, HiOutlineQuestionMarkCircle } from "react-icons/hi";
 import QuickLinkCard from "@/components/quickLinks/QuickLinkCard";
 import ToolsPage from "@/components/quickLinks/ToolsPage";
+import Yhteishaku2027Cta from "@/components/Yhteishaku2027Cta";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
 
@@ -11,6 +12,7 @@ export default function OpollePage() {
       <PageIntro description="Työkaluja toisen asteen ja korkeakoulutuksen opinto-ohjaukseen." title="Opolle" />
       <PageContainer align="flex-start">
         <Stack gap={6} width="full">
+          <Yhteishaku2027Cta />
           <ToolsPage hideOmaHakulista />
           <Stack as="section" gap={4} width="full">
             <Heading as="h2" size="md">

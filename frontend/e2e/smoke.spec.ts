@@ -666,13 +666,11 @@ test("/koulutukset: filters by sektori, koulutusaste and paginates results", asy
 
 test("/koulutukset: joint application switcher shows the other wave", async ({ page }) => {
   await page.goto("/koulutukset/");
-  await expect(
-    page.getByText("Korkeakoulujen kevään 2027 ensimmäisessä yhteishaussa olevat toteutukset."),
-  ).toBeVisible();
+  await expect(page.getByText("Korkeakoulujen 1. ja 2. yhteishaussa olevat toteutukset.")).toBeVisible();
   await expectSelectedOption(page, "Yhteishaku", "Kevään 1. yhteishaku 2027");
 
   await selectOption(page, "Yhteishaku", "Kevään 2. yhteishaku 2027");
-  await expect(page.getByText("Korkeakoulujen kevään 2027 toisessa yhteishaussa olevat toteutukset.")).toBeVisible();
+  await expectSelectedOption(page, "Yhteishaku", "Kevään 2. yhteishaku 2027");
   await expect(page.getByText("Hae opintopolussa").first()).toBeVisible();
 });
 

@@ -1,64 +1,13 @@
-import { Accordion, Flex, Heading, Link, Separator, Stack, Text } from "@chakra-ui/react";
+import { Accordion, Flex, Heading, Link, List, Separator, Stack, Text } from "@chakra-ui/react";
 import { Fragment } from "react";
+import KoulutuksetCta from "@/components/KoulutuksetCta";
 import LukiotCta from "@/components/LukiotCta";
 import PistelaskuriCta from "@/components/PistelaskuriCta";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
+import { HAUT } from "@/pages/yhteishaku-2027/haut";
 
 const SOURCE_URL = "https://opintopolku.fi/konfo/fi/sivu/hakuaikataulut";
-
-interface Haku {
-  title: string;
-  cta?: "pistelaskuri" | "lukiot";
-  rows: [label: string, value: string][];
-}
-
-const HAUT: Haku[] = [
-  {
-    title: "Toisen asteen yhteishaku",
-    cta: "lukiot",
-    rows: [
-      ["Haku alkaa", "16.2.2027 klo 8.00"],
-      ["Haku loppuu", "16.3.2027 klo 15.00"],
-      ["Tulokset aikaisintaan", "17.6.2027"],
-      ["Paikan vastaanotto viimeistään", "1.7.2027"],
-      ["Varasijoilta viimeistään", "13.8.2027"],
-    ],
-  },
-  {
-    title: "Korkeakoulujen kevään 1. yhteishaku",
-    cta: "pistelaskuri",
-    rows: [
-      ["Haku alkaa", "7.1.2027 klo 8.00"],
-      ["Haku loppuu", "21.1.2027 klo 15.00"],
-      ["Tulokset viimeistään", "6.7.2027"],
-      ["Paikan vastaanotto viimeistään", "13.7.2027 klo 15.00"],
-      ["Varasijoilta viimeistään", "3.8.2027 klo 15.00"],
-    ],
-  },
-  {
-    title: "Korkeakoulujen kevään 2. yhteishaku",
-    cta: "pistelaskuri",
-    rows: [
-      ["Haku alkaa", "9.3.2027 klo 8.00"],
-      ["Haku loppuu", "23.3.2027 klo 15.00"],
-      ["Tulokset viimeistään", "6.7.2027"],
-      ["Paikan vastaanotto viimeistään", "13.7.2027 klo 15.00"],
-      ["Varasijoilta viimeistään", "3.8.2027 klo 15.00"],
-    ],
-  },
-  {
-    title: "Korkeakoulujen syksyn yhteishaku",
-    cta: "pistelaskuri",
-    rows: [
-      ["Haku alkaa", "30.8.2027 klo 8.00"],
-      ["Haku loppuu", "9.9.2027 klo 15.00"],
-      ["Tulokset viimeistään", "18.11.2027"],
-      ["Paikan vastaanotto viimeistään", "25.11.2027 klo 15.00"],
-      ["Varasijoilta viimeistään", "9.12.2027 klo 15.00"],
-    ],
-  },
-];
 
 export default function Yhteishaku2027Page() {
   return (
@@ -83,6 +32,16 @@ export default function Yhteishaku2027Page() {
                 <Accordion.ItemContent>
                   <Accordion.ItemBody pb={6}>
                     <Stack gap={6}>
+                      <Stack color="fg.muted" fontSize={{ base: "sm", md: "md" }} gap={2} maxW="65ch" textWrap="pretty">
+                        <Text>{haku.description}</Text>
+                        {haku.descriptionItems ? (
+                          <List.Root gap={1} ps={5}>
+                            {haku.descriptionItems.map((item) => (
+                              <List.Item key={item}>{item}</List.Item>
+                            ))}
+                          </List.Root>
+                        ) : null}
+                      </Stack>
                       <Stack as="dl" gap={2}>
                         {haku.rows.map(([label, value], i) => (
                           <Fragment key={label}>
@@ -104,6 +63,7 @@ export default function Yhteishaku2027Page() {
                           </Fragment>
                         ))}
                       </Stack>
+                      {haku.cta === "koulutukset" ? <KoulutuksetCta /> : null}
                       {haku.cta === "lukiot" ? <LukiotCta /> : null}
                       {haku.cta === "pistelaskuri" ? <PistelaskuriCta /> : null}
                     </Stack>

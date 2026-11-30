@@ -69,7 +69,7 @@ function SeriesBar({ color, label, maxValue, name, value }: SeriesBarProps) {
 export default function TopBarList({
   data,
   isLoading,
-  color = "accent",
+  color = "var(--chakra-colors-brand)",
   showPercent = true,
   skeletonCount = 5,
   compareData,
