@@ -8,12 +8,7 @@ import Pagination from "@/components/Pagination";
 import SchoolCard from "@/components/SchoolCard";
 import { toaster } from "@/components/Toaster";
 import Yhteishaku2027Cta from "@/components/Yhteishaku2027Cta";
-import {
-  CURRENT_PROGRAMME_ROUND,
-  PROGRAMME_ROUND_OPTIONS,
-  type ProgrammeRound,
-  programmeRoundIntro,
-} from "@/config/programmeRounds";
+import { CURRENT_PROGRAMME_ROUND, PROGRAMME_ROUND_OPTIONS, type ProgrammeRound } from "@/config/programmeRounds";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
 import type { KoulutuksetPageData } from "@/pages/koulutukset/+data";
@@ -182,7 +177,7 @@ export default function SchoolsListPage() {
 
   return (
     <>
-      <PageIntro description={programmeRoundIntro(selectedRound)} title="Koulutukset" />
+      <PageIntro description="Korkeakoulujen 1. ja 2. yhteishaussa olevat toteutukset." title="Koulutukset" />
       <PageContainer align="flex-start">
         <Stack align="start" direction={{ base: "column", md: "row" }} gap={6} width="full">
           {sortControls}
