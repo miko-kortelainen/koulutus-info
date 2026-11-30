@@ -83,7 +83,7 @@ export default function FieldList({ rows }: FieldListProps) {
                                     aria-valuemax={100}
                                     aria-valuemin={0}
                                     aria-valuenow={employed}
-                                    bg="accent"
+                                    bg="brand"
                                     h="100%"
                                     role="meter"
                                     width={`${employed}%`}

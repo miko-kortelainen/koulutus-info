@@ -67,7 +67,7 @@ export default function ProfiliBarList({
                     aria-valuemax={maxValue ?? 0}
                     aria-valuemin={0}
                     aria-valuenow={publishedLkm}
-                    bg="accent"
+                    bg="brand"
                     h="100%"
                     role="meter"
                     w={barWidth}

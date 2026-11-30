@@ -157,7 +157,7 @@ export default function EnnakointiPage() {
                     const tila = statusLabel(row.vaje);
                     const vajeText = numberFormat.format(row.vaje);
                     const barPct = (Math.abs(row.vaje) / maxAbsVaje) * 100;
-                    const barColor = row.vaje < 0 ? "viz.ylituotos" : "accent";
+                    const barColor = row.vaje < 0 ? "viz.ylituotos" : "brand";
                     const meterLabel = `${row.ala} (${row.sektori}): ${tila}, vaje ${vajeText}. Tarve ${numberFormat.format(row.tarve2045)}, tuotos ${numberFormat.format(row.tuotosNuoret)}.`;
 
                     return (
