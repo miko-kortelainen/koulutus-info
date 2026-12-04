@@ -15,6 +15,7 @@ const FOOTER_LINKS = [
   ["UKK", "/ukk/"],
   ["Anna palautetta", "/palaute/"],
   ["Tietosuojaseloste", "/tietosuojaseloste/"],
+  ["opiskelija.app", "https://opiskelija.app/"],
 ] as const;
 
 export default function Footer() {
