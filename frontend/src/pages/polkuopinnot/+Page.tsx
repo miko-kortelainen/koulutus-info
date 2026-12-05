@@ -4,9 +4,15 @@ import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
 
 const steps = [
-  ["Ilmoittaudu polkuopintoihin", "Valitse haluamasi alan polkuopinnot ja ilmoittaudu ammattikorkeakoulun ohjeiden mukaan."],
+  [
+    "Ilmoittaudu polkuopintoihin",
+    "Valitse haluamasi alan polkuopinnot ja ilmoittaudu ammattikorkeakoulun ohjeiden mukaan.",
+  ],
   ["Opiskele", "Suorita hakukohteen vaatimat opinnot annetussa ajassa avoimessa ammattikorkeakoulussa."],
-  ["Hae tutkinto-opiskelijaksi", "Hae avoimen väylän erillishaussa. Valintakriteerit vaihtelevat ammattikorkeakouluittain."],
+  [
+    "Hae tutkinto-opiskelijaksi",
+    "Hae avoimen väylän erillishaussa. Valintakriteerit vaihtelevat ammattikorkeakouluittain.",
+  ],
 ];
 
 const questions = [
@@ -85,7 +91,8 @@ const schools = [
     logo: "/images/schools/hamk.avif",
     url: "https://www.hamk.fi/tule-opiskelemaan/jatko-opinnot-ja-osaamisen-kehittaminen/jatkuva-oppiminen/polkuopinnot/",
     linkText: "Tutustu HAMKin polkuopintoihin",
-    criteriaUrl: "https://www.hamk.fi/tule-opiskelemaan/kuinka-haen-tai-ilmoittaudun-opintoihin/avointen-opintojen-erillishaku/",
+    criteriaUrl:
+      "https://www.hamk.fi/tule-opiskelemaan/kuinka-haen-tai-ilmoittaudun-opintoihin/avointen-opintojen-erillishaku/",
     criteriaText: "Katso HAMKin erillishaun valintakriteerit",
   },
   {
@@ -149,7 +156,8 @@ const schools = [
     logo: "/images/schools/metropolia.avif",
     url: "https://www.metropolia.fi/fi/opiskelu-metropoliassa/avoin-amk/amk-vaylaopinnot",
     linkText: "Tutustu Metropolian väyläopintoihin",
-    criteriaUrl: "https://www.metropolia.fi/fi/opiskelu-metropoliassa/hakeminen/haku-metropolian-avoimen-amkn-opintojen-perusteella",
+    criteriaUrl:
+      "https://www.metropolia.fi/fi/opiskelu-metropoliassa/hakeminen/haku-metropolian-avoimen-amkn-opintojen-perusteella",
     criteriaText: "Katso Metropolian erillishaun valintakriteerit",
   },
   {
@@ -241,24 +249,36 @@ export default function PolkuopinnotPage() {
           <Stack as="ol" gap={3} listStyleType="none" m={0} p={0}>
             {steps.map(([title, description], index) => (
               <Stack
-                as="li"
-                key={title}
-                display="grid"
-                gridTemplateColumns="auto minmax(0, 1fr)"
                 alignItems="center"
-                gap={{ base: 2, md: 4 }}
+                as="li"
                 bg="white"
                 border="1px solid"
                 borderColor="brand"
                 borderRadius="lg"
+                display="grid"
+                gap={{ base: 2, md: 4 }}
+                gridTemplateColumns="auto minmax(0, 1fr)"
+                key={title}
                 p={{ base: 3, md: 4 }}
               >
-                <Text as="span" aria-hidden="true" width="2rem" textAlign="center" color="brand" fontSize="2xl" fontWeight="bold">
+                <Text
+                  aria-hidden="true"
+                  as="span"
+                  color="brand"
+                  fontSize="2xl"
+                  fontWeight="bold"
+                  textAlign="center"
+                  width="2rem"
+                >
                   {index + 1}.
                 </Text>
                 <Stack gap={1}>
-                  <Heading as="h3" size="md" overflowWrap="anywhere">{title}</Heading>
-                  <Text fontSize={{ base: "xs", md: "sm" }} textWrap="balance">{description}</Text>
+                  <Heading as="h3" overflowWrap="anywhere" size="md">
+                    {title}
+                  </Heading>
+                  <Text fontSize={{ base: "xs", md: "sm" }} textWrap="balance">
+                    {description}
+                  </Text>
                 </Stack>
               </Stack>
             ))}
@@ -269,12 +289,16 @@ export default function PolkuopinnotPage() {
             <Accordion.Item key={question} value={question}>
               <Heading as="h2" size="sm">
                 <Accordion.ItemTrigger py={4}>
-                  <Text as="span" flex="1" fontSize="md" textAlign="start">{question}</Text>
+                  <Text as="span" flex="1" fontSize="md" textAlign="start">
+                    {question}
+                  </Text>
                   <Accordion.ItemIndicator />
                 </Accordion.ItemTrigger>
               </Heading>
               <Accordion.ItemContent>
-                <Accordion.ItemBody fontSize={{ base: "xs", md: "sm" }} textWrap="balance">{answer}</Accordion.ItemBody>
+                <Accordion.ItemBody fontSize={{ base: "xs", md: "sm" }} textWrap="balance">
+                  {answer}
+                </Accordion.ItemBody>
               </Accordion.ItemContent>
             </Accordion.Item>
           ))}
@@ -283,33 +307,40 @@ export default function PolkuopinnotPage() {
           <Heading as="h2">Mitkä koulut tarjoavat polkuopintoja?</Heading>
           {schools.map((school) => (
             <Stack
-              key={school.url}
               as="article"
-              gap={3}
               bg="white"
               border="1px solid"
               borderColor="brand"
               borderRadius="lg"
+              gap={3}
+              key={school.url}
               p={4}
             >
-              <Stack direction="row" align="center" gap={3}>
+              <Stack align="center" direction="row" gap={3}>
                 <Image
                   alt=""
-                  src={school.logo}
-                  boxSize={{ base: 8, md: 10 }}
                   aspectRatio={1}
-                  objectFit="contain"
                   borderRadius="md"
+                  boxSize={{ base: 8, md: 10 }}
                   flexShrink={0}
                   loading="lazy"
+                  objectFit="contain"
+                  src={school.logo}
                 />
-                <Heading as="h3" size={{ base: "sm", md: "md" }}>{school.name}</Heading>
+                <Heading as="h3" size={{ base: "sm", md: "md" }}>
+                  {school.name}
+                </Heading>
               </Stack>
-              <Link href={school.url} alignSelf="start" fontSize={{ base: "xs", md: "sm" }} textDecoration="underline">
+              <Link alignSelf="start" fontSize={{ base: "xs", md: "sm" }} href={school.url} textDecoration="underline">
                 {school.linkText}
                 <HiOutlineExternalLink aria-hidden="true" />
               </Link>
-              <Link href={school.criteriaUrl} alignSelf="start" fontSize={{ base: "xs", md: "sm" }} textDecoration="underline">
+              <Link
+                alignSelf="start"
+                fontSize={{ base: "xs", md: "sm" }}
+                href={school.criteriaUrl}
+                textDecoration="underline"
+              >
                 {school.criteriaText}
                 <HiOutlineExternalLink aria-hidden="true" />
               </Link>

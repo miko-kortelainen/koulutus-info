@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   ["YO-pisterajat", "/yo-pisterajat/"],
   ["Lukiot", "/lukiot/"],
   ["Koulutukset", "/koulutukset/"],
+  ["Polkuopinnot", "/polkuopinnot/"],
   ["Oppaat", "/oppaat/"],
   ["Ennakointi", "/ennakointi/"],
   ["Hakijaprofiili", "/hakijaprofiili/"],
