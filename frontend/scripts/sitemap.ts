@@ -117,6 +117,7 @@ const paths = [
   "/hakijamaarat/toinen-aste/",
   "/hakijaprofiili/",
   "/koulutukset/",
+  "/polkuopinnot/",
   "/todistusvalintalaskuri/",
   "/pisterajat/",
   ...cutoffAlaNames().map((name) => `/pisterajat/${slugify(name)}/`),

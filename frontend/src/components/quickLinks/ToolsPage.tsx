@@ -1,4 +1,10 @@
-import { HiOutlineBookOpen, HiOutlineBriefcase, HiOutlineChartBar, HiOutlineTrendingUp } from "react-icons/hi";
+import {
+  HiOutlineBookOpen,
+  HiOutlineBriefcase,
+  HiOutlineChartBar,
+  HiOutlineMap,
+  HiOutlineTrendingUp,
+} from "react-icons/hi";
 import QuickLinkTabs from "@/components/quickLinks/QuickLinkTabs";
 import { quickLinkSections } from "@/components/quickLinks/quickLinks";
 import useEducationLevel from "@/components/quickLinks/useEducationLevel";
@@ -34,6 +40,12 @@ const sections = [
         label: "hakijaprofiili",
         description: "Tutki hakijoiden taustatietoja",
         icon: HiOutlineChartBar,
+      },
+      {
+        href: "/polkuopinnot/",
+        label: "polkuopinnot",
+        description: "Tutustu AMK-polkuopintoihin",
+        icon: HiOutlineMap,
       },
       { href: "/oppaat/", label: "oppaat", description: "Tutustu valintatapojen oppaisiin", icon: HiOutlineBookOpen },
     ],
