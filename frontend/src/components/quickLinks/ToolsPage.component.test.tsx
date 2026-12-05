@@ -25,6 +25,7 @@ test("shows tools for the selected education level", async () => {
   await user.click(screen.getByRole("tab", { name: "Korkeakoulutus" }));
   const panel = screen.getByRole("tabpanel", { name: "Korkeakoulutus" });
   expect(within(panel).getByRole("link", { name: /^pisterajat/ })).toHaveAttribute("href", "/pisterajat/");
+  expect(within(panel).getByRole("link", { name: /^polkuopinnot/ })).toHaveAttribute("href", "/polkuopinnot/");
   expect(within(panel).getByRole("link", { name: /^oppaat/ })).toHaveAttribute("href", "/oppaat/");
 });
 
