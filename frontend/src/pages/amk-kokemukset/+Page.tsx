@@ -1,5 +1,5 @@
 import { Box, Button, Card, Flex, Heading, HStack, IconButton, SimpleGrid, Stack, Text } from "@chakra-ui/react";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { HiOutlineSortAscending, HiOutlineSortDescending } from "react-icons/hi";
 import { useData } from "vike-react/useData";
 import OptionSelect from "@/components/OptionSelect";
@@ -52,6 +52,7 @@ function MetricCard({
   isOpen,
   onToggle,
   disabled,
+  children,
 }: {
   eyebrow: string;
   value: string;
@@ -61,20 +62,16 @@ function MetricCard({
   isOpen: boolean;
   onToggle: () => void;
   disabled?: boolean;
+  children?: ReactNode;
 }) {
+  const insideFill = barPct != null && barPct >= 40;
+  const valueColor = insideFill && barColor === "tier.highBg" ? "tier.fg" : "text";
+
   return (
-    <Stack bg="bg.panel" borderRadius="md" gap={2.5} p={4}>
-      <Text color="fg.muted" fontSize="xs" fontWeight="semibold">
-        {eyebrow}
-      </Text>
-      <Flex align="baseline" gap={2} justify="space-between">
-        <Text
-          fontSize={{ base: "xl", md: "2xl" }}
-          fontVariantNumeric="tabular-nums"
-          fontWeight="bold"
-          lineHeight="1.15"
-        >
-          {value}
+    <Stack bg="bg.panel" borderRadius="md" gap={2.5} px={{ base: 2, md: 4 }} py={{ base: 3, md: 4 }}>
+      <Flex align="baseline" flexWrap="wrap" gap={2} justify="space-between">
+        <Text color="fg.muted" fontSize="xs" fontWeight="semibold">
+          {eyebrow}
         </Text>
         {meta ? (
           <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
@@ -82,14 +79,34 @@ function MetricCard({
           </Text>
         ) : null}
       </Flex>
-      <Box bg="bg.muted" borderRadius="full" h="8px" overflow="hidden" width="full">
-        {barPct == null ? null : <Box bg={barColor} borderRadius="full" h="100%" width={`${barPct}%`} />}
+      <Box bg="gray.200" borderRadius="sm" h="8" overflow="hidden" position="relative" width="full">
+        {barPct == null ? null : <Box aria-hidden bg={barColor} h="100%" width={`${barPct}%`} />}
+        <Flex
+          align="center"
+          h="100%"
+          justify={insideFill ? "flex-start" : "flex-end"}
+          left={0}
+          pointerEvents="none"
+          position="absolute"
+          px={3}
+          top={0}
+          width="100%"
+        >
+          <Text color={valueColor} fontSize="sm" fontVariantNumeric="tabular-nums" fontWeight="bold">
+            {value}
+          </Text>
+        </Flex>
       </Box>
       {disabled ? null : (
-        <Button alignSelf="flex-start" mt="auto" onClick={onToggle} size="2xs" variant={isOpen ? "solid" : "outline"}>
+        <Button alignSelf="flex-start" onClick={onToggle} size="2xs" variant={isOpen ? "solid" : "outline"}>
           {isOpen ? "Piilota tarkemmat tiedot" : "Näytä tarkemmat tiedot"}
         </Button>
       )}
+      {isOpen && children ? (
+        <Stack bg="bg.muted" borderRadius="sm" display={{ base: "flex", md: "none" }} gap={2} mt={0.5} p={2.5}>
+          {children}
+        </Stack>
+      ) : null}
     </Stack>
   );
 }
@@ -106,16 +123,21 @@ function QuestionBarRow({
   color: string;
 }) {
   return (
-    <Stack gap={1}>
-      <Flex align="baseline" gap={3} justify="space-between">
-        <Text fontSize="xs" lineHeight="1.4" textWrap="pretty">
+    <Stack gap={{ base: 0.5, md: 1 }}>
+      <Flex align="baseline" gap={2} justify="space-between">
+        <Text fontSize={{ base: "2xs", md: "xs" }} lineHeight="1.35" textWrap="pretty">
           {text}
         </Text>
-        <Text flexShrink={0} fontSize="xs" fontVariantNumeric="tabular-nums" fontWeight="semibold">
+        <Text
+          flexShrink={0}
+          fontSize={{ base: "2xs", md: "xs" }}
+          fontVariantNumeric="tabular-nums"
+          fontWeight="semibold"
+        >
           {value == null ? "–" : `${ratioFormat.format(value)} / ${max}`}
         </Text>
       </Flex>
-      <Box bg="bg" borderRadius="full" h="6px" overflow="hidden" width="full">
+      <Box bg="gray.200" borderRadius="full" h={{ base: "4px", md: "5px" }} overflow="hidden" width="full">
         {value == null ? null : <Box bg={color} borderRadius="full" h="100%" width={`${scorePct(value, max)}%`} />}
       </Box>
     </Stack>
@@ -200,6 +222,142 @@ export default function AmkKokemuksetPage() {
     setOpenDetail((prev) => (prev === section ? null : section));
   };
 
+  const renderDetailContent = (section: DetailSection) => {
+    if (section === "avop") {
+      return (
+        <>
+          <Text color="fg.muted" fontSize={{ base: "2xs", md: "xs" }}>
+            Lähde: Vipunen – AVOP ({avopVuosi})
+          </Text>
+          {avopGroups
+            .filter((group) => group.ryhma === "Opiskelutyytyväisyys")
+            .flatMap((group) => group.items)
+            .map((item) => (
+              <QuestionBarRow
+                color="brand"
+                key={item.teksti}
+                max={7}
+                text={item.teksti}
+                value={selected.avopKysymysArvot[item.index] ?? null}
+              />
+            ))}
+        </>
+      );
+    }
+    if (section === "opetus") {
+      return (
+        <>
+          <Text color="fg.muted" fontSize={{ base: "2xs", md: "xs" }}>
+            Lähde: Vipunen – AVOP ({avopVuosi})
+          </Text>
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 2, md: 3 }}>
+            {avopGroups
+              .filter((group) => group.ryhma === "Opetus" || group.ryhma === "Opiskelu")
+              .flatMap((group) => group.items)
+              .map((item) => (
+                <QuestionBarRow
+                  color="brand"
+                  key={item.teksti}
+                  max={7}
+                  text={item.teksti}
+                  value={selected.avopKysymysArvot[item.index] ?? null}
+                />
+              ))}
+          </SimpleGrid>
+        </>
+      );
+    }
+    if (section === "harjoittelu") {
+      return (
+        <>
+          <Text color="fg.muted" fontSize={{ base: "2xs", md: "xs" }}>
+            Lähde: Vipunen – AVOP ({avopVuosi})
+          </Text>
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 2, md: 3 }}>
+            {avopGroups
+              .filter((group) => group.ryhma === "Harjoittelu")
+              .flatMap((group) => group.items)
+              .map((item) => (
+                <QuestionBarRow
+                  color="brand"
+                  key={item.teksti}
+                  max={7}
+                  text={item.teksti}
+                  value={selected.avopKysymysArvot[item.index] ?? null}
+                />
+              ))}
+          </SimpleGrid>
+        </>
+      );
+    }
+    if (section === "ura" && selected.uraKysymysArvot) {
+      return (
+        <>
+          <Text color="fg.muted" fontSize={{ base: "2xs", md: "xs" }}>
+            Lähde: Vipunen – AMK-uraseuranta ({uraVuosi})
+          </Text>
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 2, md: 3 }}>
+            {uraKysymykset.map((text, idx) => (
+              <QuestionBarRow
+                color="viz.school"
+                key={text}
+                max={6}
+                text={text}
+                value={selected.uraKysymysArvot?.[idx] ?? null}
+              />
+            ))}
+          </SimpleGrid>
+        </>
+      );
+    }
+    if (section === "kulku" && selected.kulkuArvot && selected.kulkuN) {
+      return (
+        <>
+          <Text color="fg.muted" fontSize={{ base: "2xs", md: "xs" }}>
+            Tilanteen muutos lukuvuoden aikana. Lähde: Vipunen ({kulkuVuosi})
+          </Text>
+          <SimpleGrid columns={{ base: 1, md: 2 }} gap={{ base: 2, md: 3 }}>
+            {kulkuSarakkeet.map((label, idx) => {
+              const count = selected.kulkuArvot?.[idx] ?? null;
+              const pct = count != null && selected.kulkuN ? (count / selected.kulkuN) * 100 : null;
+              return (
+                <Stack gap={{ base: 0.5, md: 1 }} key={label}>
+                  <Flex align="baseline" gap={2} justify="space-between">
+                    <Text fontSize={{ base: "2xs", md: "xs" }} lineHeight="1.35">
+                      {label}
+                    </Text>
+                    <Text
+                      flexShrink={0}
+                      fontSize={{ base: "2xs", md: "xs" }}
+                      fontVariantNumeric="tabular-nums"
+                      fontWeight="semibold"
+                    >
+                      {count == null || pct == null
+                        ? "alle 5"
+                        : `${ratioFormat.format(pct)} % (${numberFormat.format(count)})`}
+                    </Text>
+                  </Flex>
+                  <Box bg="gray.200" borderRadius="full" h={{ base: "4px", md: "5px" }} overflow="hidden" width="full">
+                    {pct == null ? null : (
+                      <Box bg={idx <= 1 ? "brand" : "viz.ylituotos"} borderRadius="full" h="100%" width={`${pct}%`} />
+                    )}
+                  </Box>
+                </Stack>
+              );
+            })}
+          </SimpleGrid>
+        </>
+      );
+    }
+    return null;
+  };
+
+  const row1Detail =
+    openDetail === "avop" || openDetail === "opetus" || openDetail === "harjoittelu"
+      ? renderDetailContent(openDetail)
+      : null;
+  const row2Detail = openDetail === "ura" || openDetail === "kulku" ? renderDetailContent(openDetail) : null;
+
   return (
     <>
       <PageIntro
@@ -243,12 +401,12 @@ export default function AmkKokemuksetPage() {
             </Stack>
 
             <Card.Root size="md" width="full">
-              <Card.Body gap={5}>
-                <Heading as="h2" size={{ base: "md", md: "lg" }}>
+              <Card.Body gap={5} px={{ base: 3, md: 6 }}>
+                <Heading as="h2" px={{ base: 2, md: 4 }} size={{ base: "md", md: "lg" }}>
                   {selected.nimi}
                 </Heading>
 
-                <SimpleGrid columns={{ base: 1, md: 3 }} gap={4}>
+                <SimpleGrid alignItems="start" columns={{ base: 1, md: 3 }} gap={4}>
                   <MetricCard
                     barColor={studyBarColor}
                     barPct={scorePct(selected.avopKa, 7)}
@@ -256,7 +414,10 @@ export default function AmkKokemuksetPage() {
                     isOpen={openDetail === "avop"}
                     onToggle={() => toggleDetail("avop")}
                     value={`${ratioFormat.format(selected.avopKa)} / 7`}
-                  />
+                  >
+                    {renderDetailContent("avop")}
+                  </MetricCard>
+
                   <MetricCard
                     barColor={opetusBarColor}
                     barPct={selected.opetusOpiskeluKa != null ? scorePct(selected.opetusOpiskeluKa, 7) : null}
@@ -267,7 +428,10 @@ export default function AmkKokemuksetPage() {
                     value={
                       selected.opetusOpiskeluKa != null ? `${ratioFormat.format(selected.opetusOpiskeluKa)} / 7` : "–"
                     }
-                  />
+                  >
+                    {renderDetailContent("opetus")}
+                  </MetricCard>
+
                   <MetricCard
                     barColor={harjoitteluBarColor}
                     barPct={selected.harjoitteluKa != null ? scorePct(selected.harjoitteluKa, 7) : null}
@@ -276,10 +440,25 @@ export default function AmkKokemuksetPage() {
                     isOpen={openDetail === "harjoittelu"}
                     onToggle={() => toggleDetail("harjoittelu")}
                     value={selected.harjoitteluKa != null ? `${ratioFormat.format(selected.harjoitteluKa)} / 7` : "–"}
-                  />
+                  >
+                    {renderDetailContent("harjoittelu")}
+                  </MetricCard>
                 </SimpleGrid>
 
-                <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
+                {row1Detail ? (
+                  <Stack
+                    bg="bg.muted"
+                    borderRadius="md"
+                    display={{ base: "none", md: "flex" }}
+                    gap={2.5}
+                    mx={{ md: 4 }}
+                    p={4}
+                  >
+                    {row1Detail}
+                  </Stack>
+                ) : null}
+
+                <SimpleGrid alignItems="start" columns={{ base: 1, md: 2 }} gap={4}>
                   <MetricCard
                     barColor={workBarColor}
                     barPct={selected.tyoVarmuus != null ? scorePct(selected.tyoVarmuus, 6) : null}
@@ -289,7 +468,10 @@ export default function AmkKokemuksetPage() {
                     meta={selected.tyoVarmuus != null ? "5 v jälkeen" : undefined}
                     onToggle={() => toggleDetail("ura")}
                     value={selected.tyoVarmuus != null ? `${ratioFormat.format(selected.tyoVarmuus)} / 6` : "–"}
-                  />
+                  >
+                    {renderDetailContent("ura")}
+                  </MetricCard>
+
                   <MetricCard
                     barColor={retentionBarColor}
                     barPct={selected.lahteePct != null ? dropoutBarPct(selected.lahteePct) : null}
@@ -299,166 +481,21 @@ export default function AmkKokemuksetPage() {
                     meta={selected.lahteePct != null ? "keskeyttää tai vaihtaa alaa" : undefined}
                     onToggle={() => toggleDetail("kulku")}
                     value={selected.lahteePct != null ? `${ratioFormat.format(selected.lahteePct)} %` : "–"}
-                  />
+                  >
+                    {renderDetailContent("kulku")}
+                  </MetricCard>
                 </SimpleGrid>
 
-                {openDetail === "opetus" ? (
-                  <Stack bg="bg.muted" borderRadius="md" gap={4} p={4}>
-                    <Stack gap={0.5}>
-                      <Heading as="h3" size="sm">
-                        Opetus ja opiskelu ({avopVuosi})
-                      </Heading>
-                      <Text color="fg.muted" fontSize="xs">
-                        Lähde: Opetushallinnon tilastopalvelu Vipunen – AMK-opiskelijapalaute (AVOP {avopVuosi}).
-                      </Text>
-                    </Stack>
-                    <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
-                      {avopGroups
-                        .filter((group) => group.ryhma === "Opetus" || group.ryhma === "Opiskelu")
-                        .map((group) => (
-                          <Stack gap={2.5} key={group.ryhma}>
-                            <Text fontSize="xs" fontWeight="bold" letterSpacing="wide" textTransform="uppercase">
-                              {group.ryhma}
-                            </Text>
-                            <Stack gap={2}>
-                              {group.items.map((item) => (
-                                <QuestionBarRow
-                                  color="brand"
-                                  key={item.teksti}
-                                  max={7}
-                                  text={item.teksti}
-                                  value={selected.avopKysymysArvot[item.index] ?? null}
-                                />
-                              ))}
-                            </Stack>
-                          </Stack>
-                        ))}
-                    </SimpleGrid>
-                  </Stack>
-                ) : null}
-
-                {openDetail === "harjoittelu" ? (
-                  <Stack bg="bg.muted" borderRadius="md" gap={4} p={4}>
-                    <Stack gap={0.5}>
-                      <Heading as="h3" size="sm">
-                        Harjoittelu ({avopVuosi})
-                      </Heading>
-                      <Text color="fg.muted" fontSize="xs">
-                        Lähde: Opetushallinnon tilastopalvelu Vipunen – AMK-opiskelijapalaute (AVOP {avopVuosi}).
-                      </Text>
-                    </Stack>
-                    <Stack gap={2}>
-                      {avopGroups
-                        .filter((group) => group.ryhma === "Harjoittelu")
-                        .flatMap((group) => group.items)
-                        .map((item) => (
-                          <QuestionBarRow
-                            color="brand"
-                            key={item.teksti}
-                            max={7}
-                            text={item.teksti}
-                            value={selected.avopKysymysArvot[item.index] ?? null}
-                          />
-                        ))}
-                    </Stack>
-                  </Stack>
-                ) : null}
-
-                {openDetail === "avop" ? (
-                  <Stack bg="bg.muted" borderRadius="md" gap={4} p={4}>
-                    <Stack gap={0.5}>
-                      <Heading as="h3" size="sm">
-                        Opiskelutyytyväisyys ({avopVuosi})
-                      </Heading>
-                      <Text color="fg.muted" fontSize="xs">
-                        Lähde: Opetushallinnon tilastopalvelu Vipunen – AMK-opiskelijapalaute (AVOP {avopVuosi}).
-                      </Text>
-                    </Stack>
-                    <Stack gap={2}>
-                      {avopGroups
-                        .filter((group) => group.ryhma === "Opiskelutyytyväisyys")
-                        .flatMap((group) => group.items)
-                        .map((item) => (
-                          <QuestionBarRow
-                            color="brand"
-                            key={item.teksti}
-                            max={7}
-                            text={item.teksti}
-                            value={selected.avopKysymysArvot[item.index] ?? null}
-                          />
-                        ))}
-                    </Stack>
-                  </Stack>
-                ) : null}
-
-                {openDetail === "kulku" && selected.kulkuArvot && selected.kulkuN ? (
-                  <Stack bg="bg.muted" borderRadius="md" gap={4} p={4}>
-                    <Stack gap={0.5}>
-                      <Heading as="h3" size="sm">
-                        Opintojen kulku ({kulkuVuosi})
-                      </Heading>
-                      <Text color="fg.muted" fontSize="xs">
-                        Opiskelijoiden tilanteen muutos yhden lukuvuoden aikana (sisältää keskeyttämisen ja
-                        alanvaihdon). Lähde: Opetushallinnon tilastopalvelu Vipunen ({kulkuVuosi}).
-                      </Text>
-                    </Stack>
-                    <Stack gap={2}>
-                      {kulkuSarakkeet.map((label, idx) => {
-                        const count = selected.kulkuArvot?.[idx] ?? null;
-                        const pct = count != null && selected.kulkuN ? (count / selected.kulkuN) * 100 : null;
-                        return (
-                          <Stack gap={1} key={label}>
-                            <Flex align="baseline" gap={3} justify="space-between">
-                              <Text fontSize="xs">{label}</Text>
-                              <Text
-                                flexShrink={0}
-                                fontSize="xs"
-                                fontVariantNumeric="tabular-nums"
-                                fontWeight="semibold"
-                              >
-                                {count == null || pct == null
-                                  ? "alle 5"
-                                  : `${ratioFormat.format(pct)} % (${numberFormat.format(count)})`}
-                              </Text>
-                            </Flex>
-                            <Box bg="bg" borderRadius="full" h="6px" overflow="hidden" width="full">
-                              {pct == null ? null : (
-                                <Box
-                                  bg={idx <= 1 ? "brand" : "viz.ylituotos"}
-                                  borderRadius="full"
-                                  h="100%"
-                                  width={`${pct}%`}
-                                />
-                              )}
-                            </Box>
-                          </Stack>
-                        );
-                      })}
-                    </Stack>
-                  </Stack>
-                ) : null}
-
-                {openDetail === "ura" && selected.uraKysymysArvot ? (
-                  <Stack bg="bg.muted" borderRadius="md" gap={4} p={4}>
-                    <Stack gap={0.5}>
-                      <Heading as="h3" size="sm">
-                        Uraseurantakysely 5 v valmistumisesta ({uraVuosi})
-                      </Heading>
-                      <Text color="fg.muted" fontSize="xs">
-                        Lähde: Opetushallinnon tilastopalvelu Vipunen – AMK-uraseuranta ({uraVuosi}).
-                      </Text>
-                    </Stack>
-                    <SimpleGrid columns={{ base: 1, md: 2 }} gap={3}>
-                      {uraKysymykset.map((text, idx) => (
-                        <QuestionBarRow
-                          color="viz.school"
-                          key={text}
-                          max={6}
-                          text={text}
-                          value={selected.uraKysymysArvot?.[idx] ?? null}
-                        />
-                      ))}
-                    </SimpleGrid>
+                {row2Detail ? (
+                  <Stack
+                    bg="bg.muted"
+                    borderRadius="md"
+                    display={{ base: "none", md: "flex" }}
+                    gap={2.5}
+                    mx={{ md: 4 }}
+                    p={4}
+                  >
+                    {row2Detail}
                   </Stack>
                 ) : null}
               </Card.Body>
@@ -493,7 +530,7 @@ export default function AmkKokemuksetPage() {
               </IconButton>
             </HStack>
 
-            <SimpleGrid as="ol" columns={{ base: 1, sm: 2, md: 3 }} gap={4} listStyleType="none" m={0} p={0}>
+            <SimpleGrid as="ol" columns={{ base: 1, md: 2 }} gap={4} listStyleType="none" m={0} p={0}>
               {paginatedDegrees.map((t, index) => {
                 const isSelected = t.id === selected.id;
                 const rank = (page - 1) * PAGE_SIZE + index + 1;
@@ -516,7 +553,7 @@ export default function AmkKokemuksetPage() {
                             <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums" fontWeight="bold">
                               #{rank}
                             </Text>
-                            <Text fontSize="md" fontWeight="semibold" lineHeight="1.35" textWrap="pretty">
+                            <Text fontSize="sm" fontWeight="semibold" lineHeight="1.35" textWrap="pretty">
                               {t.nimi}
                             </Text>
                           </Stack>
@@ -591,7 +628,13 @@ export default function AmkKokemuksetPage() {
               })}
             </SimpleGrid>
 
-            <Pagination count={sortedDegrees.length} onPageChange={setPage} page={page} pageSize={PAGE_SIZE} />
+            <Pagination
+              count={sortedDegrees.length}
+              onPageChange={setPage}
+              page={page}
+              pageSize={PAGE_SIZE}
+              scrollToTop={false}
+            />
           </Stack>
 
           <Text color="fg.muted" fontSize="xs">

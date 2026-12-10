@@ -6,11 +6,12 @@ interface PaginationProps {
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
+  scrollToTop?: boolean;
 }
 
-export default function Pagination({ count, page, pageSize, onPageChange }: PaginationProps) {
+export default function Pagination({ count, page, pageSize, onPageChange, scrollToTop = true }: PaginationProps) {
   const handlePageChange = (nextPage: number) => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (scrollToTop) window.scrollTo({ top: 0, behavior: "auto" });
     onPageChange(nextPage);
   };
 
