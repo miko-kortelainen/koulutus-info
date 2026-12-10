@@ -1,4 +1,16 @@
-import { Badge, Box, Card, Grid, Heading, HStack, IconButton, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import {
+  Badge,
+  Box,
+  Card,
+  Grid,
+  Heading,
+  HStack,
+  IconButton,
+  SimpleGrid,
+  Stack,
+  Text,
+  VisuallyHidden,
+} from "@chakra-ui/react";
 import { useMemo, useState } from "react";
 import { HiOutlineSortAscending, HiOutlineSortDescending } from "react-icons/hi";
 import { useData } from "vike-react/useData";
@@ -14,6 +26,7 @@ type SortStat = "avop" | "work" | "dropout";
 type SortDir = "desc" | "asc";
 
 const PAGE_SIZE = 6;
+const RATING_LEVELS = [1, 2, 3, 4] as const;
 
 const SORT_OPTIONS: { label: string; value: SortStat }[] = [
   { label: "Opiskelijatyytyväisyys", value: "avop" },
@@ -25,24 +38,30 @@ interface Rating {
   label: string;
   bg: string;
   color: string;
+  level?: (typeof RATING_LEVELS)[number];
 }
 
 const MISSING_RATING: Rating = { label: "Ei tietoa", bg: "bg.muted", color: "gray.600" };
 
 function scoreRating(score: number | null, avg: number, step: number): Rating {
   if (score == null) return MISSING_RATING;
-  if (score >= avg + step) return { label: "Erinomainen", bg: "tier.lowBg", color: "tier.fg" };
-  if (score >= avg) return { label: "Hyvä", bg: "brand", color: "brand.fg" };
-  if (score >= avg - step) return { label: "Keskitasoa", bg: "tier.mediumBg", color: "tier.fg" };
-  return { label: "Alle keskitason", bg: "tier.highBg", color: "tier.fg" };
+  if (score >= avg + step) return { label: "Erinomainen", bg: "tier.lowBg", color: "tier.fg", level: 4 };
+  if (score >= avg) return { label: "Hyvä", bg: "brand", color: "brand.fg", level: 3 };
+  if (score >= avg - step) return { label: "Keskitasoa", bg: "tier.mediumBg", color: "tier.fg", level: 2 };
+  return { label: "Alle keskitason", bg: "orange.400", color: "fg", level: 1 };
 }
 
 function dropoutRating(lahteePct: number | null, avg: number): Rating {
   if (lahteePct == null) return MISSING_RATING;
-  if (lahteePct <= avg - 2.5) return { label: "Vähän", bg: "tier.lowBg", color: "tier.fg" };
-  if (lahteePct <= avg) return { label: "Melko vähän", bg: "brand", color: "brand.fg" };
-  if (lahteePct <= avg + 2.5) return { label: "Keskitasoa", bg: "tier.mediumBg", color: "tier.fg" };
-  return { label: "Paljon", bg: "tier.highBg", color: "tier.fg" };
+  if (lahteePct <= avg - 2.5) return { label: "Vähän", bg: "tier.lowBg", color: "tier.fg", level: 4 };
+  if (lahteePct <= avg) return { label: "Melko vähän", bg: "brand", color: "brand.fg", level: 3 };
+  if (lahteePct <= avg + 2.5) return { label: "Keskitasoa", bg: "tier.mediumBg", color: "tier.fg", level: 2 };
+  return { label: "Paljon", bg: "orange.400", color: "fg", level: 1 };
+}
+
+function formatDropoutRatio(lahteePct: number | null): string | undefined {
+  if (lahteePct == null) return undefined;
+  return `${Math.round(lahteePct)} / 100`;
 }
 
 function MetricRow({ label, rating, value }: { label: string; rating: Rating; value?: string }) {
@@ -54,31 +73,45 @@ function MetricRow({ label, rating, value }: { label: string; rating: Rating; va
       columnGap={4}
       py={3}
       rowGap={1.5}
-      templateColumns={{ base: "1fr", md: "minmax(0, 1fr) 15rem" }}
+      templateColumns={{ base: "1fr", md: "minmax(0, 1fr) 22rem" }}
     >
       <Text as="dt" fontSize="sm" fontWeight="semibold">
         {label}
       </Text>
       <HStack as="dd" gap={{ base: 2.5, md: 4 }} m={0}>
-        <Badge
-          bg={rating.bg}
-          color={rating.color}
-          flexShrink={0}
-          fontWeight="semibold"
-          justifyContent="center"
-          rounded="sm"
-          size={{ base: "md", md: "lg" }}
-          w={{ base: "8.25rem", md: "9.25rem" }}
-        >
-          {rating.label}
-        </Badge>
+        <HStack align="stretch" flex={1} gap={1.5}>
+          <Badge
+            bg={rating.bg}
+            color={rating.color}
+            flexShrink={0}
+            fontWeight="semibold"
+            justifyContent="center"
+            order={rating.level}
+            rounded="sm"
+            size={{ base: "md", md: "lg" }}
+            w={{ base: "8.25rem", md: "9.25rem" }}
+          >
+            {rating.label}
+            {rating.level != null ? (
+              <VisuallyHidden>
+                , taso {rating.level} / {RATING_LEVELS.length}
+              </VisuallyHidden>
+            ) : null}
+          </Badge>
+          {rating.level != null
+            ? RATING_LEVELS.filter((level) => level !== rating.level).map((level) => (
+                <Box aria-hidden="true" bg="gray.200" flex={1} key={level} order={level} rounded="sm" />
+              ))
+            : null}
+        </HStack>
         {value ? (
           <Text
             color="fg.muted"
-            flex={1}
+            flexShrink={0}
             fontSize="sm"
             fontVariantNumeric="tabular-nums"
-            textAlign={{ md: "right" }}
+            minW="4rem"
+            textAlign="right"
             whiteSpace="nowrap"
           >
             {value}
@@ -102,8 +135,8 @@ function CardStatRow({ label, rating, value }: { label: string; rating: Rating; 
           fontWeight="semibold"
           justifyContent="center"
           rounded="sm"
-          size="sm"
-          w="7.25rem"
+          size="md"
+          w="8.25rem"
         >
           {rating.label}
         </Badge>
@@ -208,7 +241,7 @@ export default function AmkPuntariPage() {
               <MetricRow
                 label="Opintojen keskeyttäjät tai alanvaihtajat"
                 rating={dropoutRating(selected.lahteePct, lahteeKa)}
-                value={selected.lahteePct != null ? `${ratioFormat.format(selected.lahteePct)} %` : undefined}
+                value={formatDropoutRatio(selected.lahteePct)}
               />
             </Stack>
           </Stack>
@@ -294,7 +327,7 @@ export default function AmkPuntariPage() {
                                 </Text>
                               </Stack>
 
-                              <Stack gap={2} mt="auto" pt={1}>
+                              <Stack gap={3} mt="auto" pt={1}>
                                 <CardStatRow
                                   label="Opiskelijatyytyväisyys"
                                   rating={scoreRating(t.avopKa, avopKa, 0.2)}
@@ -308,7 +341,7 @@ export default function AmkPuntariPage() {
                                 <CardStatRow
                                   label="Opintojen keskeyttäjät tai alanvaihtajat"
                                   rating={dropoutRating(t.lahteePct, lahteeKa)}
-                                  value={t.lahteePct != null ? `${ratioFormat.format(t.lahteePct)} %` : undefined}
+                                  value={formatDropoutRatio(t.lahteePct)}
                                 />
                               </Stack>
                             </Card.Body>
