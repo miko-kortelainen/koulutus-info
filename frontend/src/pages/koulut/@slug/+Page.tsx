@@ -1,6 +1,6 @@
 import { HStack, Link, Stack, Tabs } from "@chakra-ui/react";
 import { useState } from "react";
-import { HiOutlineChatAlt2, HiOutlineSparkles } from "react-icons/hi";
+import { HiOutlineSparkles } from "react-icons/hi";
 import { useData } from "vike-react/useData";
 import Pagination from "@/components/Pagination";
 import SchoolCard from "@/components/SchoolCard";
@@ -13,45 +13,27 @@ import SchoolStatistics from "@/pages/koulut/@slug/components/SchoolStatistics";
 import { COLORS } from "@/theme";
 
 export default function SchoolPage() {
-  const { schoolName, hasCutoffs, hasFeedback, toteutukset, statistics, statisticsYear } = useData<SchoolPageData>();
+  const { schoolName, hasCutoffs, toteutukset, statistics, statisticsYear } = useData<SchoolPageData>();
   const pageSize = 5;
   const [programPage, setProgramPage] = useState(1);
 
-  const subLinks =
-    hasCutoffs || hasFeedback ? (
-      <HStack align="flex-start" flexWrap="wrap" gap={{ base: 4, md: 6 }}>
-        {hasCutoffs ? (
-          <Link
-            display="flex"
-            fontSize="sm"
-            fontWeight="semibold"
-            gap={1}
-            href={`/koulut/${slugify(schoolName)}/pisterajat/`}
-            textDecoration="underline"
-            textDecorationColor="fg.accent"
-            textDecorationStyle="dotted"
-          >
-            <HiOutlineSparkles aria-hidden="true" color={COLORS.accentFg} />
-            Pisterajat
-          </Link>
-        ) : null}
-        {hasFeedback ? (
-          <Link
-            display="flex"
-            fontSize="sm"
-            fontWeight="semibold"
-            gap={1}
-            href={`/koulut/${slugify(schoolName)}/opiskelijapalautteet/`}
-            textDecoration="underline"
-            textDecorationColor="fg.accent"
-            textDecorationStyle="dotted"
-          >
-            <HiOutlineChatAlt2 aria-hidden="true" color={COLORS.accentFg} />
-            Opiskelijapalautteet
-          </Link>
-        ) : null}
-      </HStack>
-    ) : null;
+  const subLinks = hasCutoffs ? (
+    <HStack align="flex-start" flexWrap="wrap" gap={{ base: 4, md: 6 }}>
+      <Link
+        display="flex"
+        fontSize="sm"
+        fontWeight="semibold"
+        gap={1}
+        href={`/koulut/${slugify(schoolName)}/pisterajat/`}
+        textDecoration="underline"
+        textDecorationColor="fg.accent"
+        textDecorationStyle="dotted"
+      >
+        <HiOutlineSparkles aria-hidden="true" color={COLORS.accentFg} />
+        Pisterajat
+      </Link>
+    </HStack>
+  ) : null;
 
   const paginatedProgramList = toteutukset.slice((programPage - 1) * pageSize, programPage * pageSize);
   const programList = (

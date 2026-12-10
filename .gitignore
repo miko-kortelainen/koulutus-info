@@ -161,8 +161,6 @@ frontend/src/pages/todistusvalintalaskuri/SCORE_CALCULATION.md
 .claude
 AGENTS.md
 ideat.md
-datagen/amk-palaute.csv
-datagen/yliopisto-palaute.csv
 frontend/.config/opencode/opencode.jsonc
 yhteishaku-workspace.code-workspace
 frontend/src/pages/todistusvalintalaskuri/koulutus-info.code-workspace

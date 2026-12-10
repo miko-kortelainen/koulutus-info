@@ -11,8 +11,6 @@ const school = (overrides: Partial<SchoolListItem>): SchoolListItem => ({
   valitut: 2,
   ensisijaisetHakijat: 3,
   aloituspaikat: 5,
-  feedbackAverage: 4.1,
-  feedbackMaxScore: 5,
   ...overrides,
 });
 

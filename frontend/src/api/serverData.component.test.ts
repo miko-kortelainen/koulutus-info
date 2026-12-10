@@ -12,7 +12,6 @@ import {
   availableCutoffRounds,
   cutoffAlaNames,
   cutoffSchoolNames,
-  feedbackSchoolNames,
   formatSchoolName,
   lukioKuntaNames,
   lukioSchoolNames,
@@ -24,7 +23,6 @@ import {
   readKoulutustarpeet,
   readLukioKeskiarvotForSchool,
   readMeta,
-  readStudentFeedback,
   readTyollistyminen,
   readYoPisterajat,
   resolveLukioSchool,
@@ -63,11 +61,6 @@ const meta = {
   currentStatisticsRound: "2026_syksy",
   generatedAt: "2026-09-14T22:14:35Z",
   statisticsRounds: ["2026_syksy"],
-};
-
-const feedback = {
-  koulutusalat: {},
-  tilastot: { keskihajonta: 1, keskiarvo: 4, vastaajatLkm: 10 },
 };
 
 const cutoffSchool = (name: string, koulutusala: string) => ({
@@ -145,41 +138,6 @@ test("rejects school names that resolve to the same slug", () => {
   useDataFiles({ "schools.json": [{ name: "A B" }, { name: "A-B" }] });
 
   expect(() => schoolNames()).toThrow("School slug collision");
-});
-
-test("merges feedback datasets with their survey metadata", () => {
-  useDataFiles({
-    "opiskelijapalaute/amk-palaute.json": { "Aalto-ammattikorkeakoulu": feedback },
-    "opiskelijapalaute/yliopisto-palaute.json": { "Ääni-yliopisto": feedback },
-    "schools.json": [{ name: "Ääni-yliopisto" }, { name: "Aalto-ammattikorkeakoulu" }],
-  });
-
-  expect(readStudentFeedback()).toEqual({
-    "Aalto-ammattikorkeakoulu": { feedback, maxScore: 7, survey: "avop", year: 2025 },
-    "Ääni-yliopisto": { feedback, maxScore: 5, survey: "kandipalaute", year: 2025 },
-  });
-  expect(feedbackSchoolNames()).toEqual(["Aalto-ammattikorkeakoulu", "Ääni-yliopisto"]);
-});
-
-test("rejects a school found in both feedback datasets", () => {
-  useDataFiles({
-    "opiskelijapalaute/amk-palaute.json": { "Sama koulu": feedback },
-    "opiskelijapalaute/yliopisto-palaute.json": { "Sama koulu": feedback },
-  });
-
-  expect(() => readStudentFeedback()).toThrow("Student feedback schools found in both datasets: Sama koulu");
-});
-
-test("rejects feedback for a school missing from the catalog", () => {
-  useDataFiles({
-    "opiskelijapalaute/amk-palaute.json": {},
-    "opiskelijapalaute/yliopisto-palaute.json": { "Tuntematon yliopisto": feedback },
-    "schools.json": [{ name: "Aalto-yliopisto" }],
-  });
-
-  expect(() => readStudentFeedback()).toThrow(
-    "Student feedback schools missing from school catalog: Tuntematon yliopisto",
-  );
 });
 
 test("sorts and resolves lukio averages", () => {

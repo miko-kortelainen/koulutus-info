@@ -12,7 +12,6 @@ Yhteishaku.app auttaa tutustumaan korkeakoulujen ja toisen asteen yhteishaun til
 - Koulutusohjelmat
 - Trendit ja koulutustarve-ennusteet
 - Työllistymis- ja palkkatiedot koulutusaloittain ja ammateittain
-- Opiskelijapalautteen
 - Todistusvalinnan pistelaskurin
 
 ### Kehitystyökalut

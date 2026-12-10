@@ -1,7 +1,6 @@
 import type { PageContextServer } from "vike/types";
 import {
   cutoffSchoolNames,
-  feedbackSchoolNames,
   readAllProgramsWithAvailableCutoffs,
   readStatistics,
   resolveSchool,
@@ -12,7 +11,6 @@ import type { StatisticsEntry, ToteutusEntry } from "@/types.gen";
 export interface SchoolPageData {
   schoolName: string;
   hasCutoffs: boolean;
-  hasFeedback: boolean;
   toteutukset: ToteutusEntry[];
   statisticsYear: YearOption;
   statistics: StatisticsEntry[];
@@ -39,7 +37,6 @@ export const data = (pageContext: PageContextServer): SchoolPageData => {
   return {
     schoolName,
     hasCutoffs,
-    hasFeedback: feedbackSchoolNames().includes(schoolName),
     toteutukset: programs.flatMap((k) => k.toteutukset).filter((t) => t.oppilaitosNimi.fi === schoolName),
     statisticsYear,
     statistics: schoolStatistics(schoolName, statisticsYear),

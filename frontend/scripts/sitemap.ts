@@ -2,7 +2,6 @@ import { readdirSync, statSync, writeFileSync } from "node:fs";
 import {
   cutoffAlaNames,
   cutoffSchoolNames,
-  feedbackSchoolNames,
   lukioKuntaNames,
   lukioSchoolNames,
   programmeDataFile,
@@ -28,11 +27,9 @@ const yoPisterajatFiles = readdirSync("public/data/pisterajat/yo-kirjotukset")
   .filter((file) => file.endsWith(".json"))
   .map((file) => `pisterajat/yo-kirjotukset/${file}`);
 const currentStatisticsFile = `hakijamäärät/hakijamaarat-${CURRENT_YEAR.replace("_", "-")}.json`;
-const feedbackFiles = ["opiskelijapalaute/amk-palaute.json", "opiskelijapalaute/yliopisto-palaute.json"];
 const cutoffsLastmod = latestModifiedDate(cutoffFiles);
 const lukioKeskiarvotLastmod = latestModifiedDate(lukioKeskiarvotFiles);
 const yoPisterajatLastmod = latestModifiedDate(yoPisterajatFiles);
-const feedbackLastmod = latestModifiedDate(feedbackFiles);
 const statisticsLastmod = latestModifiedDate([currentStatisticsFile]);
 const profiliLastmod = latestModifiedDate(
   readdirSync("public/data/hakijaprofiili")
@@ -46,7 +43,6 @@ const schoolsLastmod = latestModifiedDate([
   ...programmeFiles,
   currentStatisticsFile,
   ...cutoffFiles,
-  ...feedbackFiles,
 ]);
 
 const hubPaths = new Set([
@@ -88,7 +84,6 @@ const lastmodFor = (path: string) => {
   }
   if (path === "/hakijaprofiili/") return profiliLastmod ?? statisticsLastmod;
   if (path === "/koulutukset/") return programmesLastmod;
-  if (path.endsWith("/opiskelijapalautteet/")) return feedbackLastmod;
   if (path === "/todistusvalintalaskuri/" || path.startsWith("/pisterajat/") || path.endsWith("/pisterajat/")) {
     return cutoffsLastmod;
   }
@@ -137,7 +132,6 @@ const paths = [
   "/tietosuojaseloste/",
   ...schoolNames().map((name) => `/koulut/${slugify(name)}/`),
   ...cutoffSchoolNames().map((name) => `/koulut/${slugify(name)}/pisterajat/`),
-  ...feedbackSchoolNames().map((name) => `/koulut/${slugify(name)}/opiskelijapalautteet/`),
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

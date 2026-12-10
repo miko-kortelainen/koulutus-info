@@ -20,8 +20,6 @@ const school = (overrides: Partial<SchoolListItem>): SchoolListItem => ({
   valitut: 2,
   ensisijaisetHakijat: 3,
   aloituspaikat: 5,
-  feedbackAverage: 4.1,
-  feedbackMaxScore: 5,
   ...overrides,
 });
 
@@ -85,7 +83,6 @@ test("replaces prerendered totals after a yhteishaku switch", async () => {
 
   expect(result.current.yearSchools[0]).toMatchObject({
     name: "Testikorkeakoulu",
-    feedbackAverage: 4.1,
     kaikkiHakijat: 23476,
     ensisijaisetHakijat: 9742,
   });

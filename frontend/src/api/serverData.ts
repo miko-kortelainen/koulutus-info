@@ -2,7 +2,6 @@ import fs from "node:fs";
 import {
   type AmmattienPalkatData,
   type EnnakointiKoulutustarpeet,
-  type FeedbackMaxScore,
   type HakijaprofiiliResponse,
   type KoulutusalaPalkatData,
   type LukioKeskiarvoEntry,
@@ -16,10 +15,8 @@ import {
   parseMeta,
   parseSchoolCatalog,
   parseStatistics,
-  parseStudentFeedback,
   parseTyollistyminen,
   parseYoPisterajat,
-  type StudentFeedback,
   type TyollistyminenData,
   type YoPisterajatRound,
 } from "@/api/dataValidation";
@@ -148,48 +145,6 @@ export const formatSchoolName = (name: string): string => {
   const short = readSchools().find((school) => school.name === name)?.shortName;
   return short ? `${name} (${short})` : name;
 };
-
-export type FeedbackSurvey = "avop" | "kandipalaute";
-
-export interface StudentFeedbackEntry {
-  feedback: StudentFeedback;
-  maxScore: FeedbackMaxScore;
-  survey: FeedbackSurvey;
-  year: number;
-}
-
-export const readStudentFeedback = (): Record<string, StudentFeedbackEntry> => {
-  const universityFeedback = readPublicData("opiskelijapalaute/yliopisto-palaute.json", (value, source) =>
-    parseStudentFeedback(value, source, 5),
-  );
-  const amkFeedback = readPublicData("opiskelijapalaute/amk-palaute.json", (value, source) =>
-    parseStudentFeedback(value, source, 7),
-  );
-  const duplicateSchools = Object.keys(universityFeedback).filter((name) => name in amkFeedback);
-  if (duplicateSchools.length > 0) {
-    throw new Error(`Student feedback schools found in both datasets: ${duplicateSchools.join(", ")}`);
-  }
-
-  const feedback: Record<string, StudentFeedbackEntry> = Object.fromEntries([
-    ...Object.entries(universityFeedback).map(([name, schoolFeedback]) => [
-      name,
-      { feedback: schoolFeedback, maxScore: 5, survey: "kandipalaute", year: 2025 },
-    ]),
-    ...Object.entries(amkFeedback).map(([name, schoolFeedback]) => [
-      name,
-      { feedback: schoolFeedback, maxScore: 7, survey: "avop", year: 2025 },
-    ]),
-  ]);
-  const knownSchoolNames = new Set(schoolNames());
-  const unknownSchools = Object.keys(feedback).filter((name) => !knownSchoolNames.has(name));
-  if (unknownSchools.length > 0) {
-    throw new Error(`Student feedback schools missing from school catalog: ${unknownSchools.join(", ")}`);
-  }
-  return feedback;
-};
-
-export const feedbackSchoolNames = (): string[] =>
-  Object.keys(readStudentFeedback()).sort((a, b) => a.localeCompare(b, "fi"));
 
 export const readKoulutustarpeet = (): EnnakointiKoulutustarpeet =>
   readPublicData("ennakointi/koulutustarpeet.json", parseKoulutustarpeet);
