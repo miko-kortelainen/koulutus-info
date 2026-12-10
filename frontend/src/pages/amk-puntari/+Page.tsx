@@ -1,4 +1,4 @@
-import { Badge, Box, Card, Heading, HStack, IconButton, SimpleGrid, Stack, Text } from "@chakra-ui/react";
+import { Badge, Box, Card, Grid, Heading, HStack, IconButton, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import { useMemo, useState } from "react";
 import { HiOutlineSortAscending, HiOutlineSortDescending } from "react-icons/hi";
 import { useData } from "vike-react/useData";
@@ -45,16 +45,25 @@ function dropoutRating(lahteePct: number | null, avg: number): Rating {
   return { label: "Paljon", bg: "tier.highBg", color: "tier.fg" };
 }
 
-function MetricCard({ eyebrow, rating, value }: { eyebrow: string; rating: Rating; value?: string }) {
+function MetricRow({ label, rating, value }: { label: string; rating: Rating; value?: string }) {
   return (
-    <Stack gap={1.5}>
-      <Text color="fg.muted" fontSize="xs" fontWeight="semibold" lineHeight="1.25">
-        {eyebrow}
+    <Grid
+      alignItems="center"
+      borderBottomWidth="1px"
+      borderColor="border"
+      columnGap={4}
+      py={3}
+      rowGap={1.5}
+      templateColumns={{ base: "1fr", md: "minmax(0, 1fr) 15rem" }}
+    >
+      <Text as="dt" fontSize="sm" fontWeight="semibold">
+        {label}
       </Text>
-      <HStack align="center" gap={2.5}>
+      <HStack as="dd" gap={{ base: 2.5, md: 4 }} m={0}>
         <Badge
           bg={rating.bg}
           color={rating.color}
+          flexShrink={0}
           fontWeight="semibold"
           justifyContent="center"
           rounded="sm"
@@ -64,12 +73,19 @@ function MetricCard({ eyebrow, rating, value }: { eyebrow: string; rating: Ratin
           {rating.label}
         </Badge>
         {value ? (
-          <Text color="gray.600" fontSize="xs" fontVariantNumeric="tabular-nums">
+          <Text
+            color="fg.muted"
+            flex={1}
+            fontSize="sm"
+            fontVariantNumeric="tabular-nums"
+            textAlign={{ md: "right" }}
+            whiteSpace="nowrap"
+          >
             {value}
           </Text>
         ) : null}
       </HStack>
-    </Stack>
+    </Grid>
   );
 }
 
@@ -158,46 +174,43 @@ export default function AmkPuntariPage() {
       />
       <PageContainer align="flex-start">
         <Stack gap={10} width="full">
-          <Stack gap={{ base: 4, md: 6 }} width="full">
+          <Stack gap={4} width="full">
             <Heading as="h2" size={{ base: "md", md: "lg" }}>
               {selected.nimi}
             </Heading>
 
-            <SimpleGrid alignItems="start" columns={{ base: 1, md: 3 }} gap={{ base: 4, md: 6 }}>
-              <MetricCard
-                eyebrow="Opiskelijatyytyväisyys"
+            <Stack as="dl" borderColor="border" borderTopWidth="1px" gap={0} m={0} width="full">
+              <MetricRow
+                label="Opiskelijatyytyväisyys"
                 rating={scoreRating(selected.avopKa, avopKa, 0.2)}
                 value={`${ratioFormat.format(selected.avopKa)} / 7`}
               />
 
-              <MetricCard
-                eyebrow="Opetuksen laatu"
+              <MetricRow
+                label="Opetuksen laatu"
                 rating={scoreRating(selected.opetusOpiskeluKa, opetusOpiskeluKa, 0.2)}
                 value={
                   selected.opetusOpiskeluKa != null ? `${ratioFormat.format(selected.opetusOpiskeluKa)} / 7` : undefined
                 }
               />
 
-              <MetricCard
-                eyebrow="Harjoittelun laatu"
+              <MetricRow
+                label="Harjoittelun laatu"
                 rating={scoreRating(selected.harjoitteluKa, harjoitteluKa, 0.25)}
                 value={selected.harjoitteluKa != null ? `${ratioFormat.format(selected.harjoitteluKa)} / 7` : undefined}
               />
-            </SimpleGrid>
-
-            <SimpleGrid alignItems="start" columns={{ base: 1, md: 2 }} gap={{ base: 4, md: 6 }}>
-              <MetricCard
-                eyebrow="Opintojen hyöty työelämässä"
+              <MetricRow
+                label="Opintojen hyöty työelämässä"
                 rating={scoreRating(selected.tyoVarmuus, tyoVarmuusKa, 0.3)}
                 value={selected.tyoVarmuus != null ? `${ratioFormat.format(selected.tyoVarmuus)} / 6` : undefined}
               />
 
-              <MetricCard
-                eyebrow="Opintojen keskeyttäjät tai alanvaihtajat"
+              <MetricRow
+                label="Opintojen keskeyttäjät tai alanvaihtajat"
                 rating={dropoutRating(selected.lahteePct, lahteeKa)}
                 value={selected.lahteePct != null ? `${ratioFormat.format(selected.lahteePct)} %` : undefined}
               />
-            </SimpleGrid>
+            </Stack>
           </Stack>
 
           <Stack gap={4} width="full">
