@@ -43,7 +43,6 @@ Additional static datasets in `public/data/` are maintained separately from the 
 - `hakijaprofiili/hakijaprofiili-*.json` – applicant age and gender distributions
 - `ennakointi/koulutustarpeet.json` – education-need forecasts
 - `tyollistyminen/{tyollistyminen,koulutusalojen-palkat,ammattien-palkat}-2024.json` – employment rates and median salaries by study field and occupation for `/tyollistyminen/`
-- `opiskelijapalaute/{yliopisto,amk}-palaute.json` – Kandipalaute and AVOP survey summaries
 
 ### WebMCP
 
@@ -64,7 +63,7 @@ flowchart LR
     generator --> json["public/data/*.json"]
     generator --> manifest["generated/dataManifest.ts<br/>generated/toinenAsteYears.ts"]
     cutoffCsv["cutoff CSV"] --> cutoffConverter["Go cutoff converter"] --> json
-    staticImports["manual datasets<br/>lukio · YO · todistusvalinta<br/>hakijaprofiili · ennakointi<br/>työllistyminen · palaute"] --> json
+    staticImports["manual datasets<br/>lukio · YO · todistusvalinta<br/>hakijaprofiili · ennakointi<br/>työllistyminen"] --> json
   end
 
   subgraph prerender["Vike prerender"]
@@ -114,7 +113,6 @@ flowchart TB
     schoolIndex["/koulut/<br/>SchoolIndexPage"] --> schoolIndexParts["YearControl · SortControl<br/>useSchoolListStatistics · SchoolListCard"]
     schoolIndex --> school["/koulut/:slug/<br/>SchoolPage"] --> schoolParts["SchoolCard · SchoolStatistics<br/>DegreeStatsCard · Pagination"]
     school --> schoolCutoffs["/koulut/:slug/pisterajat/<br/>CutoffPage"]
-    school --> schoolFeedback["/koulut/:slug/opiskelijapalautteet/<br/>FeedbackPage"] --> schoolFeedbackParts["StudentFeedback"]
     schoolCutoffs --> schoolCutoffParts["PistelaskuriCta · SearchInput · OptionSelect<br/>useFilteredProgrammes · CutoffCard"]
     cutoffIndex["/pisterajat/<br/>CutoffIndexPage"] --> fieldCutoffs["/pisterajat/:ala/<br/>AlaCutoffPage"]
     cutoffIndex --> schoolCutoffs

@@ -1,5 +1,4 @@
-const description =
-  "Yhteishaun yliopistot ja ammattikorkeakoulut: hakijamäärät, sisäänpääsyprosentit, hakijapaine ja opiskelijapalautteen keskiarvot.";
+const description = "Yhteishaun yliopistot ja ammattikorkeakoulut: hakijamäärät, sisäänpääsyprosentit ja hakijapaine.";
 
 export function Head() {
   return (

@@ -31,7 +31,7 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
   1. Etusivu `/` ([src/pages/index/+Page.tsx](src/pages/index/+Page.tsx)) – käyttää koko näkymän Hero-osiota.
   2. Virhesivu (`404` / virhe, [src/pages/_error/+Page.tsx](src/pages/_error/+Page.tsx)) – keskitetty tilanäkymä.
   3. Yksittäiset opas-artikkelit `/oppaat/<slug>/` ([src/pages/oppaat/components/GuideLayout.tsx](src/pages/oppaat/components/GuideLayout.tsx)) – kapea (`42rem`) lukuleveys, päivämäärä ja TL;DR-nosto.
-- Kaikilla muilla sivuilla — mukaan lukien tukisivut (`/oppaat/`, `/ukk/`, `/palaute/`, `/asenna/`, `/mediakortti/`, `/tietosuojaseloste/`) ja dynaamiset alasivut (`/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/koulut/@slug/opiskelijapalautteet/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`) — käytetään `PageIntro`-komponenttia.
+- Kaikilla muilla sivuilla — mukaan lukien tukisivut (`/oppaat/`, `/ukk/`, `/palaute/`, `/asenna/`, `/mediakortti/`, `/tietosuojaseloste/`) ja dynaamiset alasivut (`/koulut/@slug/`, `/koulut/@slug/pisterajat/`, `/pisterajat/@ala/`, `/lukiot/@slug/`, `/lukiot/kaupungit/@kunta/`) — käytetään `PageIntro`-komponenttia.
 
 ### 1.2 Sivutyypit (3 arkkityyppiä)
 

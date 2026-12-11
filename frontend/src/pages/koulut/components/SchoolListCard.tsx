@@ -1,6 +1,6 @@
 import { Badge, Card, HStack, Separator, SimpleGrid, Stack, Stat, Text } from "@chakra-ui/react";
 import { HiOutlineAcademicCap } from "react-icons/hi";
-import { formatCount, formatSisaanpaasyprosentti, getHakijapaine, getTier, ratioFormat } from "@/lib/statistics";
+import { formatCount, formatSisaanpaasyprosentti, getHakijapaine, getTier } from "@/lib/statistics";
 import type { SchoolListItem } from "@/pages/koulut/+data";
 import { COLORS } from "@/theme";
 
@@ -17,7 +17,7 @@ export default function SchoolListCard({ school }: SchoolListCardProps) {
   const tier = hakijapaine != null ? getTier(hakijapaine) : null;
 
   const stats = (
-    <SimpleGrid columns={{ base: 2, md: 4 }}>
+    <SimpleGrid columns={{ base: 2, md: 3 }}>
       <Stat.Root
         borderBottomWidth={{ base: "1px", md: "0" }}
         borderColor="border"
@@ -56,7 +56,6 @@ export default function SchoolListCard({ school }: SchoolListCardProps) {
         borderColor="border"
         borderInlineStartWidth={{ base: "0", md: "1px" }}
         gap={1}
-        pe={3}
         ps={{ base: 0, md: 3 }}
         pt={{ base: 3, md: 0 }}
         size={{ base: "sm", md: "md" }}
@@ -66,24 +65,6 @@ export default function SchoolListCard({ school }: SchoolListCardProps) {
         </Stat.Label>
         <Stat.ValueText fontSize={{ base: "md", md: "lg" }} fontWeight="semibold">
           {formatCount(school.ensisijaisetHakijat)}
-        </Stat.ValueText>
-      </Stat.Root>
-
-      <Stat.Root
-        borderColor="border"
-        borderInlineStartWidth="1px"
-        gap={1}
-        ps={3}
-        pt={{ base: 3, md: 0 }}
-        size={{ base: "sm", md: "md" }}
-      >
-        <Stat.Label color="fg.muted" fontSize={{ base: "xs", md: "sm" }}>
-          Opiskelijapalaute (ka.)
-        </Stat.Label>
-        <Stat.ValueText fontSize={{ base: "md", md: "lg" }} fontWeight="semibold">
-          {school.feedbackAverage == null || school.feedbackMaxScore == null
-            ? "–"
-            : `${ratioFormat.format(school.feedbackAverage)} / ${school.feedbackMaxScore}`}
         </Stat.ValueText>
       </Stat.Root>
     </SimpleGrid>

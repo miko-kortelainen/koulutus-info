@@ -1001,26 +1001,10 @@ test("/koulut: lists schools by sector and switches tabs", async ({ page }) => {
 
   await expect(page.getByRole("tabpanel").getByRole("link").first()).toBeVisible();
   await expect(page.getByRole("tabpanel").getByText("Sisäänpääsyprosentti").first()).toBeVisible();
-  await expect(page.getByRole("tabpanel").getByText("Opiskelijapalaute (ka.)").first()).toBeVisible();
-  await expect(page.getByRole("tabpanel").getByText("3,92 / 5").first()).toBeVisible();
 
   await page.getByRole("tab", { name: "Ammattikorkeakoulut" }).click();
   await expect(page.getByRole("tabpanel").getByRole("link").first()).toBeVisible();
-  await expect(page.getByRole("tabpanel").getByText("Opiskelijapalaute (ka.)").first()).toBeVisible();
-  await expect(page.getByRole("tabpanel").getByText("5,40 / 7").first()).toBeVisible();
-});
-
-test("/koulut: sorts university and AMK schools by feedback average", async ({ page }) => {
-  await page.goto("/koulut/");
-  const firstLink = page.getByRole("tabpanel").getByRole("link").first();
-
-  await page.getByRole("combobox", { name: "Järjestys" }).click();
-  await page.getByRole("option", { name: "Korkein keskiarvo" }).click();
-
-  await expect(firstLink).toHaveAttribute("href", "/koulut/lappeenrannan-lahden-teknillinen-yliopisto-lut/");
-
-  await page.getByRole("tab", { name: "Ammattikorkeakoulut" }).click();
-  await expect(firstLink).toHaveAttribute("href", "/koulut/lapin-ammattikorkeakoulu/");
+  await expect(page.getByRole("tabpanel").getByText("Sisäänpääsyprosentti").first()).toBeVisible();
 });
 
 test("/koulut/:slug: selecting a school opens its detail page", async ({ page }) => {
@@ -1068,25 +1052,6 @@ test("/koulut/:slug: paginates Yhteishaku 2027 programmes", async ({ page }) => 
   }).toPass();
 });
 
-test("/koulut/:slug/opiskelijapalautteet: opens AMK feedback", async ({ page }) => {
-  await page.goto("/koulut/centria-ammattikorkeakoulu/");
-  await page.getByRole("link", { name: "Opiskelijapalautteet" }).click();
-
-  await expect(page).toHaveURL("/koulut/centria-ammattikorkeakoulu/opiskelijapalautteet/");
-  await expect(
-    page.getByRole("heading", {
-      exact: true,
-      level: 1,
-      name: "Centria-ammattikorkeakoulu opiskelijapalautteet",
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Vuoden 2025 opiskelijapalautteen vastauksien keskiarvot koulutusaloittain."),
-  ).toBeVisible();
-  await expect(page.getByText("Ammattikorkeakoulujen opiskelijapalaute (AVOP).")).toBeVisible();
-  await expect(page.getByText("5,40 / 7", { exact: true })).toBeVisible();
-});
-
 test("/koulut/:slug: switches which yhteishaku hakijamäärät are shown", async ({ page }) => {
   await page.goto("/koulut/centria-ammattikorkeakoulu/");
   await selectTab(page, "Hakijamäärät");
@@ -1100,21 +1065,11 @@ test("/koulut/:slug: switches which yhteishaku hakijamäärät are shown", async
   await expect(page.getByRole("tabpanel").getByText("Sosionomi (AMK), monimuotototeutus / Kokkola")).toHaveCount(0);
 });
 
-test("/koulut/:slug: switches detail tab and opens feedback", async ({ page }) => {
+test("/koulut/:slug: switches detail tab", async ({ page }) => {
   await page.goto("/koulut/jyvaskylan-yliopisto/");
   await selectTab(page, "Hakijamäärät");
 
   await expect(page.getByRole("tabpanel").getByText("Hakijat").first()).toBeVisible();
-  await page.getByRole("link", { name: "Opiskelijapalautteet" }).click();
-
-  await expect(page).toHaveURL("/koulut/jyvaskylan-yliopisto/opiskelijapalautteet/");
-  await expect(
-    page.getByRole("heading", { exact: true, level: 1, name: "Jyväskylän yliopisto opiskelijapalautteet" }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Vuoden 2025 opiskelijapalautteen vastauksien keskiarvot koulutusaloittain."),
-  ).toBeVisible();
-  await expect(page.getByText("3,97 / 5", { exact: true })).toBeVisible();
 });
 
 test("/koulut/:slug/pisterajat: shows complete current-round programme cutoff cards", async ({ page }) => {

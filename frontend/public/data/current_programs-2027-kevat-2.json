@@ -1246,17 +1246,17 @@
     "tutkintotaso": "ylempi",
     "toteutukset": [
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000002756",
+        "toteutusOid": "1.2.246.562.17.00000000000000028030",
         "toteutusNimi": {
-          "fi": "Biologia, maisteri (2 v)"
+          "fi": "Biologia, Joensuu, filosofian maisteri (2 v)"
         },
         "oppilaitosNimi": {
-          "fi": "Turun yliopisto",
-          "sv": "Åbo universitet",
-          "en": "University of Turku"
+          "fi": "Itä-Suomen yliopisto",
+          "sv": "Östra Finlands Universitet",
+          "en": "University of Eastern Finland"
         },
         "kunnat": [
-          "Turku"
+          "Joensuu"
         ],
         "koulutusalat": [
           "Luonnontieteet"
@@ -1302,17 +1302,17 @@
     "tutkintotaso": "ylempi",
     "toteutukset": [
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000028030",
+        "toteutusOid": "1.2.246.562.17.00000000000000002756",
         "toteutusNimi": {
-          "fi": "Biologia, Joensuu, filosofian maisteri (2 v)"
+          "fi": "Biologia, maisteri (2 v)"
         },
         "oppilaitosNimi": {
-          "fi": "Itä-Suomen yliopisto",
-          "sv": "Östra Finlands Universitet",
-          "en": "University of Eastern Finland"
+          "fi": "Turun yliopisto",
+          "sv": "Åbo universitet",
+          "en": "University of Turku"
         },
         "kunnat": [
-          "Joensuu"
+          "Turku"
         ],
         "koulutusalat": [
           "Luonnontieteet"
@@ -1719,6 +1719,34 @@
         ],
         "koulutusalat": [
           "Humanistiset alat"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Tradenomi (ylempi AMK), talous, hallinto ja markkinointi",
+      "sv": "Tradenom (högre YH), ekonomi, förvaltning och marknadsföring",
+      "en": "MBA (UAS), Econ., Adm., Mark."
+    },
+    "sektori": "amk",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044352",
+        "toteutusNimi": {
+          "fi": "Digitalisaation kehittäminen ja  johtaminen, tradenomi (YAMK), verkkototeutus"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Kauppa, hallinto ja oikeustieteet"
         ]
       }
     ]
@@ -5892,9 +5920,43 @@
     "tutkintotaso": "alempi",
     "toteutukset": [
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000003029",
+        "toteutusOid": "1.2.246.562.17.00000000000000044347",
         "toteutusNimi": {
-          "fi": "Insinööri (AMK), energia- ja ympäristötekniikka, monimuotototeutus, VAMK"
+          "fi": "Energiatekniikka, Insinööri (AMK)"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Tekniikan alat"
+        ]
+      },
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044349",
+        "toteutusNimi": {
+          "fi": "Insinööri (AMK), ympäristöteknologia, päivätoteutus"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Tekniikan alat"
+        ]
+      },
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044351",
+        "toteutusNimi": {
+          "fi": "Insinööri (AMK), energia- ja ympäristötekniikka, monimuotototeutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -6195,34 +6257,6 @@
   },
   {
     "nimi": {
-      "fi": "Insinööri (AMK), energiatekniikka",
-      "sv": "Ingenjör (YH), energiteknik",
-      "en": "Bachelor of Engineering (UAS), Energy Engineering"
-    },
-    "sektori": "amk",
-    "tutkintotaso": "alempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000003580",
-        "toteutusNimi": {
-          "fi": "Insinööri (AMK), energiatekniikka, päivätoteutus, VAMK"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
-        ],
-        "koulutusalat": [
-          "Tekniikan alat"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
       "fi": "Insinööri (AMK), bio- ja elintarviketekniikka",
       "sv": "Ingenjör (YH), bio- och livsmedelsteknik",
       "en": "Bachelor of Engineering (UAS), Biotechnology, Food Industry"
@@ -6261,7 +6295,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000002138",
         "toteutusNimi": {
-          "fi": "Insinööri (AMK), konetekniikka, päivätoteutus, VAMK"
+          "fi": "Insinööri (AMK), konetekniikka, päivätoteutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -6278,7 +6312,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000003528",
         "toteutusNimi": {
-          "fi": "Insinööri (AMK), konetekniikka, monimuotototeutus, VAMK"
+          "fi": "Insinööri (AMK), konetekniikka, monimuotototeutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -7640,7 +7674,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000002439",
         "toteutusNimi": {
-          "fi": "Insinööri (AMK), sähkö- ja automaatiotekniikka, päivätoteutus, VAMK"
+          "fi": "Insinööri (AMK), sähkö- ja automaatiotekniikka, päivätoteutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -8123,6 +8157,23 @@
     "sektori": "amk",
     "tutkintotaso": "alempi",
     "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044348",
+        "toteutusNimi": {
+          "fi": "Insinööri (AMK), tietotekniikka, päivätoteutus"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Tietojenkäsittely ja tietoliikenne"
+        ]
+      },
       {
         "toteutusOid": "1.2.246.562.17.00000000000000003329",
         "toteutusNimi": {
@@ -8614,51 +8665,6 @@
   },
   {
     "nimi": {
-      "fi": "Insinööri (AMK), tietotekniikka",
-      "sv": "Ingenjör (YH), datateknik",
-      "en": "BEng (UAS), IT"
-    },
-    "sektori": "amk",
-    "tutkintotaso": "alempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000040652",
-        "toteutusNimi": {
-          "fi": "Älykkään liiketoiminnan ja tekoälyn johtaminen, insinööri (YAMK), verkkototeutus"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
-        ],
-        "koulutusalat": [
-          "Tietojenkäsittely ja tietoliikenne"
-        ]
-      },
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000002425",
-        "toteutusNimi": {
-          "fi": "Insinööri (AMK), tietotekniikka, päivätoteutus, VAMK"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
-        ],
-        "koulutusalat": [
-          "Tietojenkäsittely ja tietoliikenne"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
       "fi": "Insinööri (AMK), tuotantotalous",
       "sv": "Ingenjör (YH), produktionsekonomi",
       "en": "Bachelor of Engineering (UAS), Industrial Management"
@@ -8669,7 +8675,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000035682",
         "toteutusNimi": {
-          "fi": "Insinööri (AMK), tuotantotalous, päivätoteutus, VAMK"
+          "fi": "Insinööri (AMK), tuotantotalous, päivätoteutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -8930,34 +8936,6 @@
   },
   {
     "nimi": {
-      "fi": "Insinööri (AMK), ympäristötekniikka",
-      "sv": "Ingenjör (YH), miljöteknik",
-      "en": "Bachelor of Engineering (UAS), Environmental Engineering"
-    },
-    "sektori": "amk",
-    "tutkintotaso": "alempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000003592",
-        "toteutusNimi": {
-          "fi": "Insinööri (AMK), ympäristöteknologia, päivätoteutus, VAMK"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
-        ],
-        "koulutusalat": [
-          "Tekniikan alat"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
       "fi": "Insinööri (ylempi AMK), muu tai tuntematon tekniikka",
       "sv": "Ingenjör (högre YH), annat eller okänt tekniskt område",
       "en": "Master of Engineering (UAS), Other or Unknown Technology"
@@ -9200,8 +9178,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Tekniikan alat"
@@ -10810,7 +10787,6 @@
           "en": "University of Turku"
         },
         "kunnat": [
-          "Turku",
           "Pori"
         ],
         "koulutusalat": [
@@ -11324,34 +11300,6 @@
   },
   {
     "nimi": {
-      "fi": "Luonnont. kand., kemia",
-      "sv": "Nat. kand., kemi",
-      "en": "Bachelor of Science, Chemistry"
-    },
-    "sektori": "yo",
-    "tutkintotaso": "alempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000028056",
-        "toteutusNimi": {
-          "fi": "Kemia, Joensuu, luonnontieteiden kandidaatti ja filosofian maisteri (3 v + 2 v)"
-        },
-        "oppilaitosNimi": {
-          "fi": "Itä-Suomen yliopisto",
-          "sv": "Östra Finlands Universitet",
-          "en": "University of Eastern Finland"
-        },
-        "kunnat": [
-          "Joensuu"
-        ],
-        "koulutusalat": [
-          "Luonnontieteet"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
       "fi": "Fil. maist., kemia",
       "sv": "Fil. mag., kemi",
       "en": "Master of Science, Chemistry"
@@ -11371,6 +11319,34 @@
         },
         "kunnat": [
           "Turku"
+        ],
+        "koulutusalat": [
+          "Luonnontieteet"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Luonnont. kand., kemia",
+      "sv": "Nat. kand., kemi",
+      "en": "Bachelor of Science, Chemistry"
+    },
+    "sektori": "yo",
+    "tutkintotaso": "alempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000028056",
+        "toteutusNimi": {
+          "fi": "Kemia, Joensuu, luonnontieteiden kandidaatti ja filosofian maisteri (3 v + 2 v)"
+        },
+        "oppilaitosNimi": {
+          "fi": "Itä-Suomen yliopisto",
+          "sv": "Östra Finlands Universitet",
+          "en": "University of Eastern Finland"
+        },
+        "kunnat": [
+          "Joensuu"
         ],
         "koulutusalat": [
           "Luonnontieteet"
@@ -14185,7 +14161,6 @@
           "en": "University of Turku"
         },
         "kunnat": [
-          "Turku",
           "Rauma"
         ],
         "koulutusalat": [
@@ -15399,7 +15374,6 @@
           "en": "University of Turku"
         },
         "kunnat": [
-          "Turku",
           "Rauma"
         ],
         "koulutusalat": [
@@ -15736,34 +15710,6 @@
         ],
         "koulutusalat": [
           "Terveys- ja hyvinvointialat"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
-      "fi": "Medianomi (ylempi AMK)",
-      "sv": "Medianom (högre YH)",
-      "en": "Master of Culture and Arts (UAS), Media"
-    },
-    "sektori": "amk",
-    "tutkintotaso": "ylempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000043754",
-        "toteutusNimi": {
-          "fi": "Luova johtajuus (Ylempi AMK), verkko-opinnot"
-        },
-        "oppilaitosNimi": {
-          "fi": "LAB-ammattikorkeakoulu",
-          "sv": "LAB-ammattikorkeakoulu",
-          "en": "LAB University of Applied Sciences"
-        },
-        "kunnat": [
-          "Lahti"
-        ],
-        "koulutusalat": [
-          "Taiteet ja kulttuurialat"
         ]
       }
     ]
@@ -21558,17 +21504,17 @@
     "tutkintotaso": "ylempi",
     "toteutukset": [
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000027810",
+        "toteutusOid": "1.2.246.562.17.00000000000000003131",
         "toteutusNimi": {
-          "fi": "Ruotsin kieli, Joensuu, filosofian maisteri (2 v)"
+          "fi": "Maisterihaku, Ruotsin kieli, filosofian maisteri (2 v)"
         },
         "oppilaitosNimi": {
-          "fi": "Itä-Suomen yliopisto",
-          "sv": "Östra Finlands Universitet",
-          "en": "University of Eastern Finland"
+          "fi": "Oulun yliopisto",
+          "sv": "Uleåborgs universitet",
+          "en": "University of Oulu"
         },
         "kunnat": [
-          "Joensuu"
+          "Oulu"
         ],
         "koulutusalat": [
           "Humanistiset alat"
@@ -21586,17 +21532,17 @@
     "tutkintotaso": "ylempi",
     "toteutukset": [
       {
-        "toteutusOid": "1.2.246.562.17.00000000000000003131",
+        "toteutusOid": "1.2.246.562.17.00000000000000027810",
         "toteutusNimi": {
-          "fi": "Maisterihaku, Ruotsin kieli, filosofian maisteri (2 v)"
+          "fi": "Ruotsin kieli, Joensuu, filosofian maisteri (2 v)"
         },
         "oppilaitosNimi": {
-          "fi": "Oulun yliopisto",
-          "sv": "Uleåborgs universitet",
-          "en": "University of Oulu"
+          "fi": "Itä-Suomen yliopisto",
+          "sv": "Östra Finlands Universitet",
+          "en": "University of Eastern Finland"
         },
         "kunnat": [
-          "Oulu"
+          "Joensuu"
         ],
         "koulutusalat": [
           "Humanistiset alat"
@@ -21970,7 +21916,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000003085",
         "toteutusNimi": {
-          "fi": "Sairaanhoitaja (AMK), päivätoteutus, VAMK"
+          "fi": "Sairaanhoitaja (AMK), päivätoteutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -23216,34 +23162,6 @@
         },
         "kunnat": [
           "Helsinki"
-        ],
-        "koulutusalat": [
-          "Terveys- ja hyvinvointialat"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
-      "fi": "Sosiaali- ja terveysalan AMK-jatkotutkinto, muu tai tuntematon ala",
-      "sv": "Social- och hälsovårdsbranschen, påbyggnadsexamen vid YH: annat eller okänt område",
-      "en": "Postgraduate Polytechnic Degree in Health Care, Other or Unknown Field"
-    },
-    "sektori": "amk",
-    "tutkintotaso": "ylempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000000890",
-        "toteutusNimi": {
-          "fi": "Erillishaku: Sosiaali- ja terveysala ylempi AMK, kehittäminen ja johtaminen, VAMK "
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
         ],
         "koulutusalat": [
           "Terveys- ja hyvinvointialat"
@@ -25607,7 +25525,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000002391",
         "toteutusNimi": {
-          "fi": "Sosionomi (AMK), päivätoteutus, VAMK"
+          "fi": "Sosionomi (AMK), päivätoteutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -29781,7 +29699,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000010189",
         "toteutusNimi": {
-          "fi": "Tradenomi AMK, kansainvälinen kauppa, verkkototeutus, VAMK"
+          "fi": "Tradenomi AMK, kansainvälinen kauppa, verkkototeutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -30773,7 +30691,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000003258",
         "toteutusNimi": {
-          "fi": "Tradenomi AMK, tietojenkäsittely, verkkototeutus, VAMK"
+          "fi": "Tradenomi AMK, tietojenkäsittely, verkkototeutus"
         },
         "oppilaitosNimi": {
           "fi": "Vaasan ammattikorkeakoulu",
@@ -31312,8 +31230,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"
@@ -31593,8 +31510,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"
@@ -31903,51 +31819,6 @@
         },
         "kunnat": [
           "Tampere"
-        ],
-        "koulutusalat": [
-          "Kauppa, hallinto ja oikeustieteet"
-        ]
-      }
-    ]
-  },
-  {
-    "nimi": {
-      "fi": "Tradenomi (ylempi AMK), talous, hallinto ja markkinointi",
-      "sv": "Tradenom (högre YH), ekonomi, förvaltning och marknadsföring",
-      "en": "MBA (UAS), Econ., Adm., Mark."
-    },
-    "sektori": "amk",
-    "tutkintotaso": "ylempi",
-    "toteutukset": [
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000040655",
-        "toteutusNimi": {
-          "fi": "Älykkään liiketoiminnan ja tekoälyn johtaminen, tradenomi (YAMK), verkkototeutus"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
-        ],
-        "koulutusalat": [
-          "Kauppa, hallinto ja oikeustieteet"
-        ]
-      },
-      {
-        "toteutusOid": "1.2.246.562.17.00000000000000020505",
-        "toteutusNimi": {
-          "fi": "Digitalisaation kehittäminen ja  johtaminen, tradenomi (YAMK), verkkototeutus"
-        },
-        "oppilaitosNimi": {
-          "fi": "Vaasan ammattikorkeakoulu",
-          "sv": "Vaasan ammattikorkeakoulu",
-          "en": "Vaasa University of Applied Sciences"
-        },
-        "kunnat": [
-          "Vaasa"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"
@@ -33193,6 +33064,34 @@
   },
   {
     "nimi": {
+      "fi": "Sosiaali- ja terveysalan AMK-jatkotutkinto, muu tai tuntematon ala",
+      "sv": "Social- och hälsovårdsbranschen, påbyggnadsexamen vid YH: annat eller okänt område",
+      "en": "Postgraduate Polytechnic Degree in Health Care, Other or Unknown Field"
+    },
+    "sektori": "amk",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044354",
+        "toteutusNimi": {
+          "fi": "Vaikuttava sote-johtaminen, YAMK"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Terveys- ja hyvinvointialat"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
       "fi": "Liikuntatieteiden maisteri",
       "sv": "Magister i gymnastik- och idrottsvetenskaper",
       "en": "Master of Science (Sport and Health Sciences)"
@@ -33443,7 +33342,7 @@
           "en": "University of Turku"
         },
         "kunnat": [
-          "Turku"
+          "Rauma"
         ],
         "koulutusalat": [
           "Kasvatusalat"
@@ -33460,6 +33359,7 @@
           "en": "University of Turku"
         },
         "kunnat": [
+          "Turku",
           "Rauma"
         ],
         "koulutusalat": [
@@ -35598,6 +35498,62 @@
         },
         "kunnat": [
           "Tampere"
+        ],
+        "koulutusalat": [
+          "Kauppa, hallinto ja oikeustieteet"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Insinööri (ylempi AMK), tietotekniikka",
+      "sv": "Ingenjör (högre YH), datateknik",
+      "en": "Master of Engineering (UAS), Information Technology"
+    },
+    "sektori": "amk",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044355",
+        "toteutusNimi": {
+          "fi": "Älykkään liiketoiminnan ja tekoälyn johtaminen, insinööri (YAMK), verkkototeutus"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Tietojenkäsittely ja tietoliikenne"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
+      "fi": "Tradenomi (ylempi AMK), talous, hallinto ja markkinointi",
+      "sv": "Tradenom (högre YH), ekonomi, förvaltning och marknadsföring",
+      "en": "MBA (UAS), Econ., Adm., Mark."
+    },
+    "sektori": "amk",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000044356",
+        "toteutusNimi": {
+          "fi": "Älykkään liiketoiminnan ja tekoälyn johtaminen, tradenomi (YAMK), verkkototeutus"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan ammattikorkeakoulu",
+          "sv": "Vaasan ammattikorkeakoulu",
+          "en": "Vaasa University of Applied Sciences"
+        },
+        "kunnat": [
+          "Vaasa"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"

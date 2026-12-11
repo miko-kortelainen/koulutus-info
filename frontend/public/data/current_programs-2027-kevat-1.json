@@ -3176,6 +3176,35 @@
   },
   {
     "nimi": {
+      "fi": "Dipl.ins., tietoliikennetekniikka",
+      "sv": "Dipl.ing., datakommunikationsteknik",
+      "en": "Master of Science (Technology), Telecommunications Technology"
+    },
+    "sektori": "yo",
+    "tutkintotaso": "ylempi",
+    "toteutukset": [
+      {
+        "toteutusOid": "1.2.246.562.17.00000000000000026963",
+        "toteutusNimi": {
+          "fi": "Tietojenkäsittely ja digitaaliset järjestelmät, diplomi-insinööri tai kauppatieteiden maisteri (2 v)",
+          "en": "Computing and Digital Systems, Master of Science (Technology or Economics and Business Administration) (2 years)"
+        },
+        "oppilaitosNimi": {
+          "fi": "Vaasan yliopisto",
+          "sv": "Vasa universitet",
+          "en": "University of Vaasa"
+        },
+        "kunnat": [
+          "Vaasa"
+        ],
+        "koulutusalat": [
+          "Tietojenkäsittely ja tietoliikenne"
+        ]
+      }
+    ]
+  },
+  {
+    "nimi": {
       "fi": "Teatteritaiteen maisteri",
       "sv": "Magister i teaterkonst",
       "en": "Master of Arts (Theatre and Drama)"
@@ -7201,8 +7230,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"
@@ -7435,7 +7463,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000001451",
         "toteutusNimi": {
-          "en": "Master of Business Administration, International Business Management (part-time), KAMK"
+          "en": "Master of Business Administration, International Business Management (online studies), KAMK"
         },
         "oppilaitosNimi": {
           "fi": "Kajaanin ammattikorkeakoulu",
@@ -7463,7 +7491,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000000746",
         "toteutusNimi": {
-          "en": "Master's Degree in Global Business Management (full time), KAMK"
+          "en": "Master's Degree in Global Business Management (full-time studies), KAMK"
         },
         "oppilaitosNimi": {
           "fi": "Kajaanin ammattikorkeakoulu",
@@ -7499,8 +7527,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Kauppa, hallinto ja oikeustieteet"
@@ -7881,8 +7908,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Tekniikan alat"
@@ -8168,8 +8194,7 @@
           "en": "Metropolia University of Applied Sciences"
         },
         "kunnat": [
-          "Helsinki",
-          "Vantaa"
+          "Helsinki"
         ],
         "koulutusalat": [
           "Tekniikan alat"
@@ -8472,7 +8497,7 @@
       {
         "toteutusOid": "1.2.246.562.17.00000000000000033141",
         "toteutusNimi": {
-          "en": "Master's Degree in Tourism Business Management (full time), KAMK"
+          "en": "Master's Degree in Tourism Business Management (full-time studies), KAMK"
         },
         "oppilaitosNimi": {
           "fi": "Kajaanin ammattikorkeakoulu",

@@ -1,14 +1,6 @@
 import type { SchoolListItem } from "@/pages/koulut/+data";
 
-export type SortOption =
-  | "asc"
-  | "desc"
-  | "most_popular"
-  | "least_popular"
-  | "most_first_choice"
-  | "least_first_choice"
-  | "highest_feedback"
-  | "lowest_feedback";
+export type SortOption = "asc" | "desc" | "most_popular" | "least_popular" | "most_first_choice" | "least_first_choice";
 
 export default function sortSchools(schools: SchoolListItem[], order: SortOption): SchoolListItem[] {
   return [...schools].sort((a, b) => {
@@ -27,10 +19,6 @@ export default function sortSchools(schools: SchoolListItem[], order: SortOption
         return (
           (a.ensisijaisetHakijat ?? Number.POSITIVE_INFINITY) - (b.ensisijaisetHakijat ?? Number.POSITIVE_INFINITY)
         );
-      case "highest_feedback":
-        return (b.feedbackAverage ?? Number.NEGATIVE_INFINITY) - (a.feedbackAverage ?? Number.NEGATIVE_INFINITY);
-      case "lowest_feedback":
-        return (a.feedbackAverage ?? Number.POSITIVE_INFINITY) - (b.feedbackAverage ?? Number.POSITIVE_INFINITY);
       default:
         return a.name.localeCompare(b.name, "fi");
     }

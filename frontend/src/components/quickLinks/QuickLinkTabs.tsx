@@ -1,9 +1,9 @@
 import { SimpleGrid, Tabs } from "@chakra-ui/react";
-import QuickLinkCard from "@/components/quickLinks/QuickLinkCard";
+import QuickLinkCard, { type QuickLinkCardProps } from "@/components/quickLinks/QuickLinkCard";
 import { quickLinkSections } from "@/components/quickLinks/quickLinks";
 
 interface QuickLinkTabsProps {
-  sections?: typeof quickLinkSections;
+  sections?: { heading: string; id: string; links: QuickLinkCardProps[] }[];
   value: string;
   onValueChange: (value: string) => void;
 }
