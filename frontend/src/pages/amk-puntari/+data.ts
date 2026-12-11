@@ -32,6 +32,7 @@ export interface AmkTutkinto {
   lahteePct: number | null;
   uraN: number | null;
   tyoVarmuus: number | null;
+  kokonaisarvio: number | null;
 }
 
 export interface AmkPuntariPageData {
@@ -64,6 +65,17 @@ function weightedMean(pairs: { value: number | null; weight: number }[]): number
     weight += pair.weight;
   }
   return weight > 0 ? round2(sum / weight) : null;
+}
+
+function overallScore(tutkinto: Omit<AmkTutkinto, "kokonaisarvio">): number | null {
+  const { avopKa, opetusOpiskeluKa, harjoitteluKa, tyoVarmuus, lahteePct } = tutkinto;
+  if (opetusOpiskeluKa == null || harjoitteluKa == null || tyoVarmuus == null || lahteePct == null) return null;
+
+  const experience = (avopKa + opetusOpiskeluKa + harjoitteluKa) / 3;
+  const experienceScore = ((experience - 1) / 6) * 100;
+  const workScore = ((tyoVarmuus - 1) / 5) * 100;
+  const retentionScore = 100 - lahteePct;
+  return round1((experienceScore + workScore + retentionScore) / 3);
 }
 
 export const data = (): AmkPuntariPageData => {
@@ -105,7 +117,7 @@ export const data = (): AmkPuntariPageData => {
     const stayedCount = k && k.arvot[0] != null && k.arvot[1] != null ? k.arvot[0] + k.arvot[1] : null;
     const lahteePct = k && k.n > 0 && stayedCount != null ? round1(100 - (stayedCount / k.n) * 100) : null;
 
-    return {
+    const tutkinto = {
       id: String(index),
       nimi: nimike.nimi,
       avopN: nimike.n,
@@ -117,6 +129,7 @@ export const data = (): AmkPuntariPageData => {
       uraN: u?.n ?? null,
       tyoVarmuus,
     };
+    return { ...tutkinto, kokonaisarvio: overallScore(tutkinto) };
   });
 
   return {

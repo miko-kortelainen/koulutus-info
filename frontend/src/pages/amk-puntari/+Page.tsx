@@ -1,7 +1,10 @@
 import {
+  Accordion,
   Badge,
   Box,
   Card,
+  Combobox,
+  createListCollection,
   Grid,
   Heading,
   HStack,
@@ -16,19 +19,19 @@ import { HiOutlineSortAscending, HiOutlineSortDescending } from "react-icons/hi"
 import { useData } from "vike-react/useData";
 import OptionSelect from "@/components/OptionSelect";
 import Pagination from "@/components/Pagination";
-import SearchInput from "@/components/SearchInput";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
-import { ratioFormat } from "@/lib/statistics";
+import { formatCount, numberFormat, ratioFormat } from "@/lib/statistics";
 import type { AmkPuntariPageData, AmkTutkinto } from "@/pages/amk-puntari/+data";
 
-type SortStat = "avop" | "work" | "dropout";
+type SortStat = "overall" | "avop" | "work" | "dropout";
 type SortDir = "desc" | "asc";
 
 const PAGE_SIZE = 6;
 const RATING_LEVELS = [1, 2, 3, 4] as const;
 
 const SORT_OPTIONS: { label: string; value: SortStat }[] = [
+  { label: "Kokonaisarvio", value: "overall" },
   { label: "Opiskelijatyytyväisyys", value: "avop" },
   { label: "Opintojen hyöty työelämässä", value: "work" },
   { label: "Opintojen keskeyttäjät tai alanvaihtajat", value: "dropout" },
@@ -62,6 +65,76 @@ function dropoutRating(lahteePct: number | null, avg: number): Rating {
 function formatDropoutRatio(lahteePct: number | null): string | undefined {
   if (lahteePct == null) return undefined;
   return `${Math.round(lahteePct)} / 100`;
+}
+
+function formatOverallScore(score: number | null): string {
+  return score == null ? "Ei tietoa" : `${numberFormat.format(score)} / 100`;
+}
+
+function DegreePicker({
+  degrees,
+  selected,
+  onChange,
+}: {
+  degrees: AmkTutkinto[];
+  selected: AmkTutkinto;
+  onChange: (id: string) => void;
+}) {
+  const [query, setQuery] = useState<string | null>(null);
+  const options = useMemo(() => [...degrees].sort((a, b) => a.nimi.localeCompare(b.nimi, "fi")), [degrees]);
+  const collection = useMemo(() => {
+    const term = query?.trim().toLocaleLowerCase("fi") ?? "";
+    return createListCollection({
+      items: term ? options.filter((degree) => degree.nimi.toLocaleLowerCase("fi").includes(term)) : options,
+      itemToString: (degree) => degree.nimi,
+      itemToValue: (degree) => degree.id,
+    });
+  }, [options, query]);
+
+  return (
+    <Combobox.Root
+      collection={collection}
+      inputValue={query ?? selected.nimi}
+      lazyMount
+      onInputValueChange={({ inputValue, reason }) => {
+        if (reason === "input-change") setQuery(inputValue);
+      }}
+      onOpenChange={({ open, reason }) => {
+        if (!open) setQuery(null);
+        else if (reason !== "input-change") setQuery("");
+      }}
+      onValueChange={({ value: [id] }) => {
+        if (id !== undefined) onChange(id);
+      }}
+      openOnClick
+      translations={{ triggerLabel: "Näytä tutkintonimikkeet" }}
+      value={[selected.id]}
+    >
+      <Combobox.Control>
+        <Combobox.Input
+          aria-label="Valitse tutkinto"
+          fontSize="sm"
+          fontWeight="semibold"
+          onFocus={(event) => event.currentTarget.select()}
+          placeholder="Hae tutkintonimikettä"
+        />
+        <Combobox.IndicatorGroup>
+          <Combobox.Trigger />
+        </Combobox.IndicatorGroup>
+      </Combobox.Control>
+      <Combobox.Positioner>
+        <Combobox.Content>
+          <Combobox.Empty>Tutkintoja ei löytynyt.</Combobox.Empty>
+          {collection.items.map((degree) => (
+            <Combobox.Item item={degree} key={degree.id}>
+              <Combobox.ItemText>{degree.nimi}</Combobox.ItemText>
+              <Combobox.ItemIndicator />
+            </Combobox.Item>
+          ))}
+        </Combobox.Content>
+      </Combobox.Positioner>
+    </Combobox.Root>
+  );
 }
 
 function MetricRow({ label, rating, value }: { label: string; rating: Rating; value?: string }) {
@@ -163,10 +236,9 @@ export default function AmkPuntariPage() {
     tutkinnot,
   } = useData<AmkPuntariPageData>();
 
-  const defaultDegree = tutkinnot.find((t) => t.nimi === "Sairaanhoitaja (AMK)") ?? tutkinnot[0];
+  const defaultDegree = tutkinnot.find((t) => t.nimi === "Agrologi (AMK)") ?? tutkinnot[0];
   const [selectedId, setSelectedId] = useState(defaultDegree.id);
-  const [search, setSearch] = useState("");
-  const [sortStat, setSortStat] = useState<SortStat>("avop");
+  const [sortStat, setSortStat] = useState<SortStat>("overall");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [page, setPage] = useState(1);
 
@@ -174,6 +246,7 @@ export default function AmkPuntariPage() {
 
   const sortedDegrees = useMemo(() => {
     const getVal = (t: AmkTutkinto) => {
+      if (sortStat === "overall") return t.kokonaisarvio;
       if (sortStat === "work") return t.tyoVarmuus;
       if (sortStat === "dropout") return t.lahteePct;
       return t.avopKa;
@@ -188,16 +261,13 @@ export default function AmkPuntariPage() {
         if (bv == null) return -1;
         return (sortDir === "desc" ? bv - av : av - bv) || b.avopN - a.avopN;
       })
-      .map((tutkinto, index) => ({ tutkinto, rank: index + 1 }));
+      .map((tutkinto, index) => ({
+        tutkinto,
+        rank: sortStat === "overall" && tutkinto.kokonaisarvio == null ? null : index + 1,
+      }));
   }, [tutkinnot, sortStat, sortDir]);
 
-  const filteredDegrees = useMemo(() => {
-    const q = search.trim().toLocaleLowerCase("fi");
-    if (!q) return sortedDegrees;
-    return sortedDegrees.filter(({ tutkinto }) => tutkinto.nimi.toLocaleLowerCase("fi").includes(q));
-  }, [search, sortedDegrees]);
-
-  const paginatedDegrees = filteredDegrees.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const paginatedDegrees = sortedDegrees.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <>
@@ -208,9 +278,13 @@ export default function AmkPuntariPage() {
       <PageContainer align="flex-start">
         <Stack gap={10} width="full">
           <Stack gap={4} width="full">
-            <Heading as="h2" size={{ base: "md", md: "lg" }}>
-              {selected.nimi}
-            </Heading>
+            <VisuallyHidden as="h2">{selected.nimi}</VisuallyHidden>
+            <Stack gap={1.5}>
+              <DegreePicker degrees={tutkinnot} onChange={setSelectedId} selected={selected} />
+              <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
+                {formatCount(selected.avopN)} vastaajaa (AVOP {avopVuosi})
+              </Text>
+            </Stack>
 
             <Stack as="dl" borderColor="border" borderTopWidth="1px" gap={0} m={0} width="full">
               <MetricRow
@@ -247,128 +321,136 @@ export default function AmkPuntariPage() {
           </Stack>
 
           <Stack gap={4} width="full">
-            <Stack align={{ md: "flex-end" }} direction={{ base: "column", md: "row" }} gap={4} width="full">
+            <HStack align="flex-end" alignSelf={{ md: "flex-end" }} gap={2} maxW={{ md: "22rem" }} width="full">
               <Box flex={1}>
-                <SearchInput
-                  label="Hae tutkintoa"
+                <OptionSelect<SortStat>
+                  items={SORT_OPTIONS}
+                  label="Järjestys"
                   onChange={(value) => {
-                    setSearch(value);
+                    setSortStat(value);
+                    setSortDir(value === "dropout" ? "asc" : "desc");
                     setPage(1);
                   }}
-                  placeholder="Esim. sairaanhoitaja, insinööri tai medianomi"
-                  value={search}
+                  value={sortStat}
                 />
               </Box>
-              <HStack align="flex-end" flex={{ md: 1 }} gap={2} maxW={{ md: "22rem" }} width="full">
-                <Box flex={1}>
-                  <OptionSelect<SortStat>
-                    items={SORT_OPTIONS}
-                    label="Järjestys"
-                    onChange={(value) => {
-                      setSortStat(value);
-                      setSortDir(value === "dropout" ? "asc" : "desc");
-                      setPage(1);
-                    }}
-                    value={sortStat}
-                  />
-                </Box>
-                <IconButton
-                  aria-label={
-                    sortDir === "desc" ? "Suurin ensin, käännä nousevaksi" : "Pienin ensin, käännä laskevaksi"
-                  }
-                  onClick={() => {
-                    setSortDir((prev) => (prev === "desc" ? "asc" : "desc"));
-                    setPage(1);
-                  }}
-                  size="sm"
-                  title={sortDir === "desc" ? "Suurin ensin (vaihda)" : "Pienin ensin (vaihda)"}
-                  variant="outline"
-                >
-                  {sortDir === "desc" ? <HiOutlineSortDescending /> : <HiOutlineSortAscending />}
-                </IconButton>
-              </HStack>
-            </Stack>
+              <IconButton
+                aria-label={sortDir === "desc" ? "Suurin ensin, käännä nousevaksi" : "Pienin ensin, käännä laskevaksi"}
+                onClick={() => {
+                  setSortDir((prev) => (prev === "desc" ? "asc" : "desc"));
+                  setPage(1);
+                }}
+                size="sm"
+                title={sortDir === "desc" ? "Suurin ensin (vaihda)" : "Pienin ensin (vaihda)"}
+                variant="outline"
+              >
+                {sortDir === "desc" ? <HiOutlineSortDescending /> : <HiOutlineSortAscending />}
+              </IconButton>
+            </HStack>
 
-            {filteredDegrees.length === 0 ? (
-              <Text color="fg.muted" fontSize="sm">
-                Ei tuloksia haulle "{search}".
-              </Text>
-            ) : (
-              <>
-                <SimpleGrid as="ol" columns={{ base: 1, md: 2 }} gap={4} listStyleType="none" m={0} p={0}>
-                  {paginatedDegrees.map(({ tutkinto: t, rank }) => {
-                    const isSelected = t.id === selected.id;
-                    return (
-                      <Box as="li" key={t.id}>
-                        <Card.Root
-                          _hover={{ borderColor: "accent" }}
-                          asChild
-                          bg={isSelected ? "bg.muted" : "bg"}
-                          borderColor={isSelected ? "accent" : "border"}
-                          borderWidth="1px"
-                          cursor="pointer"
-                          height="full"
-                          size="md"
-                          width="full"
-                        >
-                          <button onClick={() => setSelectedId(t.id)} style={{ textAlign: "left" }} type="button">
-                            <Card.Body gap={3}>
-                              <Stack gap={1}>
-                                <Text
-                                  color="fg.muted"
-                                  fontSize="xs"
-                                  fontVariantNumeric="tabular-nums"
-                                  fontWeight="bold"
-                                >
-                                  #{rank}
-                                </Text>
-                                <Text fontSize="sm" fontWeight="semibold" lineHeight="1.35" textWrap="pretty">
-                                  {t.nimi}
-                                </Text>
-                              </Stack>
+            <SimpleGrid as="ol" columns={{ base: 1, md: 2 }} gap={4} listStyleType="none" m={0} p={0}>
+              {paginatedDegrees.map(({ tutkinto: t, rank }) => {
+                const isSelected = t.id === selected.id;
+                return (
+                  <Box as="li" key={t.id}>
+                    <Card.Root
+                      _hover={{ borderColor: isSelected ? "brand" : "accent" }}
+                      asChild
+                      bg={isSelected ? "bg.muted" : "bg"}
+                      borderColor={isSelected ? "brand" : "border"}
+                      borderWidth="1px"
+                      cursor="pointer"
+                      height="full"
+                      size="md"
+                      width="full"
+                    >
+                      <button onClick={() => setSelectedId(t.id)} style={{ textAlign: "left" }} type="button">
+                        <Card.Body gap={3}>
+                          <Stack gap={1}>
+                            {rank != null ? (
+                              <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums" fontWeight="bold">
+                                #{rank}
+                              </Text>
+                            ) : null}
+                            <Text fontSize="sm" fontWeight="semibold" lineHeight="1.35" textWrap="pretty">
+                              {t.nimi}
+                            </Text>
+                            <Text color="fg.muted" fontSize="xs" fontVariantNumeric="tabular-nums">
+                              Kokonaisarvio ({formatOverallScore(t.kokonaisarvio)})
+                            </Text>
+                          </Stack>
 
-                              <Stack gap={3} mt="auto" pt={1}>
-                                <CardStatRow
-                                  label="Opiskelijatyytyväisyys"
-                                  rating={scoreRating(t.avopKa, avopKa, 0.2)}
-                                  value={`${ratioFormat.format(t.avopKa)} / 7`}
-                                />
-                                <CardStatRow
-                                  label="Opintojen hyöty työelämässä"
-                                  rating={scoreRating(t.tyoVarmuus, tyoVarmuusKa, 0.3)}
-                                  value={t.tyoVarmuus != null ? `${ratioFormat.format(t.tyoVarmuus)} / 6` : undefined}
-                                />
-                                <CardStatRow
-                                  label="Opintojen keskeyttäjät tai alanvaihtajat"
-                                  rating={dropoutRating(t.lahteePct, lahteeKa)}
-                                  value={formatDropoutRatio(t.lahteePct)}
-                                />
-                              </Stack>
-                            </Card.Body>
-                          </button>
-                        </Card.Root>
-                      </Box>
-                    );
-                  })}
-                </SimpleGrid>
+                          <Stack gap={3} mt="auto" pt={1}>
+                            <CardStatRow
+                              label="Opiskelijatyytyväisyys"
+                              rating={scoreRating(t.avopKa, avopKa, 0.2)}
+                              value={`${ratioFormat.format(t.avopKa)} / 7`}
+                            />
+                            <CardStatRow
+                              label="Opintojen hyöty työelämässä"
+                              rating={scoreRating(t.tyoVarmuus, tyoVarmuusKa, 0.3)}
+                              value={t.tyoVarmuus != null ? `${ratioFormat.format(t.tyoVarmuus)} / 6` : undefined}
+                            />
+                            <CardStatRow
+                              label="Opintojen keskeyttäjät tai alanvaihtajat"
+                              rating={dropoutRating(t.lahteePct, lahteeKa)}
+                              value={formatDropoutRatio(t.lahteePct)}
+                            />
+                          </Stack>
+                        </Card.Body>
+                      </button>
+                    </Card.Root>
+                  </Box>
+                );
+              })}
+            </SimpleGrid>
 
-                {filteredDegrees.length > PAGE_SIZE ? (
-                  <Pagination
-                    count={filteredDegrees.length}
-                    onPageChange={setPage}
-                    page={page}
-                    pageSize={PAGE_SIZE}
-                    scrollToTop={false}
-                  />
-                ) : null}
-              </>
-            )}
+            {sortedDegrees.length > PAGE_SIZE ? (
+              <Pagination
+                count={sortedDegrees.length}
+                onPageChange={setPage}
+                page={page}
+                pageSize={PAGE_SIZE}
+                scrollToTop={false}
+              />
+            ) : null}
           </Stack>
 
-          <Text color="fg.muted" fontSize="xs">
-            Lähteet: Opetushallinnon tilastopalvelu Vipunen: AMK-opiskelijapalaute (AVOP {avopVuosi}), AMK-opintojen
-            kulku ({kulkuVuosi}) ja AMK-uraseuranta ({uraVuosi}).
-          </Text>
+          <Accordion.Root collapsible size="sm">
+            <Accordion.Item value="tietolahteet">
+              <Heading as="h2" size="sm">
+                <Accordion.ItemTrigger>
+                  <Text as="span" flex="1" textAlign="start">
+                    Mihin luvut perustuu?
+                  </Text>
+                  <Accordion.ItemIndicator />
+                </Accordion.ItemTrigger>
+              </Heading>
+              <Accordion.ItemContent>
+                <Accordion.ItemBody>
+                  <Stack color="fg.muted" fontSize="sm" gap={2}>
+                    <Text>Luvut kuvaavat tutkintoja valtakunnallisesti ja perustuvat Vipusen aineistoihin.</Text>
+                    <Box as="ul" listStyleType="disc" m={0} ps={5}>
+                      <li>AMK-opiskelijapalaute (AVOP {avopVuosi})</li>
+                      <li>AMK-opintojen kulku ({kulkuVuosi})</li>
+                      <li>AMK-uraseuranta ({uraVuosi})</li>
+                    </Box>
+                    <Text>
+                      Kokonaisarviossa opiskelukokemus, työelämähyöty ja opinnoissa pysyminen muunnetaan asteikolle
+                      0–100. Kukin saa kolmasosan painosta. Opiskelukokemus yhdistää tyytyväisyyden, opetuksen ja
+                      harjoittelun arviot.
+                    </Text>
+                    <Text>
+                      Luvut ovat suuntaa antavia. Kokemukset voivat vaihdella kouluittain.
+                      <br />
+                      Pieniin piste-eroihin kannattaa suhtautua varauksella etenkin silloin, kun vastaajia on ollut
+                      vähän.
+                    </Text>
+                  </Stack>
+                </Accordion.ItemBody>
+              </Accordion.ItemContent>
+            </Accordion.Item>
+          </Accordion.Root>
         </Stack>
       </PageContainer>
     </>
