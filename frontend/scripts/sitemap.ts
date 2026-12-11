@@ -111,6 +111,7 @@ const paths = [
   "/hakijamaarat/korkeakoulut/",
   "/hakijamaarat/toinen-aste/",
   "/hakijaprofiili/",
+  "/amk-puntari/",
   "/koulutukset/",
   "/polkuopinnot/",
   "/todistusvalintalaskuri/",

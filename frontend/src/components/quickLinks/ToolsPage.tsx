@@ -22,7 +22,15 @@ const sections = [
   {
     ...quickLinkSections[1],
     links: [
-      ...quickLinkSections[1].links,
+      ...quickLinkSections[1].links.slice(0, 4),
+      {
+        href: "/amk-puntari/",
+        label: "amk-puntari",
+        description: "Vertaa tutkintojen opiskelijatyytyväisyyttä",
+        icon: HiOutlineScale,
+        ctaLabel: "uusi ominaisuus!",
+      },
+      ...quickLinkSections[1].links.slice(4),
       {
         href: "/tyollistyminen/",
         label: "työllistyminen ja palkat",
@@ -41,12 +49,6 @@ const sections = [
         label: "hakijaprofiili",
         description: "Tutki hakijoiden taustatietoja",
         icon: HiOutlineChartBar,
-      },
-      {
-        href: "/amk-puntari/",
-        label: "amk-puntari",
-        description: "Vertaa AMK-tutkintojen laatua ja tyytyväisyyttä",
-        icon: HiOutlineScale,
       },
       {
         href: "/polkuopinnot/",

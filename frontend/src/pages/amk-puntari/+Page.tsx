@@ -272,7 +272,7 @@ export default function AmkPuntariPage() {
   return (
     <>
       <PageIntro
-        description="Vertaa AMK-tutkintoja opiskelijatyytyväisyyden, opetuksen ja harjoittelun laadun, keskeyttämisen sekä työelämähyödyn mukaan."
+        description="Vertaa AMK-tutkintoja opiskelijatyytyväisyyden, opetuksen ja harjoittelun laadun, keskeyttämisen sekä opintojen työelämähyödyn mukaan."
         title="AMK-puntari"
       />
       <PageContainer align="flex-start">
