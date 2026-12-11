@@ -43,9 +43,7 @@ function makePageData(): AmkPuntariPageData {
         avopKa: 5.9, // >= 5.7 + 0.2 -> Erinomainen (4)
         opetusOpiskeluKa: 5.7, // >= 5.7 -> Hyvä (3)
         harjoitteluKa: 5.55, // >= 5.8 - 0.25 -> Keskitasoa (2)
-        kulkuN: 200,
         lahteePct: 7.5, // <= 10 - 2.5 -> Vähän (4)
-        uraN: 50,
         tyoVarmuus: 4.0, // < 4.4 - 0.3 -> Alle keskitason (1)
         kokonaisarvio: 80.0,
       },
@@ -56,9 +54,7 @@ function makePageData(): AmkPuntariPageData {
         avopKa: 5.8,
         opetusOpiskeluKa: 5.8,
         harjoitteluKa: 5.8,
-        kulkuN: 400,
         lahteePct: 13.0, // > 10 + 2.5 -> Paljon (1)
-        uraN: 80,
         tyoVarmuus: 4.5,
         kokonaisarvio: 80.0,
       },
@@ -69,9 +65,7 @@ function makePageData(): AmkPuntariPageData {
         avopKa: 5.4,
         opetusOpiskeluKa: 5.4,
         harjoitteluKa: 5.4,
-        kulkuN: 200,
         lahteePct: 10.0, // <= 10 -> Melko vähän (3)
-        uraN: 60,
         tyoVarmuus: 4.1,
         kokonaisarvio: 70.0,
       },
@@ -82,9 +76,7 @@ function makePageData(): AmkPuntariPageData {
         avopKa: 5.6,
         opetusOpiskeluKa: null,
         harjoitteluKa: null,
-        kulkuN: null,
         lahteePct: null,
-        uraN: null,
         tyoVarmuus: null,
         kokonaisarvio: null,
       },

@@ -2,22 +2,20 @@ import fs from "node:fs";
 
 interface RawAvopJson {
   vuosi: number;
-  kaikki: { n: number; ka: number };
-  nimikkeet: { nimi: string; ala: number; n: number; ka: number }[];
+  kaikki: { ka: number };
+  nimikkeet: { nimi: string; n: number; ka: number }[];
   ryhmat: string[];
-  kysymykset: { ryhma: number; teksti: string }[];
-  tulokset: { koulu: number; nimike: number; n: number; ka: number; kysymykset: (number | null)[] }[];
+  kysymykset: { ryhma: number }[];
+  tulokset: { koulu: number; nimike: number; n: number; kysymykset: (number | null)[] }[];
 }
 
 interface RawUraseurantaJson {
   vuosi: number;
-  kaikki: { n: number; ka: number };
-  nimikkeet: ({ n: number; ka: number; kysymykset: (number | null)[] } | null)[];
+  nimikkeet: ({ n: number; kysymykset: (number | null)[] } | null)[];
 }
 
 interface RawKulkuJson {
   vuosi: string;
-  kaikki: { n: number };
   nimikkeet: ({ n: number; arvot: (number | null)[] } | null)[];
 }
 
@@ -28,9 +26,7 @@ export interface AmkTutkinto {
   avopKa: number;
   opetusOpiskeluKa: number | null;
   harjoitteluKa: number | null;
-  kulkuN: number | null;
   lahteePct: number | null;
-  uraN: number | null;
   tyoVarmuus: number | null;
   kokonaisarvio: number | null;
 }
@@ -124,9 +120,7 @@ export const data = (): AmkPuntariPageData => {
       avopKa: opiskelutyytyvaisyys ?? nimike.ka,
       opetusOpiskeluKa: opetusAvg != null ? round1(opetusAvg) : null,
       harjoitteluKa: harjoitteluAvg != null ? round1(harjoitteluAvg) : null,
-      kulkuN: k?.n ?? null,
       lahteePct,
-      uraN: u?.n ?? null,
       tyoVarmuus,
     };
     return { ...tutkinto, kokonaisarvio: overallScore(tutkinto) };
@@ -140,8 +134,11 @@ export const data = (): AmkPuntariPageData => {
     opetusOpiskeluKa:
       weightedMean(tutkinnot.map((t) => ({ value: t.opetusOpiskeluKa, weight: t.avopN }))) ?? avop.kaikki.ka,
     harjoitteluKa: weightedMean(tutkinnot.map((t) => ({ value: t.harjoitteluKa, weight: t.avopN }))) ?? avop.kaikki.ka,
-    lahteeKa: round1(weightedMean(tutkinnot.map((t) => ({ value: t.lahteePct, weight: t.kulkuN ?? 0 }))) ?? 0),
-    tyoVarmuusKa: weightedMean(tutkinnot.map((t) => ({ value: t.tyoVarmuus, weight: t.uraN ?? 0 }))) ?? 0,
+    lahteeKa: round1(
+      weightedMean(tutkinnot.map((t, i) => ({ value: t.lahteePct, weight: kulku.nimikkeet[i]?.n ?? 0 }))) ?? 0,
+    ),
+    tyoVarmuusKa:
+      weightedMean(tutkinnot.map((t, i) => ({ value: t.tyoVarmuus, weight: ura.nimikkeet[i]?.n ?? 0 }))) ?? 0,
     tutkinnot,
   };
 };
