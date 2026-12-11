@@ -3,6 +3,7 @@ import {
   HiOutlineBriefcase,
   HiOutlineChartBar,
   HiOutlineMap,
+  HiOutlineScale,
   HiOutlineTrendingUp,
 } from "react-icons/hi";
 import QuickLinkTabs from "@/components/quickLinks/QuickLinkTabs";
@@ -40,6 +41,12 @@ const sections = [
         label: "hakijaprofiili",
         description: "Tutki hakijoiden taustatietoja",
         icon: HiOutlineChartBar,
+      },
+      {
+        href: "/amk-puntari/",
+        label: "amk-puntari",
+        description: "Vertaa AMK-tutkintojen laatua ja tyytyväisyyttä",
+        icon: HiOutlineScale,
       },
       {
         href: "/polkuopinnot/",
