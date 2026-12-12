@@ -16,7 +16,8 @@ separate CSV conversion command.
 - `vipunen.aineistoUrl`: Vipunen dataset endpoint.
 - `vipunen.tilastoVuosi`: programme start year. The generator fetches both start seasons for this year.
 - `vipunen.hakutapa`: application method included in the statistics, normally `Yhteishaku`.
-- `opintopolku.haut`: current joint-application waves. Each entry requires `id` (`YYYY_kevat_N` or `YYYY_syksy`) and `oid`. The first entry is the default `/koulutukset` wave.
+- `opintopolku.toinenAsteHaku`: the upper secondary joint application, with `id` (YYYY_kevat) and `oid`.
+- `opintopolku.haut`: current higher education joint-application waves. Each entry requires `id` (`YYYY_kevat_N` or `YYYY_syksy`) and `oid`. The first entry is the default `/koulutukset` wave.
 - `opintopolku.alkamisajankohdat`: fallback start terms supported by the URL builder when no OID is provided.
 
 Joint-application OIDs are updated manually. Opintopolku does not expose a suitable endpoint for discovering the correct OID automatically.
@@ -42,6 +43,17 @@ Refresh one configured wave:
 ```sh
 go run . --programmes --yhteishaku-oid 1.2.246.562.29.00000000000000092075
 ```
+
+Refresh only the upper secondary application for `/koulutukset/toinen-aste/` with
+
+```sh
+go run . --programmes --yhteishaku-oid 1.2.246.562.29.00000000000000095571
+```
+
+The regular `--programmes` refresh includes this application. It writes lukio lines
+and vocational qualifications to `frontend/public/data/toinen-aste/koulutukset-YYYY.json`.
+When changing years, also update `frontend/src/config/toinenAsteProgrammes.ts`.
+Higher education round selectors and the school catalog use only `opintopolku.haut`.
 
 `PROGRAMME_ROUNDS` lists configured haut that already have a `current_programs-*.json` file, in config order. A targeted refresh does not advertise ungenerated waves.
 

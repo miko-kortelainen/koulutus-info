@@ -12,6 +12,7 @@ type VipunenConfig struct {
 }
 
 type OpintopolkuConfig struct {
+	ToinenAsteHaku    OpintopolkuHaku   `json:"toinenAsteHaku"`
 	Haut              []OpintopolkuHaku `json:"haut"`
 	Alkamisajankohdat []string          `json:"alkamisajankohdat"`
 }

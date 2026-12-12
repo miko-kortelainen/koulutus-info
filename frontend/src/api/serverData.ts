@@ -29,6 +29,7 @@ import {
 import type { HakijaprofiiliRound } from "@/config/hakijaprofiiliRounds";
 import { LUKIO_KESKIARVOT_DATA_PATH } from "@/config/lukioKeskiarvot";
 import { PROGRAMME_ROUNDS, type ProgrammeRound } from "@/config/programmeRounds";
+import { TOINEN_ASTE_PROGRAMMES_FILE } from "@/config/toinenAsteProgrammes";
 import { CURRENT_YEAR, type YearOption } from "@/config/yearOptions";
 import { compareYoRounds, yoRoundId } from "@/config/yoPisterajat";
 import { filterUnavailableCutoffAlat } from "@/lib/cutoffs";
@@ -75,6 +76,9 @@ export const programmeDataFile = (round: ProgrammeRound) => `current_programs-${
 
 export const readPrograms = (round: ProgrammeRound): CurrentProgramsResponse =>
   readPublicData(programmeDataFile(round), parseCurrentPrograms);
+
+export const readToinenAstePrograms = (): CurrentProgramsResponse =>
+  readPublicData(TOINEN_ASTE_PROGRAMMES_FILE, parseCurrentPrograms);
 
 export const readAllPrograms = (): CurrentProgramsResponse => PROGRAMME_ROUNDS.flatMap((round) => readPrograms(round));
 

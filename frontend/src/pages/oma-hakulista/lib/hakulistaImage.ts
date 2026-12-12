@@ -1,4 +1,4 @@
-import { localizedText } from "@/lib/localizedText";
+import { localizedText, programmeTitle } from "@/lib/localizedText";
 import { DARK_GREEN, LIME } from "@/theme";
 import type { ToteutusEntry } from "@/types.gen";
 
@@ -39,7 +39,7 @@ export interface HakulistaShareItem {
 
 export function hakulistaShareItems(entries: ToteutusEntry[]): HakulistaShareItem[] {
   return entries.slice(0, SHARE_SLOTS).map((entry) => ({
-    program: localizedText(entry.toteutusNimi),
+    program: programmeTitle(entry),
     school: localizedText(entry.oppilaitosNimi),
   }));
 }

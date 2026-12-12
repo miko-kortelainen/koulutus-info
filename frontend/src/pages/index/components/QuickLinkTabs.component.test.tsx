@@ -43,6 +43,10 @@ test("shows toinen aste quick links by default", () => {
     "href",
     "/yo-pisterajat/",
   );
+  expect(within(panel).getByRole("link", { name: /^koulutukset/ })).toHaveAttribute(
+    "href",
+    "/koulutukset/toinen-aste/",
+  );
   expect(within(panel).queryByRole("link", { name: /^todistusvalintalaskuri(\s|$)/ })).not.toBeInTheDocument();
 });
 

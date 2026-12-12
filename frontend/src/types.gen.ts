@@ -13,6 +13,7 @@ export interface VipunenConfig {
   hakutapa: string;
 }
 export interface OpintopolkuConfig {
+  toinenAsteHaku: OpintopolkuHaku;
   haut: OpintopolkuHaku[];
   alkamisajankohdat: string[];
 }
@@ -52,6 +53,7 @@ export interface School {
   opintojenLaajuusNumero: number /* float64 */;
 }
 export interface Toteutus {
+  oppilaitosOid: string;
   toteutusOid: string;
   toteutusNimi: LanguageStrings;
   oppilaitosNimi: LanguageStrings;
@@ -80,6 +82,11 @@ export interface KoulutusEntry {
   toteutukset: ToteutusEntry[];
 }
 export interface ToteutusEntry {
+  /**
+   * A toteutus can include several lukio lines or vocational schools.
+   */
+  toinenAsteId?: string;
+  toimipaikka?: string;
   toteutusOid: string;
   toteutusNimi: LanguageStrings;
   oppilaitosNimi: LanguageStrings;

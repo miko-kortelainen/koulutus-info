@@ -52,6 +52,8 @@ const isStatisticsEntry = (value: unknown) =>
 const isToteutus = (value: unknown) =>
   isRecord(value) &&
   isString(value.toteutusOid) &&
+  isOptionalString(value.toinenAsteId) &&
+  isOptionalString(value.toimipaikka) &&
   isLanguageStrings(value.toteutusNimi) &&
   isLanguageStrings(value.oppilaitosNimi) &&
   isStringArray(value.kunnat) &&

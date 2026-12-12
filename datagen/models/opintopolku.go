@@ -15,6 +15,7 @@ type School struct {
 }
 
 type Toteutus struct {
+	OppilaitosOid  string          `json:"oppilaitosOid"`
 	ToteutusOid    string          `json:"toteutusOid"`
 	ToteutusNimi   LanguageStrings `json:"toteutusNimi"`
 	OppilaitosNimi LanguageStrings `json:"oppilaitosNimi"`
@@ -49,6 +50,9 @@ type KoulutusEntry struct {
 }
 
 type ToteutusEntry struct {
+	// A toteutus can include several lukio lines or vocational schools.
+	ToinenAsteID   string          `json:"toinenAsteId,omitempty"`
+	Toimipaikka    string          `json:"toimipaikka,omitempty"`
 	ToteutusOid    string          `json:"toteutusOid"`
 	ToteutusNimi   LanguageStrings `json:"toteutusNimi"`
 	OppilaitosNimi LanguageStrings `json:"oppilaitosNimi"`

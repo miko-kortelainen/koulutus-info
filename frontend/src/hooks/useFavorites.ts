@@ -15,6 +15,8 @@ const isLanguageStrings = (value: unknown) =>
 
 const isFavorite = (value: unknown): value is ToteutusEntry =>
   isRecord(value) &&
+  (value.toinenAsteId === undefined || typeof value.toinenAsteId === "string") &&
+  (value.toimipaikka === undefined || typeof value.toimipaikka === "string") &&
   typeof value.toteutusOid === "string" &&
   isLanguageStrings(value.toteutusNimi) &&
   isLanguageStrings(value.oppilaitosNimi) &&
@@ -61,22 +63,27 @@ function writeFavorites(next: ToteutusEntry[]) {
   });
 }
 
+export function favoriteKey(toteutus: ToteutusEntry) {
+  return toteutus.toinenAsteId ?? toteutus.toteutusOid;
+}
+
 export default function useFavorites() {
   const favorites = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const isFavorite = useCallback((oid: string) => favorites.some((f) => f.toteutusOid === oid), [favorites]);
+  const isFavorite = useCallback((key: string) => favorites.some((f) => favoriteKey(f) === key), [favorites]);
 
   const toggleFavorite = useCallback((toteutus: ToteutusEntry) => {
     const current = getSnapshot();
-    const next = current.some((f) => f.toteutusOid === toteutus.toteutusOid)
-      ? current.filter((f) => f.toteutusOid !== toteutus.toteutusOid)
+    const key = favoriteKey(toteutus);
+    const next = current.some((f) => favoriteKey(f) === key)
+      ? current.filter((f) => favoriteKey(f) !== key)
       : [...current, toteutus];
     writeFavorites(next);
   }, []);
 
-  const moveFavorite = useCallback((oid: string, direction: -1 | 1) => {
+  const moveFavorite = useCallback((key: string, direction: -1 | 1) => {
     const current = getSnapshot();
-    const index = current.findIndex((f) => f.toteutusOid === oid);
+    const index = current.findIndex((f) => favoriteKey(f) === key);
     const target = index + direction;
     if (index === -1 || target < 0 || target >= current.length) return;
 

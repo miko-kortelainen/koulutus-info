@@ -644,22 +644,20 @@ test("/koulutukset: filters by sektori, koulutusaste and paginates results", asy
   const initialTotal = await parseCount();
   expect(initialTotal).toBeGreaterThan(20);
 
-  const firstCard = page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("button", { name: "Tallenna" }) })
-    .first();
-  const page1Text = (await firstCard.textContent()) ?? "";
+  // The card's textContent can change during hydration even on the first page.
+  const firstLink = page.getByRole("link", { name: "Hae opintopolussa" }).first();
+  const firstHref = await firstLink.getAttribute("href");
   await expect(async () => {
     await page.getByRole("button", { name: "Seuraava sivu" }).click();
-    await expect(firstCard).not.toHaveText(page1Text, { timeout: 1000 });
+    await expect(firstLink).not.toHaveAttribute("href", firstHref ?? "", { timeout: 1000 });
   }).toPass();
 
-  await page.getByRole("button", { name: "Sektori", exact: true }).click();
+  await openAccordion(page, "Sektori", true);
   await setFilterOption(page, "Sektori", "Yliopisto", true);
   await expect.poll(parseCount).toBeLessThan(initialTotal);
   const yoTotal = await parseCount();
 
-  await page.getByRole("button", { name: "Koulutusaste", exact: true }).click();
+  await openAccordion(page, "Koulutusaste", true);
   await setFilterOption(page, "Koulutusaste", "Ylempi", true);
   await expect.poll(parseCount).toBeLessThan(yoTotal);
 });
@@ -1540,6 +1538,10 @@ test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page 
   await expect(page.getByText("16.3.2027 klo 15.00")).toBeVisible();
   await expect(page.getByText("17.6.2027")).toBeVisible();
   await expect(page.getByText("13.8.2027")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Näytä koulutukset" })).toHaveAttribute(
+    "href",
+    "/koulutukset/toinen-aste/",
+  );
   await expect(page.getByRole("link", { name: /Katso lukioiden keskiarvorajat/ })).toHaveAttribute("href", "/lukiot/");
 
   await openAccordion(page, "Korkeakoulujen kevään 2. yhteishaku");
@@ -1564,4 +1566,46 @@ test("yhteishaku 2027 accordions toggle independently", async ({ page }) => {
   await syksy.click();
   await expect(syksy).toHaveAttribute("aria-expanded", "false");
   await expect(first).toHaveAttribute("aria-expanded", "true");
+});
+
+test("/koulutukset/toinen-aste: filters lukiot and vocational programmes", async ({ page }) => {
+  await page.goto("/koulutukset/toinen-aste/");
+  await expect(page.getByRole("heading", { name: "Toisen asteen koulutukset" })).toBeVisible();
+  const search = page.getByPlaceholder("Etsi koulutuksia");
+  await fillSearchUntil(search, "urheilulinja", async () => {
+    await expect(page.getByText(/urheilulinja/i).first()).toBeVisible({ timeout: 1500 });
+  });
+  await openAccordion(page, "Koulutustyyppi");
+  await setFilterOption(page, "Koulutustyyppi", "Ammatillinen perustutkinto", true);
+  await expect(page.getByText("Ei tuloksia valituilla hakuehdoilla.")).toBeVisible();
+  await search.fill("Ajoneuvoalan perustutkinto");
+  await expect(page.getByRole("link", { name: "Hae opintopolussa" }).first()).toHaveAttribute(
+    "href",
+    /^https:\/\/opintopolku\.fi\/konfo\/fi\/toteutus\/1\.2\./,
+  );
+  await expect(page.getByRole("link", { name: "Katso alan pisterajat" })).toHaveCount(0);
+});
+
+test("/koulutukset/toinen-aste: saves and reorders lines from one school on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/koulutukset/toinen-aste/");
+  const search = page.getByPlaceholder("Etsi koulutuksia");
+  await fillSearchUntil(search, "Kouvolan Yhteislyseo", async () => {
+    await expect(page.getByText("Kouvolan Yhteislyseo").first()).toBeVisible({ timeout: 1500 });
+  });
+  const cards = page.getByRole("listitem").filter({ hasText: "Kouvolan Yhteislyseo" });
+  await expect(cards.getByText("Lukion Studies in English -linja", { exact: true })).toBeVisible();
+  await expect(cards.getByText("Kouvola", { exact: true })).toHaveCount(0);
+  const general = cards.filter({ hasText: "Lukion yleislinja" });
+  const sport = cards.filter({ hasText: "urheilulinja" });
+  await general.getByRole("button", { name: "Tallenna" }).click();
+  await sport.getByRole("button", { name: "Tallenna" }).click();
+  await page.goto("/oma-hakulista/");
+  await expect(cards).toHaveCount(2);
+  await sport.getByRole("button", { name: "Siirrä ylöspäin" }).click();
+  await expect(cards.first()).toContainText("urheilulinja");
+  await page.reload();
+  await expect(cards.first()).toContainText("urheilulinja");
+  await expect(cards).toHaveCount(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });

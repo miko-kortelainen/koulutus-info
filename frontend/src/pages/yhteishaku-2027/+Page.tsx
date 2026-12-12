@@ -64,7 +64,12 @@ export default function Yhteishaku2027Page() {
                         ))}
                       </Stack>
                       {haku.cta === "koulutukset" ? <KoulutuksetCta /> : null}
-                      {haku.cta === "lukiot" ? <LukiotCta /> : null}
+                      {haku.cta === "lukiot" ? (
+                        <Stack direction={{ base: "column", md: "row" }} gap={3}>
+                          <KoulutuksetCta toinenAste />
+                          <LukiotCta />
+                        </Stack>
+                      ) : null}
                       {haku.cta === "pistelaskuri" ? <PistelaskuriCta /> : null}
                     </Stack>
                   </Accordion.ItemBody>
