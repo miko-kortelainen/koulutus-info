@@ -7,7 +7,7 @@ import { COLORS } from "@/theme";
 import type { ToteutusEntry } from "@/types.gen";
 
 interface SchoolCardProps {
-  toteutus: ToteutusEntry;
+  toteutus: ToteutusEntry & { sektori?: string };
   index?: number;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
@@ -46,8 +46,9 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
     </Badge>
   );
 
-  // koulutusalat is absent on favorites saved before the field existed
-  const pisterajatURL = toteutus.koulutusalat?.length ? `/pisterajat/${slugify(toteutus.koulutusalat[0])}/` : null;
+  const isLukio = toteutus.sektori === "lk";
+  const ala = toteutus.koulutusalat?.[0];
+  const cutoffUrl = isLukio ? "/lukiot/" : ala ? `/pisterajat/${slugify(ala)}/` : null;
 
   const footer = (
     <HStack alignItems="center" justify="space-between">
@@ -66,16 +67,16 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
             Hae opintopolussa
           </Link>
         ) : null}
-        {pisterajatURL ? (
+        {cutoffUrl ? (
           <Link
             fontSize="sm"
-            href={pisterajatURL}
+            href={cutoffUrl}
             letterSpacing="wide"
             textDecoration="underline"
             textDecorationColor="fg.accent"
             textDecorationStyle="dotted"
           >
-            Katso alan pisterajat
+            {isLukio ? "Katso lukioiden keskiarvorajat" : "Katso alan pisterajat"}
           </Link>
         ) : null}
       </VStack>

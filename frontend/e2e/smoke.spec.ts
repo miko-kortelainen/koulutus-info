@@ -1568,6 +1568,16 @@ test("yhteishaku 2027 accordions toggle independently", async ({ page }) => {
   await expect(first).toHaveAttribute("aria-expanded", "true");
 });
 
+test("/koulutukset/toinen-aste: lists Lukion normaalilinja first and filters general tracks", async ({ page }) => {
+  await page.goto("/koulutukset/toinen-aste/");
+  await openAccordion(page, "Linja tai tutkinto");
+  const options = page.getByRole("listbox", { name: "Linja tai tutkinto" }).getByRole("option");
+  await expect(options.first()).toHaveAccessibleName("Lukion normaalilinja");
+  await expect(page.getByRole("option", { name: "Lukion yleislinja" })).toHaveCount(0);
+  await options.first().click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Lukion yleislinja" })).toHaveCount(10);
+});
+
 test("/koulutukset/toinen-aste: filters lukiot and vocational programmes", async ({ page }) => {
   await page.goto("/koulutukset/toinen-aste/");
   await expect(page.getByRole("heading", { name: "Toisen asteen koulutukset" })).toBeVisible();
@@ -1598,6 +1608,10 @@ test("/koulutukset/toinen-aste: saves and reorders lines from one school on mobi
   await expect(cards.getByText("Kouvola", { exact: true })).toHaveCount(0);
   const general = cards.filter({ hasText: "Lukion yleislinja" });
   const sport = cards.filter({ hasText: "urheilulinja" });
+  await expect(general.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute(
+    "href",
+    "/lukiot/",
+  );
   await general.getByRole("button", { name: "Tallenna" }).click();
   await sport.getByRole("button", { name: "Tallenna" }).click();
   await page.goto("/oma-hakulista/");
@@ -1606,6 +1620,7 @@ test("/koulutukset/toinen-aste: saves and reorders lines from one school on mobi
   await expect(cards.first()).toContainText("urheilulinja");
   await page.reload();
   await expect(cards.first()).toContainText("urheilulinja");
+  await expect(sport.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute("href", "/lukiot/");
   await expect(cards).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });

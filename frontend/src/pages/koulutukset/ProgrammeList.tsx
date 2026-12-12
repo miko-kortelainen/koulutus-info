@@ -16,6 +16,7 @@ import useFilteredDegrees from "@/pages/koulutukset/hooks/useFilteredDegrees";
 import type { CurrentProgramsResponse } from "@/types.gen";
 
 const PAGE_SIZE = 10;
+const YLEISLINJA = "Lukion yleislinja";
 
 const SEKTORI_LABELS: Record<string, string> = {
   amm: "Ammatillinen perustutkinto",
@@ -72,7 +73,12 @@ export default function ProgrammeList({ data }: { data: KoulutuksetPageData | Cu
   const kuntaCollection = useMemo(() => toCollection(toteutukset.flatMap((t) => t.kunnat)), [toteutukset]);
   const schoolCollection = useMemo(() => toCollection(toteutukset.map((t) => t.oppilaitosNimi.fi)), [toteutukset]);
   const fieldCollection = useMemo(
-    () => toCollection(toteutukset.flatMap((t) => t.linjaTaiTutkinto ?? t.koulutusalat ?? [])),
+    () =>
+      toCollection(
+        toteutukset.flatMap((t) => t.linjaTaiTutkinto ?? t.koulutusalat ?? []),
+        (field) => (field === YLEISLINJA ? "Lukion normaalilinja" : field),
+        YLEISLINJA,
+      ),
     [toteutukset],
   );
   const filteredData = useFilteredDegrees(

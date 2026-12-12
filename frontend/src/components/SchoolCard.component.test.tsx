@@ -45,6 +45,14 @@ test("links Katso alan pisterajat to the ala pisterajat page", () => {
   );
 });
 
+test("links only lukio cards to the keskiarvorajat page", () => {
+  const { unmount } = renderWithChakra(<SchoolCard toteutus={{ ...toteutus, sektori: "lk" }} />);
+  expect(screen.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute("href", "/lukiot/");
+  unmount();
+  renderWithChakra(<SchoolCard toteutus={{ ...toteutus, sektori: "amm" }} />);
+  expect(screen.queryByRole("link", { name: "Katso lukioiden keskiarvorajat" })).not.toBeInTheDocument();
+});
+
 test("saves two lukio lines independently while linking to the same Opintopolku toteutus", async () => {
   const user = userEvent.setup();
   renderWithChakra(
