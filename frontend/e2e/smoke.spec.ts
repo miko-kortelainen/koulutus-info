@@ -1524,9 +1524,7 @@ test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page 
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Yhteishaku 2027" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Toisen asteen yhteishaku",
-    "Korkeakoulujen kevään 1. yhteishaku",
-    "Korkeakoulujen kevään 2. yhteishaku",
-    "Korkeakoulujen syksyn yhteishaku",
+    "Korkeakoulujen yhteishaut",
   ]);
   await expect(page.getByRole("link", { name: "Opintopolku.fi" })).toHaveAttribute(
     "href",
@@ -1544,28 +1542,40 @@ test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page 
   );
   await expect(page.getByRole("link", { name: /Katso lukioiden keskiarvorajat/ })).toHaveAttribute("href", "/lukiot/");
 
-  await openAccordion(page, "Korkeakoulujen kevään 2. yhteishaku");
-  // collapsed panels stay in the DOM, so only match the visible (open) ones
-  const kevat2 = page.locator("dd:visible");
+  await openAccordion(page, "Korkeakoulujen yhteishaut");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    "Korkeakoulujen kevään 1. yhteishaku",
+    "Korkeakoulujen kevään 2. yhteishaku",
+    "Korkeakoulujen syksyn yhteishaku",
+  ]);
+  const kevat1 = page.getByRole("region", { name: "Korkeakoulujen kevään 1. yhteishaku" });
+  await expect(kevat1.getByText("7.1.2027 klo 8.00")).toBeVisible();
+  await expect(kevat1.getByRole("link")).toHaveCount(0);
+  const kevat2 = page.getByRole("region", { name: "Korkeakoulujen kevään 2. yhteishaku" });
   await expect(kevat2.getByText("9.3.2027 klo 8.00")).toBeVisible();
   await expect(kevat2.getByText("23.3.2027 klo 15.00")).toBeVisible();
   await expect(kevat2.getByText("3.8.2027 klo 15.00")).toBeVisible();
+  await expect(page.getByText("30.8.2027 klo 8.00")).toBeVisible();
 
-  await page.getByRole("link", { name: /Laske todistusvalintapisteesi/ }).click();
+  await expect(kevat2.getByRole("link")).toHaveCount(0);
+  const links = page.getByRole("region", { name: "Korkeakoulujen yhteishaut", exact: true }).getByRole("link");
+  await expect(links).toHaveText(["Laske todistusvalintapisteesi", "Näytä koulutukset"]);
+  await expect(links.last()).toHaveAttribute("href", "/koulutukset/");
+  await links.first().click();
   await expect(page).toHaveURL("/todistusvalintalaskuri/");
 });
 
 test("yhteishaku 2027 accordions toggle independently", async ({ page }) => {
   await page.goto("/yhteishaku-2027/");
-  const first = await openAccordion(page, "Korkeakoulujen kevään 1. yhteishaku");
-  await expect(page.getByText("7.1.2027 klo 8.00")).toBeVisible();
-  const syksy = await openAccordion(page, "Korkeakoulujen syksyn yhteishaku");
+  const toinenAste = await openAccordion(page, "Toisen asteen yhteishaku");
+  const korkeakoulut = await openAccordion(page, "Korkeakoulujen yhteishaut");
+  await expect(toinenAste).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("30.8.2027 klo 8.00")).toBeVisible();
-  await expect(first).toHaveAttribute("aria-expanded", "true");
 
-  await syksy.click();
-  await expect(syksy).toHaveAttribute("aria-expanded", "false");
-  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await korkeakoulut.click();
+  await expect(korkeakoulut).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  await expect(toinenAste).toHaveAttribute("aria-expanded", "true");
 });
 
 test("/koulutukset/toinen-aste: lists Lukion normaalilinja first and filters general tracks", async ({ page }) => {
