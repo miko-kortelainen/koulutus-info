@@ -1,133 +1,127 @@
-import { Tabs, Text } from "@chakra-ui/react";
+import { Accordion, createListCollection, Stack, Text } from "@chakra-ui/react";
 import { useMemo, useState } from "react";
 import { useData } from "vike-react/useData";
-import useDebounce from "@/hooks/useDebounce";
+import DebouncedSearchInput from "@/components/DebouncedSearchInput";
+import { FilterItem, selectFilter, toCollection } from "@/components/FilterAccordion";
+import OptionSelect from "@/components/OptionSelect";
+import Pagination from "@/components/Pagination";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
+import { numberFormat } from "@/lib/statistics";
 import type { TyollistyminenPageData } from "@/pages/tyollistyminen/+data";
-import FieldTab from "@/pages/tyollistyminen/components/FieldTab";
-import OccupationTab from "@/pages/tyollistyminen/components/OccupationTab";
+import DegreeEmploymentCard from "@/pages/tyollistyminen/components/DegreeEmploymentCard";
 import {
-  type FieldSort,
-  filterAndSortFieldRows,
-  filterAndSortOccupations,
-  getOccupationGroups,
-  mergeFieldRows,
-  type OccupationSort,
-  searchOccupations,
+  DEGREE_LEVEL_LABELS,
+  DEGREE_LEVEL_ORDER,
+  type DegreeSort,
+  filterAndSortDegrees,
 } from "@/pages/tyollistyminen/lib/tyollistyminen";
 
+const PAGE_SIZE = 10;
+
+const TASO_COLLECTION = createListCollection<{ label: string; value: string }>({
+  items: DEGREE_LEVEL_ORDER.map((value) => ({ label: DEGREE_LEVEL_LABELS[value], value })),
+});
+
+const SORT_OPTIONS: { label: string; value: DegreeSort }[] = [
+  { label: "Korkein palkka", value: "palkka-desc" },
+  { label: "Matalin palkka", value: "palkka-asc" },
+  { label: "Korkein työllisyys (1 v)", value: "tyollisyys-1v" },
+  { label: "A–Ö", value: "a-o" },
+  { label: "Ö–A", value: "o-a" },
+];
+
 export default function TyollistyminenPage() {
-  const { tyollistyminen, koulutusalaPalkat, ammattienPalkat } = useData<TyollistyminenPageData>();
-  const [fieldSearch, setFieldSearch] = useState("");
-  const [fieldSort, setFieldSort] = useState<FieldSort>("a-o");
-  const [fieldOccupationPage, setFieldOccupationPage] = useState(1);
+  const { tutkintojenPalkat } = useData<TyollistyminenPageData>();
+  const [page, setPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortOrder, setSortOrder] = useState<DegreeSort>("palkka-desc");
+  const [selectedTasot, setSelectedTasot] = useState<Set<string>>(new Set());
+  const [selectedAlat, setSelectedAlat] = useState<Set<string>>(new Set());
 
-  const [occupationSearch, setOccupationSearch] = useState("");
-  const [occupationGroup, setOccupationGroup] = useState("kaikki");
-  const [occupationSort, setOccupationSort] = useState<OccupationSort>("palkka-desc");
-  const [occupationPage, setOccupationPage] = useState(1);
-
-  const debouncedFieldSearch = useDebounce(fieldSearch, 250);
-  const debouncedOccupationSearch = useDebounce(occupationSearch, 250);
-
-  const mergedFields = useMemo(
-    () => mergeFieldRows(tyollistyminen.items, koulutusalaPalkat.items, ammattienPalkat.items),
-    [tyollistyminen.items, koulutusalaPalkat.items, ammattienPalkat.items],
+  const alaCollection = useMemo(
+    () => toCollection(tutkintojenPalkat.items.map((item) => item.ala)),
+    [tutkintojenPalkat.items],
   );
 
-  const fieldRows = useMemo(
-    () => filterAndSortFieldRows(mergedFields, debouncedFieldSearch, fieldSort),
-    [mergedFields, debouncedFieldSearch, fieldSort],
+  const filteredDegrees = useMemo(
+    () => filterAndSortDegrees(tutkintojenPalkat.items, searchTerm, selectedAlat, selectedTasot, sortOrder),
+    [tutkintojenPalkat.items, searchTerm, selectedAlat, selectedTasot, sortOrder],
   );
 
-  const matchedOccupations = useMemo(
-    () => searchOccupations(ammattienPalkat.items, debouncedFieldSearch),
-    [ammattienPalkat.items, debouncedFieldSearch],
-  );
+  const paginated = filteredDegrees.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const occupationGroups = useMemo(() => getOccupationGroups(ammattienPalkat.items), [ammattienPalkat.items]);
-
-  const filteredOccupations = useMemo(
-    () => filterAndSortOccupations(ammattienPalkat.items, debouncedOccupationSearch, occupationGroup, occupationSort),
-    [ammattienPalkat.items, debouncedOccupationSearch, occupationGroup, occupationSort],
-  );
-
-  const maxOccupationSalary = useMemo(
-    () => Math.max(1, ...ammattienPalkat.items.filter((item) => !item.onRyhma).map((item) => item.mediaaniPalkka)),
-    [ammattienPalkat.items],
+  const sidebar = (
+    <Stack gap={4} position={{ md: "sticky" }} width={{ base: "100%", md: "72" }}>
+      <DebouncedSearchInput
+        onChange={setSearchTerm}
+        onInput={() => {
+          if (page !== 1) setPage(1);
+        }}
+        placeholder="Hae tutkintoa"
+      />
+      <Accordion.Root multiple size="sm">
+        <FilterItem
+          collection={TASO_COLLECTION}
+          label="Tutkintotaso"
+          onChange={selectFilter(setSelectedTasot, () => setPage(1))}
+          selected={selectedTasot}
+          value="taso"
+        />
+        <FilterItem
+          collection={alaCollection}
+          label="Koulutusala"
+          onChange={selectFilter(setSelectedAlat, () => setPage(1))}
+          selected={selectedAlat}
+          value="ala"
+        />
+      </Accordion.Root>
+    </Stack>
   );
 
   return (
     <>
       <PageIntro
-        description="Katso koulutusalojen työllistyminen sekä mediaanipalkat aloittain ja ammateittain."
+        description="Vertaa yliopisto- ja AMK-tutkintojen työllistymistä ja palkkoja vuoden kuluttua valmistumisesta."
         title="Työllistyminen ja palkat"
       />
       <PageContainer align="flex-start">
-        <Tabs.Root defaultValue="koulutusalat" lazyMount size="sm" unmountOnExit width="full">
-          <Tabs.List aria-label="Työllistyminen ja palkat näkymittäin">
-            <Tabs.Trigger
-              flex={1}
-              fontWeight="semibold"
-              justifyContent="center"
-              letterSpacing="wide"
-              value="koulutusalat"
-            >
-              Koulutusalat
-            </Tabs.Trigger>
-            <Tabs.Trigger flex={1} fontWeight="semibold" justifyContent="center" letterSpacing="wide" value="ammatit">
-              Ammatit
-            </Tabs.Trigger>
-            <Tabs.Indicator bg="bg.muted" />
-          </Tabs.List>
+        <Stack align="start" direction={{ base: "column", md: "row" }} gap={6} width="full">
+          {sidebar}
 
-          <Tabs.Content pt={6} px={0} value="koulutusalat">
-            <FieldTab
-              fieldRows={fieldRows}
-              matchedOccupations={matchedOccupations}
-              maxOccupationSalary={maxOccupationSalary}
-              occupationPage={fieldOccupationPage}
-              onOccupationPageChange={setFieldOccupationPage}
-              onSearchChange={(value) => {
-                setFieldSearch(value);
-                setFieldOccupationPage(1);
+          <Stack flex={1} gap={4} minW={0} width="100%">
+            <OptionSelect<DegreeSort>
+              ariaLabel="Järjestys"
+              items={SORT_OPTIONS}
+              onChange={(value) => {
+                setSortOrder(value);
+                setPage(1);
               }}
-              onSortChange={setFieldSort}
-              search={fieldSearch}
-              sort={fieldSort}
+              placeholder="Valitse järjestys"
+              size="sm"
+              value={sortOrder}
             />
-          </Tabs.Content>
 
-          <Tabs.Content pt={6} px={0} value="ammatit">
-            <OccupationTab
-              group={occupationGroup}
-              groups={occupationGroups}
-              items={filteredOccupations}
-              maxSalary={maxOccupationSalary}
-              onGroupChange={(value) => {
-                setOccupationGroup(value);
-                setOccupationPage(1);
-              }}
-              onPageChange={setOccupationPage}
-              onSearchChange={(value) => {
-                setOccupationSearch(value);
-                setOccupationPage(1);
-              }}
-              onSortChange={(value) => {
-                setOccupationSort(value);
-                setOccupationPage(1);
-              }}
-              page={occupationPage}
-              search={occupationSearch}
-              sort={occupationSort}
-            />
-          </Tabs.Content>
-        </Tabs.Root>
+            <Text aria-live="polite" color="fg.muted" fontSize="xs" ml="auto">
+              {numberFormat.format(filteredDegrees.length)} {filteredDegrees.length === 1 ? "hakutulos" : "hakutulosta"}
+            </Text>
+
+            <Stack as="ul" direction="column" gap={4} listStyleType="none" m={0} p={0}>
+              {paginated.length === 0 ? (
+                <Text as="li" color="fg.muted" fontSize="sm">
+                  Ei tuloksia valituilla hakuehdoilla.
+                </Text>
+              ) : (
+                paginated.map((degree) => <DegreeEmploymentCard degree={degree} key={degree.koodi} />)
+              )}
+            </Stack>
+
+            <Pagination count={filteredDegrees.length} onPageChange={setPage} page={page} pageSize={PAGE_SIZE} />
+          </Stack>
+        </Stack>
 
         <Text color="fg.muted" fontSize="xs">
-          Lähde: Tilastokeskus, {tyollistyminen.vuosi} · Työllisiin lasketaan päätoimiset työlliset ja työn ohessa
-          opiskelevat.
+          Lähde: Tilastokeskus
         </Text>
       </PageContainer>
     </>

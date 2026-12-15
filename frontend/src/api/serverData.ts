@@ -1,23 +1,19 @@
 import fs from "node:fs";
 import {
-  type AmmattienPalkatData,
   type EnnakointiKoulutustarpeet,
   type HakijaprofiiliResponse,
-  type KoulutusalaPalkatData,
   type LukioKeskiarvoEntry,
-  parseAmmattienPalkat,
   parseCurrentPrograms,
   parseCutoffSchools,
   parseHakijaprofiili,
-  parseKoulutusalaPalkat,
   parseKoulutustarpeet,
   parseLukioKeskiarvot,
   parseMeta,
   parseSchoolCatalog,
   parseStatistics,
-  parseTyollistyminen,
+  parseTutkintojenPalkat,
   parseYoPisterajat,
-  type TyollistyminenData,
+  type TutkintojenPalkatData,
   type YoPisterajatRound,
 } from "@/api/dataValidation";
 import {
@@ -153,14 +149,8 @@ export const formatSchoolName = (name: string): string => {
 export const readKoulutustarpeet = (): EnnakointiKoulutustarpeet =>
   readPublicData("ennakointi/koulutustarpeet.json", parseKoulutustarpeet);
 
-export const readTyollistyminen = (): TyollistyminenData =>
-  readPublicData("tyollistyminen/tyollistyminen-2024.json", parseTyollistyminen);
-
-export const readKoulutusalaPalkat = (): KoulutusalaPalkatData =>
-  readPublicData("tyollistyminen/koulutusalojen-palkat-2024.json", parseKoulutusalaPalkat);
-
-export const readAmmattienPalkat = (): AmmattienPalkatData =>
-  readPublicData("tyollistyminen/ammattien-palkat-2024.json", parseAmmattienPalkat);
+export const readTutkintojenPalkat = (): TutkintojenPalkatData =>
+  readPublicData("tyollistyminen/tutkintojen-palkat-2024.json", parseTutkintojenPalkat);
 
 export const readHakijaprofiili = (round: HakijaprofiiliRound): HakijaprofiiliResponse =>
   readPublicData(`hakijaprofiili/hakijaprofiili-${round.replace("_", "-")}.json`, parseHakijaprofiili);

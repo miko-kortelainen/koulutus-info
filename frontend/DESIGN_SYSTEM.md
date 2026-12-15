@@ -38,7 +38,7 @@ Jokainen sivu koostuu `PageIntro`-yläosiosta ja `PageContainer align="flex-star
 Valitse sivulle jokin näistä kolmesta asettelusta sen sijaan, että keksit uuden sijoittelun:
 
 #### Tyyppi A: Sivupalkki + tuloslista (monisuodatinhaku)
-Käyttökohteet: `/koulutukset/`, `/hakijamaarat/korkeakoulut/`, `/hakijamaarat/toinen-aste/`.
+Käyttökohteet: `/koulutukset/`, `/hakijamaarat/korkeakoulut/`, `/hakijamaarat/toinen-aste/`, `/tyollistyminen/`.
 
 ```tsx
 <Stack align="start" direction={{ base: "column", md: "row" }} gap={6} width="full">
@@ -55,7 +55,7 @@ Käyttökohteet: `/koulutukset/`, `/hakijamaarat/korkeakoulut/`, `/hakijamaarat/
 ```
 
 #### Tyyppi B: Yläsuodattimet + tuloslista, haitari tai taulukko
-Käyttökohteet: `/lukiot/`, `/lukiot/kaupungit/`, `/koulut/`, `/koulut/@slug/pisterajat/`, `/pisterajat/@ala/`, `/yo-pisterajat/`, `/ennakointi/`, `/tyollistyminen/`, `/todistusvalintalaskuri/` (tulososio).
+Käyttökohteet: `/lukiot/`, `/lukiot/kaupungit/`, `/koulut/`, `/koulut/@slug/pisterajat/`, `/pisterajat/@ala/`, `/yo-pisterajat/`, `/ennakointi/`, `/todistusvalintalaskuri/` (tulososio).
 
 - Suodatinrivi sijoitetaan tuloslistan yläpuolelle:
   - Vierekkäiset kentät (`md`+): `<Stack direction={{ base: "column", md: "row" }} gap={6} width="full">`
@@ -173,7 +173,7 @@ Käytössä on vain vaalea teema; tummaa teemaa ei ole. Brändiväri on `#7DB35B
 - Älä käytä natiivia `<chakra.select>`-elementtiä tai sivukohtaisia kopioita suodatusrivillä.
 - Vakioitu ulkoasu: `size="sm"`, `width="full"`.
 - **Näkyvä otsikko (`label?: string`):**
-  - Kun valitsin tarvitsee näkyvän yläotsikon (esim. `/todistusvalintalaskuri/`, `/trendit/`, `/ennakointi/`, `/tyollistyminen/`), anna `label`-prop: `<OptionSelect label="Järjestys" ... />`.
+  - Kun valitsin tarvitsee näkyvän yläotsikon (esim. `/todistusvalintalaskuri/`, `/trendit/`, `/ennakointi/`), anna `label`-prop: `<OptionSelect label="Järjestys" ... />`.
   - Kun valitsimen arvo on itsessään selkeä ilman yläotsikkoa (esim. `/koulutukset/`, `/hakijamaarat/korkeakoulut/`, `/hakijamaarat/toinen-aste/`, `/lukiot/`), jätä `label` pois ja anna kuvaava `ariaLabel`.
 
 ### 5.3 Sivupalkin suodatinhaitari (`FilterAccordion`)

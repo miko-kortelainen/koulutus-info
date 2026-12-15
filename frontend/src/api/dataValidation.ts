@@ -152,125 +152,51 @@ const isLukioKeskiarvoEntry = (value: unknown): value is LukioKeskiarvoEntry =>
 export const parseLukioKeskiarvot = (value: unknown, source: string): LukioKeskiarvoEntry[] =>
   parseArray(value, isLukioKeskiarvoEntry, source);
 
-export interface TyollistyminenBreakdown {
-  paatoimisetTyolliset: number | null;
-  tyollisetOpiskelijat: number | null;
-  paatoimisetOpiskelijat: number | null;
-  tyottomat: number | null;
-  muut: number | null;
-}
+export type TutkintoTaso = "amk" | "yamk" | "alempi" | "ylempi";
 
-export interface TyollistyminenItem {
-  ala: string;
-  amk: TyollistyminenBreakdown | null;
-  alempi: TyollistyminenBreakdown | null;
-  ylempi: TyollistyminenBreakdown | null;
-  yamk: TyollistyminenBreakdown | null;
-}
-
-export interface TyollistyminenData {
-  vuosi: number;
-  items: TyollistyminenItem[];
-}
-
-export interface KoulutusalaPalkkaItem {
-  ala: string;
-  toinenAste: number | null;
-  alempiKorkeakoulu: number | null;
-  ylempiKorkeakoulu: number | null;
-}
-
-export interface KoulutusalaPalkatData {
-  vuosi: number;
-  items: KoulutusalaPalkkaItem[];
-}
-
-export interface AmmattiPalkkaItem {
+export interface TutkintoPalkkaItem {
   koodi: string;
   nimi: string;
-  paaryhma: string;
-  ylaryhma: string | null;
+  ala: string;
+  taso: TutkintoTaso;
   mediaaniPalkka: number;
-  onRyhma: boolean;
+  tyollisyys1v?: number | null;
 }
 
-export interface AmmattienPalkatData {
+export interface TutkintojenPalkatData {
   vuosi: number;
-  items: AmmattiPalkkaItem[];
+  items: TutkintoPalkkaItem[];
 }
 
 const isNullablePercent = (value: unknown) => value === null || (isNumber(value) && value >= 0 && value <= 100);
 
-const isTyollistyminenBreakdown = (value: unknown): value is TyollistyminenBreakdown =>
-  isRecord(value) &&
-  isNullablePercent(value.paatoimisetTyolliset) &&
-  isNullablePercent(value.tyollisetOpiskelijat) &&
-  isNullablePercent(value.paatoimisetOpiskelijat) &&
-  isNullablePercent(value.tyottomat) &&
-  isNullablePercent(value.muut);
+const isTutkintoTaso = (value: unknown): value is TutkintoTaso =>
+  value === "amk" || value === "yamk" || value === "alempi" || value === "ylempi";
 
-const isNullableBreakdown = (value: unknown) => value === null || isTyollistyminenBreakdown(value);
-
-const isTyollistyminenItem = (value: unknown) =>
-  isRecord(value) &&
-  isNonEmptyString(value.ala) &&
-  isNullableBreakdown(value.amk) &&
-  isNullableBreakdown(value.alempi) &&
-  isNullableBreakdown(value.ylempi) &&
-  isNullableBreakdown(value.yamk);
-
-export const parseTyollistyminen = (value: unknown, source: string): TyollistyminenData => {
-  if (
-    !isRecord(value) ||
-    !isNonNegativeInteger(value.vuosi) ||
-    !Array.isArray(value.items) ||
-    !value.items.every(isTyollistyminenItem)
-  ) {
-    throw new Error(`Invalid data in ${source}`);
-  }
-  return value as unknown as TyollistyminenData;
-};
-
-const isNullableSalary = (value: unknown) => value === null || isNonNegativeInteger(value);
-
-const isKoulutusalaPalkkaItem = (value: unknown) =>
-  isRecord(value) &&
-  isNonEmptyString(value.ala) &&
-  isNullableSalary(value.toinenAste) &&
-  isNullableSalary(value.alempiKorkeakoulu) &&
-  isNullableSalary(value.ylempiKorkeakoulu);
-
-export const parseKoulutusalaPalkat = (value: unknown, source: string): KoulutusalaPalkatData => {
-  if (
-    !isRecord(value) ||
-    !isNonNegativeInteger(value.vuosi) ||
-    !Array.isArray(value.items) ||
-    !value.items.every(isKoulutusalaPalkkaItem)
-  ) {
-    throw new Error(`Invalid data in ${source}`);
-  }
-  return value as unknown as KoulutusalaPalkatData;
-};
-
-const isAmmattiPalkkaItem = (value: unknown) =>
+const isTutkintoPalkkaItem = (value: unknown) =>
   isRecord(value) &&
   isNonEmptyString(value.koodi) &&
   isNonEmptyString(value.nimi) &&
-  isNonEmptyString(value.paaryhma) &&
-  (value.ylaryhma === null || isNonEmptyString(value.ylaryhma)) &&
+  isNonEmptyString(value.ala) &&
+  isTutkintoTaso(value.taso) &&
   isNonNegativeInteger(value.mediaaniPalkka) &&
-  typeof value.onRyhma === "boolean";
+  (value.tyollisyys1v === undefined || isNullablePercent(value.tyollisyys1v));
 
-export const parseAmmattienPalkat = (value: unknown, source: string): AmmattienPalkatData => {
+export const parseTutkintojenPalkat = (value: unknown, source: string): TutkintojenPalkatData => {
   if (
     !isRecord(value) ||
     !isNonNegativeInteger(value.vuosi) ||
     !Array.isArray(value.items) ||
-    !value.items.every(isAmmattiPalkkaItem)
+    !value.items.every(isTutkintoPalkkaItem)
   ) {
     throw new Error(`Invalid data in ${source}`);
   }
-  return value as unknown as AmmattienPalkatData;
+  const codes = new Set<string>();
+  for (const item of value.items as TutkintoPalkkaItem[]) {
+    if (codes.has(item.koodi)) throw new Error(`Invalid data in ${source}: duplicate ${item.koodi}`);
+    codes.add(item.koodi);
+  }
+  return value as unknown as TutkintojenPalkatData;
 };
 
 const isEnnakointiSektori = (value: unknown): value is EnnakointiSektori =>

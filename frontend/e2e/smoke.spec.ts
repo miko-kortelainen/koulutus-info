@@ -1464,58 +1464,28 @@ test("/ennakointi: shows ranked vaje list, paginates, searches, sorts and filter
   await expect(page.getByText("Sosiaalitieteet", { exact: true })).toBeVisible();
 });
 
-test("/tyollistyminen: shows study field employment, salaries, and occupation search, pagination and filters", async ({
-  page,
-}) => {
+test("/tyollistyminen: shows degree cards with sidebar filters, sort, search and pagination", async ({ page }) => {
   await page.goto("/tyollistyminen/");
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Työllistyminen ja palkat" })).toBeVisible();
-  await expect(page.getByRole("tab", { name: "Koulutusalat" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByText("Lääketieteen lisensiaatti", { exact: true })).toBeVisible();
 
-  const tekniikkaTrigger = page.getByRole("button", { name: /Tekniikan alat/ });
-  const tekniikkaItem = page.getByRole("listitem").filter({ has: tekniikkaTrigger });
-  await expect(async () => {
-    if (!(await tekniikkaItem.getByText("Työllistyminen 3 v valmistumisesta").isVisible())) {
-      await tekniikkaTrigger.click();
-    }
-    await expect(tekniikkaItem.getByText("Työllistyminen 3 v valmistumisesta")).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await expect(tekniikkaItem.getByText("Alan ammatit ja mediaanipalkat")).toBeVisible();
-  await expect(tekniikkaItem.getByText("5 584 €/kk", { exact: true })).toBeVisible();
-
-  const search = page.getByRole("textbox", { name: "Haku" });
-  await fillSearchUntil(search, "ylilääkäri", async () => {
-    await expect(page.getByRole("meter", { name: "Ylilääkärit: 10 795 €/kk" })).toBeVisible({ timeout: 1500 });
+  await openAccordion(page, "Tutkintotaso", true);
+  await setFilterOption(page, "Tutkintotaso", "AMK", true);
+  const search = page.getByRole("textbox", { name: "Hae tutkintoa" });
+  await fillSearchUntil(search, "sairaanhoitaja", async () => {
+    await expect(page.getByText("Sairaanhoitaja", { exact: true })).toBeVisible({ timeout: 1500 });
   });
-  await expect(page.getByRole("heading", { level: 2, name: "Ammatit ja palkat" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Tekniikan alat/ })).toHaveCount(0);
-
   await fillSearchUntil(search, "", async () => {
-    await expect(page.getByRole("button", { name: /Tekniikan alat/ })).toBeVisible({ timeout: 1500 });
+    await expect(page.getByRole("button", { name: "Seuraava sivu" })).toBeEnabled({ timeout: 1500 });
   });
-
-  await page.getByRole("tab", { name: "Ammatit" }).click();
-  await expect(page.getByRole("tab", { name: "Ammatit" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("heading", { level: 2, name: "Ammatit ja palkat" })).toBeVisible();
-  await expect(page.getByText("Toimitusjohtajat ja pääjohtajat", { exact: true })).toBeVisible();
 
   await expect(async () => {
     await page.getByRole("button", { name: "Seuraava sivu" }).click();
-    await expect(page.getByText("Muut hallintojohtajat ja kaupalliset johtajat", { exact: true })).toBeVisible({
-      timeout: 1000,
-    });
+    await expect(page.getByText("Insinööri, energiatekniikka", { exact: true })).toBeVisible({ timeout: 1000 });
   }).toPass();
 
-  const ammatitSearch = page.getByRole("textbox", { name: "Haku" });
-  await fillSearchUntil(ammatitSearch, "sairaanhoitaja", async () => {
-    await expect(page.getByText("Sairaanhoitajat", { exact: true })).toBeVisible({ timeout: 1500 });
-  });
-  await fillSearchUntil(ammatitSearch, "", async () => {
-    await expect(page.getByText("Toimitusjohtajat ja pääjohtajat", { exact: true })).toBeVisible({ timeout: 1500 });
-  });
-
-  await selectOption(page, "Ammattiryhmä", "Muut työntekijät");
   await selectOption(page, "Järjestys", "Matalin palkka");
-  await expect(page.getByText("Maanviljelyn avustavat työntekijät", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tanssinopettaja", { exact: true })).toBeVisible();
 });
 
 test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page }) => {

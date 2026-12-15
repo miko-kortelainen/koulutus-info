@@ -97,11 +97,7 @@ const lastmodFor = (path: string) => {
     return latestModifiedDate(["ennakointi/koulutustarpeet.json"]);
   }
   if (path === "/tyollistyminen/") {
-    return latestModifiedDate([
-      "tyollistyminen/tyollistyminen-2024.json",
-      "tyollistyminen/koulutusalojen-palkat-2024.json",
-      "tyollistyminen/ammattien-palkat-2024.json",
-    ]);
+    return latestModifiedDate(["tyollistyminen/tutkintojen-palkat-2024.json"]);
   }
   return guideLastmods.get(path);
 };

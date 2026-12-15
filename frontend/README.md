@@ -42,7 +42,7 @@ Additional static datasets in `public/data/` are maintained separately from the 
 - `todistusvalinta/*-2026.json` – scoring models, threshold rules and programme crosswalk for `/todistusvalintalaskuri/`
 - `hakijaprofiili/hakijaprofiili-*.json` – applicant age and gender distributions
 - `ennakointi/koulutustarpeet.json` – education-need forecasts
-- `tyollistyminen/{tyollistyminen,koulutusalojen-palkat,ammattien-palkat}-2024.json` – employment rates and median salaries by study field and occupation for `/tyollistyminen/`
+- `tyollistyminen/tutkintojen-palkat-2024.json` – employment rates and median salaries by degree for `/tyollistyminen/`
 
 ### WebMCP
 
@@ -106,7 +106,7 @@ flowchart TB
     trends["/trendit/<br/>TrendsPage"] --> trendParts["YearControl · OptionSelect · useTrendsData<br/>TrendCard · TopBarList · ApplicantTotalsChart"]
     profile["/hakijaprofiili/<br/>HakijaprofiiliPage"] --> profileParts["OptionSelect · ScopeControl · SearchInput<br/>useHakijaprofiiliQuery · useFilteredEntities<br/>EntityList · ProfiliDetail"]
     forecast["/ennakointi/<br/>EnnakointiPage"] --> forecastParts["SearchInput · OptionSelect · filterAndSortVajeRows · Pagination"]
-    employment["/tyollistyminen/<br/>TyollistyminenPage"] --> employmentParts["FieldTab · FieldList<br/>OccupationTab · OccupationSearchList · Pagination"]
+    employment["/tyollistyminen/<br/>TyollistyminenPage"] --> employmentParts["FilterAccordion · DegreeEmploymentCard · Pagination"]
   end
 
   subgraph schools["Schools and cutoff scores"]
