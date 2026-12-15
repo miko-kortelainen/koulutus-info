@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://yhteishaku.app/koulutukset/toinen-aste/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -63,6 +63,11 @@
   <url>
     <loc>https://yhteishaku.app/todistusvalintalaskuri/</loc>
     <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yhteishaku.app/yhteishakulaskuri/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

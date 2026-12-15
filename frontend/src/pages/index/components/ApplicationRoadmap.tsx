@@ -22,6 +22,10 @@ export const TOINEN_ASTE_STEPS: RoadmapStep[] = [
     actions: [{ href: "/lukiot/", label: "Lukioiden keskiarvorajat" }],
   },
   {
+    title: "Laske keskiarvosi ja pisteesi",
+    actions: [{ href: "/yhteishakulaskuri/", label: "Yhteishakulaskuri" }],
+  },
+  {
     title: "Kokoa oma hakulista",
     actions: [{ href: "/oma-hakulista/", label: "Avaa oma hakulista" }],
   },

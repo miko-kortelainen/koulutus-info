@@ -3,6 +3,7 @@ import { Box, Flex, HStack, Image, Link, SimpleGrid, Text, VStack } from "@chakr
 const FOOTER_LINKS = [
   ["Yhteishaku 2027", "/yhteishaku-2027/"],
   ["Todistusvalintalaskuri", "/todistusvalintalaskuri/"],
+  ["Yhteishakulaskuri", "/yhteishakulaskuri/"],
   ["Pisterajat", "/pisterajat/"],
   ["YO-pisterajat", "/yo-pisterajat/"],
   ["Lukiot", "/lukiot/"],
