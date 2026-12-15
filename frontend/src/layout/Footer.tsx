@@ -8,6 +8,7 @@ const FOOTER_LINKS = [
   ["Lukiot", "/lukiot/"],
   ["Toisen asteen koulutukset", "/koulutukset/toinen-aste/"],
   ["Korkeakoulujen koulutukset", "/koulutukset/"],
+  ["AMK-puntari", "/amk-puntari/"],
   ["Polkuopinnot", "/polkuopinnot/"],
   ["Oppaat", "/oppaat/"],
   ["Ennakointi", "/ennakointi/"],

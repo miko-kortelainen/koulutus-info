@@ -4,6 +4,10 @@ import useEducationLevel from "@/components/quickLinks/useEducationLevel";
 import Yhteishaku2027Cta from "@/components/Yhteishaku2027Cta";
 import { HEADER_HEIGHT } from "@/layout/Header";
 import PageContainer from "@/layout/PageContainer";
+import ApplicationRoadmap, {
+  KORKEAKOULUTUS_STEPS,
+  TOINEN_ASTE_STEPS,
+} from "@/pages/index/components/ApplicationRoadmap";
 import HeroButtons from "@/pages/index/components/HeroButtons";
 import IosInstallTip from "@/pages/index/components/IosInstallTip";
 import LandingHeadline from "@/pages/index/components/LandingHeadline";
@@ -99,7 +103,14 @@ export default function LandingPage() {
             </Stack>
             <Yhteishaku2027Cta />
             <IosInstallTip />
-            <QuickLinkTabs onValueChange={setSectionId} value={sectionId} />
+            <QuickLinkTabs
+              customContent={{
+                "toinen-aste": <ApplicationRoadmap steps={TOINEN_ASTE_STEPS} />,
+                korkeakoulutus: <ApplicationRoadmap steps={KORKEAKOULUTUS_STEPS} />,
+              }}
+              onValueChange={setSectionId}
+              value={sectionId}
+            />
           </VStack>
         </PageContainer>
       </Box>
