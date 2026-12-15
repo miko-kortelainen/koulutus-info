@@ -121,7 +121,7 @@ export default function TyollistyminenPage() {
         </Stack>
 
         <Text color="fg.muted" fontSize="xs">
-          Lähde: Tilastokeskus
+          Lähde: Tilastokeskus, {tutkintojenPalkat.vuosi}
         </Text>
       </PageContainer>
     </>
