@@ -716,10 +716,9 @@ test("/hakijamaarat: koulutusala filter narrows results", async ({ page }) => {
 test("/hakijamaarat: sorts results by acceptance rate", async ({ page }) => {
   await page.goto("/hakijamaarat/korkeakoulut/");
   await expect(page.getByText("Hakijat").first()).toBeVisible({ timeout: 10000 });
-  await page.getByRole("combobox", { name: "Yhteishaku" }).click();
   await Promise.all([
     page.waitForResponse((r) => r.url().includes("hakijamaarat-2026-kevat.json")),
-    page.getByRole("option", { name: "Kevät, 2026", exact: true }).click(),
+    selectOption(page, "Yhteishaku", "Kevät, 2026"),
   ]);
   const cards = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Vertaile", exact: true }) });
   await expect(cards.first()).toBeVisible({ timeout: 10000 });
@@ -1632,5 +1631,5 @@ test("/koulutukset/toinen-aste: saves and reorders lines from one school on mobi
   await expect(cards.first()).toContainText("urheilulinja");
   await expect(sport.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute("href", "/lukiot/");
   await expect(cards).toHaveCount(2);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  expect(await page.evaluate<number>("document.documentElement.scrollWidth")).toBeLessThanOrEqual(375);
 });

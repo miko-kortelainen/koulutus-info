@@ -9,10 +9,8 @@ import { toaster } from "@/components/Toaster";
 import Yhteishaku2027Cta from "@/components/Yhteishaku2027Cta";
 import { CURRENT_PROGRAMME_ROUND, PROGRAMME_ROUND_OPTIONS, type ProgrammeRound } from "@/config/programmeRounds";
 import { favoriteKey } from "@/hooks/useFavorites";
-import PageContainer from "@/layout/PageContainer";
+import useFilteredDegrees from "@/hooks/useFilteredDegrees";
 import { localizedText } from "@/lib/localizedText";
-import type { KoulutuksetPageData } from "@/pages/koulutukset/+data";
-import useFilteredDegrees from "@/pages/koulutukset/hooks/useFilteredDegrees";
 import type { CurrentProgramsResponse } from "@/types.gen";
 
 const PAGE_SIZE = 10;
@@ -42,7 +40,11 @@ function flattenToteutukset(programmes: CurrentProgramsResponse) {
   );
 }
 
-export default function ProgrammeList({ data }: { data: KoulutuksetPageData | CurrentProgramsResponse }) {
+export default function ProgrammeList({
+  data,
+}: {
+  data: Record<ProgrammeRound, CurrentProgramsResponse> | CurrentProgramsResponse;
+}) {
   const toinenAste = Array.isArray(data);
   const [page, setPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
@@ -194,19 +196,16 @@ export default function ProgrammeList({ data }: { data: KoulutuksetPageData | Cu
   );
 
   return (
-    <PageContainer align="flex-start">
-      <Stack align="start" direction={{ base: "column", md: "row" }} gap={6} width="full">
-        {sortControls}
+    <Stack align="start" direction={{ base: "column", md: "row" }} gap={6} width="full">
+      {sortControls}
 
-        <Stack flex={1} gap={4} minW={0} position="relative" width="100%">
-          <Text aria-live="polite" bottom="100%" color="fg.muted" fontSize="xs" position="absolute" right={0}>
-            {new Intl.NumberFormat("fi-FI").format(filteredData.length)}{" "}
-            {filteredData.length === 1 ? "tulos" : "tulosta"}
-          </Text>
-          {cardList}
-          <Pagination count={filteredData.length} onPageChange={setPage} page={page} pageSize={PAGE_SIZE} />
-        </Stack>
+      <Stack flex={1} gap={4} minW={0} position="relative" width="100%">
+        <Text aria-live="polite" bottom="100%" color="fg.muted" fontSize="xs" position="absolute" right={0}>
+          {new Intl.NumberFormat("fi-FI").format(filteredData.length)} {filteredData.length === 1 ? "tulos" : "tulosta"}
+        </Text>
+        {cardList}
+        <Pagination count={filteredData.length} onPageChange={setPage} page={page} pageSize={PAGE_SIZE} />
       </Stack>
-    </PageContainer>
+    </Stack>
   );
 }

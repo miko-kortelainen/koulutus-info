@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { expect, test } from "vitest";
-import useFilteredDegrees from "@/pages/koulutukset/hooks/useFilteredDegrees";
+import useFilteredDegrees from "@/hooks/useFilteredDegrees";
 
 const degrees = [
   {
