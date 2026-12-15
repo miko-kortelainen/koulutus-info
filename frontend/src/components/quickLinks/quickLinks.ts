@@ -31,6 +31,18 @@ export const quickLinkSections = [
         description: "Katso toisen asteen yhteishaun hakijamääriä",
         icon: HiOutlineChartBar,
       },
+      {
+        href: "/koulutukset/toinen-aste/",
+        label: "koulutukset",
+        description: "Etsi lukiolinjoja ja ammatillisia perustutkintoja",
+        icon: HiOutlineAcademicCap,
+      },
+      {
+        href: "/oma-hakulista/",
+        label: "oma hakulista",
+        description: "Kokoa kiinnostavat koulutukset",
+        icon: HiOutlineClipboardList,
+      },
     ],
   },
   {

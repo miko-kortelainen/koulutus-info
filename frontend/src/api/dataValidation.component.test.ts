@@ -1,17 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import {
-  parseAmmattienPalkat,
   parseCurrentPrograms,
   parseCutoffSchools,
   parseHakijaprofiili,
-  parseKoulutusalaPalkat,
   parseKoulutustarpeet,
   parseLukioKeskiarvot,
   parseMeta,
   parseSchoolCatalog,
   parseStatistics,
-  parseTyollistyminen,
+  parseTutkintojenPalkat,
   parseYoPisterajat,
 } from "@/api/dataValidation";
 import { PROGRAMME_ROUNDS } from "@/config/programmeRounds";
@@ -251,69 +249,62 @@ test("rejects duplicate koulutustarve keys", () => {
   ).toThrow("duplicate");
 });
 
-const tyollistyminenBreakdown = {
-  paatoimisetTyolliset: 73,
-  tyollisetOpiskelijat: 16,
-  paatoimisetOpiskelijat: 2,
-  tyottomat: 7,
-  muut: 2,
-};
+test("validates shipping salary dataset", () => {
+  const tutkintoPalkat = JSON.parse(readFileSync("public/data/tyollistyminen/tutkintojen-palkat-2024.json", "utf-8"));
 
-const tyollistyminenItem = {
-  ala: "Tekniikan alat",
-  amk: tyollistyminenBreakdown,
-  alempi: tyollistyminenBreakdown,
-  ylempi: tyollistyminenBreakdown,
-  yamk: null,
-};
-
-test("accepts valid tyollistyminen", () => {
-  const data = { vuosi: 2024, items: [tyollistyminenItem] };
-  expect(parseTyollistyminen(data, "tyollistyminen/x.json")).toEqual(data);
-});
-
-test("rejects tyollistyminen percent above 100 or empty ala", () => {
-  for (const item of [
-    { ...tyollistyminenItem, amk: { ...tyollistyminenBreakdown, paatoimisetTyolliset: 120 } },
-    { ...tyollistyminenItem, ala: "" },
-  ]) {
-    expect(() => parseTyollistyminen({ vuosi: 2024, items: [item] }, "tyollistyminen/x.json")).toThrow(
-      "Invalid data in tyollistyminen/x.json",
-    );
-  }
-});
-
-test("validates shipping tyollistyminen and salary datasets", () => {
-  const tyollistyminen = JSON.parse(readFileSync("public/data/tyollistyminen/tyollistyminen-2024.json", "utf-8"));
-  const alaPalkat = JSON.parse(readFileSync("public/data/tyollistyminen/koulutusalojen-palkat-2024.json", "utf-8"));
-  const ammattiPalkat = JSON.parse(readFileSync("public/data/tyollistyminen/ammattien-palkat-2024.json", "utf-8"));
-
-  expect(parseTyollistyminen(tyollistyminen, "tyollistyminen/tyollistyminen-2024.json").items).toHaveLength(10);
-  expect(parseKoulutusalaPalkat(alaPalkat, "tyollistyminen/koulutusalojen-palkat-2024.json").items).toHaveLength(10);
-  expect(parseAmmattienPalkat(ammattiPalkat, "tyollistyminen/ammattien-palkat-2024.json").items.length).toBeGreaterThan(
-    500,
-  );
+  expect(
+    parseTutkintojenPalkat(tutkintoPalkat, "tyollistyminen/tutkintojen-palkat-2024.json").items.length,
+  ).toBeGreaterThan(200);
 });
 
 test("rejects invalid salary payloads", () => {
   expect(() =>
-    parseKoulutusalaPalkat(
+    parseTutkintojenPalkat(
       {
         vuosi: 2024,
-        items: [{ ala: "Tekniikan alat", toinenAste: -1, alempiKorkeakoulu: 4000, ylempiKorkeakoulu: 5000 }],
+        items: [
+          {
+            koodi: "772101",
+            nimi: "Lääketiede",
+            ala: "Terveys- ja hyvinvointialat",
+            taso: "tohtori",
+            mediaaniPalkka: 4418,
+          },
+        ],
       },
-      "tyollistyminen/koulutusalojen-palkat-2024.json",
+      "tyollistyminen/tutkintojen-palkat-2024.json",
     ),
-  ).toThrow("Invalid data in tyollistyminen/koulutusalojen-palkat-2024.json");
+  ).toThrow("Invalid data in tyollistyminen/tutkintojen-palkat-2024.json");
   expect(() =>
-    parseAmmattienPalkat(
+    parseTutkintojenPalkat(
       {
         vuosi: 2024,
-        items: [{ koodi: "1", nimi: "", paaryhma: "Johtajat", ylaryhma: null, mediaaniPalkka: 5000, onRyhma: true }],
+        items: [
+          {
+            koodi: "671101",
+            nimi: "Sairaanhoitaja",
+            ala: "Terveys- ja hyvinvointialat",
+            taso: "amk",
+            mediaaniPalkka: 2708,
+            tyollisyys1v: 105,
+          },
+        ],
       },
-      "tyollistyminen/ammattien-palkat-2024.json",
+      "tyollistyminen/tutkintojen-palkat-2024.json",
     ),
-  ).toThrow("Invalid data in tyollistyminen/ammattien-palkat-2024.json");
+  ).toThrow("Invalid data in tyollistyminen/tutkintojen-palkat-2024.json");
+  expect(() =>
+    parseTutkintojenPalkat(
+      {
+        vuosi: 2024,
+        items: [
+          { koodi: "772101", nimi: "A", ala: "Terveys- ja hyvinvointialat", taso: "ylempi", mediaaniPalkka: 4418 },
+          { koodi: "772101", nimi: "B", ala: "Terveys- ja hyvinvointialat", taso: "ylempi", mediaaniPalkka: 3500 },
+        ],
+      },
+      "tyollistyminen/tutkintojen-palkat-2024.json",
+    ),
+  ).toThrow("duplicate 772101");
 });
 
 const hakijaprofiiliEntity = {

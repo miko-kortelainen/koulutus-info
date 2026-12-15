@@ -232,3 +232,22 @@ func TestFilterHautByOID(t *testing.T) {
 		t.Fatal("expected missing oid to fail")
 	}
 }
+
+func TestToinenAsteProgrammeSelection(t *testing.T) {
+	cfg := testConfig()
+	cfg.Opintopolku.ToinenAsteHaku = models.OpintopolkuHaku{ID: "2027_kevat", OID: "secondary"}
+	for _, args := range [][]string{{"--programmes"}, {"opintopolku"}, {"all"}} {
+		options, err := parseRefreshOptions(args, cfg)
+		if err != nil || !options.toinenAste || !options.programmes || len(options.haut) != 2 {
+			t.Fatalf("args %v: got %+v, %v", args, options, err)
+		}
+	}
+	options, err := parseRefreshOptions([]string{"--programmes", "--yhteishaku-oid", "secondary"}, cfg)
+	if err != nil || !options.toinenAste || options.programmes || options.statistics || len(options.haut) != 0 {
+		t.Fatalf("secondary refresh: got %+v, %v", options, err)
+	}
+	options, err = parseRefreshOptions([]string{"--programmes", "--yhteishaku-oid", "configured-oid"}, cfg)
+	if err != nil || options.toinenAste || !options.programmes || len(options.haut) != 1 {
+		t.Fatalf("higher education refresh: got %+v, %v", options, err)
+	}
+}

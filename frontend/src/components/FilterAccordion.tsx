@@ -9,9 +9,15 @@ import {
   VisuallyHidden,
 } from "@chakra-ui/react";
 
-export function toCollection(values: (string | undefined)[] | undefined, label = (v: string) => v) {
-  const unique = [...new Set(values?.filter((v): v is string => Boolean(v)))].sort((a, b) => a.localeCompare(b, "fi"));
-  return createListCollection({ items: unique.map((v) => ({ label: label(v), value: v })) });
+export function toCollection(
+  values: (string | undefined)[] | undefined,
+  label = (v: string) => v,
+  firstValue?: string,
+) {
+  const unique = new Set(values?.filter((v): v is string => Boolean(v)));
+  const first = firstValue && unique.delete(firstValue) ? [firstValue] : [];
+  const sorted = first.concat([...unique].sort((a, b) => a.localeCompare(b, "fi")));
+  return createListCollection({ items: sorted.map((v) => ({ label: label(v), value: v })) });
 }
 
 export function selectFilter(setter: (values: Set<string>) => void, resetPage: () => void) {

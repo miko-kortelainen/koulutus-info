@@ -8,6 +8,7 @@ import {
   schoolNames,
 } from "@/api/serverData";
 import { PROGRAMME_ROUNDS } from "@/config/programmeRounds";
+import { TOINEN_ASTE_PROGRAMMES_FILE } from "@/config/toinenAsteProgrammes";
 import { CURRENT_YEAR } from "@/config/yearOptions";
 import { slugify } from "@/lib/slug";
 import { guides } from "@/pages/oppaat/guides";
@@ -53,6 +54,7 @@ const hubPaths = new Set([
   "/hakijamaarat/korkeakoulut/",
   "/hakijamaarat/toinen-aste/",
   "/koulutukset/",
+  "/koulutukset/toinen-aste/",
   "/oppaat/",
 ]);
 const utilityPaths = new Set(["/asenna/", "/tietosuojaseloste/"]);
@@ -78,11 +80,12 @@ const lastmodFor = (path: string) => {
   if (path === "/hakijamaarat/toinen-aste/") {
     return latestModifiedDate(
       readdirSync("public/data/toinen-aste")
-        .filter((file) => file.endsWith(".json"))
+        .filter((file) => /^hakijamaarat-\d{4}\.json$/.test(file))
         .map((file) => `toinen-aste/${file}`),
     );
   }
   if (path === "/hakijaprofiili/") return profiliLastmod ?? statisticsLastmod;
+  if (path === "/koulutukset/toinen-aste/") return latestModifiedDate([TOINEN_ASTE_PROGRAMMES_FILE]);
   if (path === "/koulutukset/") return programmesLastmod;
   if (path === "/todistusvalintalaskuri/" || path.startsWith("/pisterajat/") || path.endsWith("/pisterajat/")) {
     return cutoffsLastmod;
@@ -94,11 +97,7 @@ const lastmodFor = (path: string) => {
     return latestModifiedDate(["ennakointi/koulutustarpeet.json"]);
   }
   if (path === "/tyollistyminen/") {
-    return latestModifiedDate([
-      "tyollistyminen/tyollistyminen-2024.json",
-      "tyollistyminen/koulutusalojen-palkat-2024.json",
-      "tyollistyminen/ammattien-palkat-2024.json",
-    ]);
+    return latestModifiedDate(["tyollistyminen/tutkintojen-palkat-2024.json"]);
   }
   return guideLastmods.get(path);
 };
@@ -113,6 +112,7 @@ const paths = [
   "/hakijaprofiili/",
   "/amk-puntari/",
   "/koulutukset/",
+  "/koulutukset/toinen-aste/",
   "/polkuopinnot/",
   "/todistusvalintalaskuri/",
   "/pisterajat/",

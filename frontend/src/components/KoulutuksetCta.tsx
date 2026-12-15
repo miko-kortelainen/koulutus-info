@@ -1,7 +1,7 @@
 import { Button } from "@chakra-ui/react";
 import { HiOutlineAcademicCap, HiOutlineArrowRight } from "react-icons/hi";
 
-export default function KoulutuksetCta() {
+export default function KoulutuksetCta({ toinenAste = false }: { toinenAste?: boolean }) {
   return (
     <Button
       _active={{ transform: "scale(0.96)" }}
@@ -15,7 +15,10 @@ export default function KoulutuksetCta() {
       variant="solid"
       width={{ base: "full", md: "auto" }}
     >
-      <a href="/koulutukset/" onClick={() => window.sa_event?.("open_koulutukset")}>
+      <a
+        href={toinenAste ? "/koulutukset/toinen-aste/" : "/koulutukset/"}
+        onClick={() => window.sa_event?.("open_koulutukset")}
+      >
         <HiOutlineAcademicCap aria-hidden="true" />
         Näytä koulutukset
         <HiOutlineArrowRight aria-hidden="true" />

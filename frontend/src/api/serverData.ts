@@ -1,23 +1,19 @@
 import fs from "node:fs";
 import {
-  type AmmattienPalkatData,
   type EnnakointiKoulutustarpeet,
   type HakijaprofiiliResponse,
-  type KoulutusalaPalkatData,
   type LukioKeskiarvoEntry,
-  parseAmmattienPalkat,
   parseCurrentPrograms,
   parseCutoffSchools,
   parseHakijaprofiili,
-  parseKoulutusalaPalkat,
   parseKoulutustarpeet,
   parseLukioKeskiarvot,
   parseMeta,
   parseSchoolCatalog,
   parseStatistics,
-  parseTyollistyminen,
+  parseTutkintojenPalkat,
   parseYoPisterajat,
-  type TyollistyminenData,
+  type TutkintojenPalkatData,
   type YoPisterajatRound,
 } from "@/api/dataValidation";
 import {
@@ -29,6 +25,7 @@ import {
 import type { HakijaprofiiliRound } from "@/config/hakijaprofiiliRounds";
 import { LUKIO_KESKIARVOT_DATA_PATH } from "@/config/lukioKeskiarvot";
 import { PROGRAMME_ROUNDS, type ProgrammeRound } from "@/config/programmeRounds";
+import { TOINEN_ASTE_PROGRAMMES_FILE } from "@/config/toinenAsteProgrammes";
 import { CURRENT_YEAR, type YearOption } from "@/config/yearOptions";
 import { compareYoRounds, yoRoundId } from "@/config/yoPisterajat";
 import { filterUnavailableCutoffAlat } from "@/lib/cutoffs";
@@ -75,6 +72,9 @@ export const programmeDataFile = (round: ProgrammeRound) => `current_programs-${
 
 export const readPrograms = (round: ProgrammeRound): CurrentProgramsResponse =>
   readPublicData(programmeDataFile(round), parseCurrentPrograms);
+
+export const readToinenAstePrograms = (): CurrentProgramsResponse =>
+  readPublicData(TOINEN_ASTE_PROGRAMMES_FILE, parseCurrentPrograms);
 
 export const readAllPrograms = (): CurrentProgramsResponse => PROGRAMME_ROUNDS.flatMap((round) => readPrograms(round));
 
@@ -149,14 +149,8 @@ export const formatSchoolName = (name: string): string => {
 export const readKoulutustarpeet = (): EnnakointiKoulutustarpeet =>
   readPublicData("ennakointi/koulutustarpeet.json", parseKoulutustarpeet);
 
-export const readTyollistyminen = (): TyollistyminenData =>
-  readPublicData("tyollistyminen/tyollistyminen-2024.json", parseTyollistyminen);
-
-export const readKoulutusalaPalkat = (): KoulutusalaPalkatData =>
-  readPublicData("tyollistyminen/koulutusalojen-palkat-2024.json", parseKoulutusalaPalkat);
-
-export const readAmmattienPalkat = (): AmmattienPalkatData =>
-  readPublicData("tyollistyminen/ammattien-palkat-2024.json", parseAmmattienPalkat);
+export const readTutkintojenPalkat = (): TutkintojenPalkatData =>
+  readPublicData("tyollistyminen/tutkintojen-palkat-2024.json", parseTutkintojenPalkat);
 
 export const readHakijaprofiili = (round: HakijaprofiiliRound): HakijaprofiiliResponse =>
   readPublicData(`hakijaprofiili/hakijaprofiili-${round.replace("_", "-")}.json`, parseHakijaprofiili);

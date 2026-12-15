@@ -1,0 +1,2365 @@
+{
+  "vuosi": 2024,
+  "items": [
+    {
+      "koodi": "611101",
+      "nimi": "Musiikkipedagogi",
+      "ala": "Kasvatusalat",
+      "taso": "amk",
+      "mediaaniPalkka": 2057,
+      "tyollisyys1v": 78.5
+    },
+    {
+      "koodi": "611201",
+      "nimi": "Tanssinopettaja",
+      "ala": "Kasvatusalat",
+      "taso": "amk",
+      "mediaaniPalkka": 1780,
+      "tyollisyys1v": 86
+    },
+    {
+      "koodi": "621101",
+      "nimi": "Artenomi",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 1974,
+      "tyollisyys1v": 56.7
+    },
+    {
+      "koodi": "621102",
+      "nimi": "Muotoilija",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2021,
+      "tyollisyys1v": 68.7
+    },
+    {
+      "koodi": "621103",
+      "nimi": "Konservaattori",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2508,
+      "tyollisyys1v": 90.9
+    },
+    {
+      "koodi": "621201",
+      "nimi": "Muusikko",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2225,
+      "tyollisyys1v": 70.7
+    },
+    {
+      "koodi": "621301",
+      "nimi": "Kuvataiteilija",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 1864,
+      "tyollisyys1v": 42.4
+    },
+    {
+      "koodi": "621501",
+      "nimi": "Teatteri-ilmaisun ohjaaja",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 1955,
+      "tyollisyys1v": 70.6
+    },
+    {
+      "koodi": "621502",
+      "nimi": "Teatteripedagogi",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 1917,
+      "tyollisyys1v": 77.8
+    },
+    {
+      "koodi": "621601",
+      "nimi": "Medianomi",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2212,
+      "tyollisyys1v": 62.2
+    },
+    {
+      "koodi": "621702",
+      "nimi": "Kulttuurituottaja",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2304,
+      "tyollisyys1v": 71
+    },
+    {
+      "koodi": "621703",
+      "nimi": "Yhteisöpedagogi",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2446,
+      "tyollisyys1v": 85.2
+    },
+    {
+      "koodi": "621704",
+      "nimi": "Tulkki",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "amk",
+      "mediaaniPalkka": 2166,
+      "tyollisyys1v": 88.9
+    },
+    {
+      "koodi": "631101",
+      "nimi": "Tradenomi, talous, hallinto ja markkinointi",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "amk",
+      "mediaaniPalkka": 2391,
+      "tyollisyys1v": 85.1
+    },
+    {
+      "koodi": "631104",
+      "nimi": "Tradenomi, sihteerityö ja kielet",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "amk",
+      "mediaaniPalkka": 2479,
+      "tyollisyys1v": 84.1
+    },
+    {
+      "koodi": "631107",
+      "nimi": "Tradenomi, tietojenkäsittely",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "amk",
+      "mediaaniPalkka": 2612,
+      "tyollisyys1v": 76.9
+    },
+    {
+      "koodi": "631109",
+      "nimi": "Tradenomi, kirjasto- ja informaatiopalvelut",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2202,
+      "tyollisyys1v": 69.2
+    },
+    {
+      "koodi": "651101",
+      "nimi": "Insinööri, konetekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2743,
+      "tyollisyys1v": 86
+    },
+    {
+      "koodi": "651102",
+      "nimi": "Insinööri, energiatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2823,
+      "tyollisyys1v": 87.7
+    },
+    {
+      "koodi": "651103",
+      "nimi": "Insinööri, LVI-tekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2662,
+      "tyollisyys1v": 90.2
+    },
+    {
+      "koodi": "651104",
+      "nimi": "Insinööri, kuljetustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2712,
+      "tyollisyys1v": 95
+    },
+    {
+      "koodi": "651105",
+      "nimi": "Insinööri, merenkulku",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 3551,
+      "tyollisyys1v": 87
+    },
+    {
+      "koodi": "651201",
+      "nimi": "Insinööri, sähkötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2817,
+      "tyollisyys1v": 92.8
+    },
+    {
+      "koodi": "651202",
+      "nimi": "Insinööri, automaatiotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2766,
+      "tyollisyys1v": 89.1
+    },
+    {
+      "koodi": "651203",
+      "nimi": "Insinööri, elektroniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2819,
+      "tyollisyys1v": 79.2
+    },
+    {
+      "koodi": "651299",
+      "nimi": "Muu tai tuntematon sähkö- ja automaatiotekniikan insinööri",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2820,
+      "tyollisyys1v": 87.7
+    },
+    {
+      "koodi": "651301",
+      "nimi": "Insinööri, tietotekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "amk",
+      "mediaaniPalkka": 2640,
+      "tyollisyys1v": 78.2
+    },
+    {
+      "koodi": "651302",
+      "nimi": "Insinööri, tietoliikennetekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "amk",
+      "mediaaniPalkka": 2855,
+      "tyollisyys1v": 92.3
+    },
+    {
+      "koodi": "651401",
+      "nimi": "Insinööri, kemia",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2658,
+      "tyollisyys1v": 80.3
+    },
+    {
+      "koodi": "651402",
+      "nimi": "Insinööri, prosessitekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2712,
+      "tyollisyys1v": 66.2
+    },
+    {
+      "koodi": "651403",
+      "nimi": "Insinööri, ympäristötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2438,
+      "tyollisyys1v": 80.7
+    },
+    {
+      "koodi": "651408",
+      "nimi": "Insinööri, materiaalitekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2777,
+      "tyollisyys1v": 81.1
+    },
+    {
+      "koodi": "651409",
+      "nimi": "Insinööri, bio- ja elintarviketekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2591,
+      "tyollisyys1v": 80.9
+    },
+    {
+      "koodi": "651501",
+      "nimi": "Insinööri, rakennustekniikka ja yhdyskuntatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2740,
+      "tyollisyys1v": 86.5
+    },
+    {
+      "koodi": "651502",
+      "nimi": "Insinööri, maanmittaustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2666,
+      "tyollisyys1v": 91.5
+    },
+    {
+      "koodi": "651601",
+      "nimi": "Insinööri, tuotantotalous",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2721,
+      "tyollisyys1v": 89.8
+    },
+    {
+      "koodi": "651602",
+      "nimi": "Insinööri, logistiikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2802,
+      "tyollisyys1v": 79.4
+    },
+    {
+      "koodi": "651903",
+      "nimi": "Insinööri,Energia- ja Ympäristötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2588,
+      "tyollisyys1v": 84.5
+    },
+    {
+      "koodi": "651999",
+      "nimi": "Insinööri, muu tai tuntematon tekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2882,
+      "tyollisyys1v": 74.4
+    },
+    {
+      "koodi": "652101",
+      "nimi": "Rakennusmestari",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2895,
+      "tyollisyys1v": 87.5
+    },
+    {
+      "koodi": "652401",
+      "nimi": "Laboratorioanalyytikko",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2239,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "652501",
+      "nimi": "Rakennusarkkitehti",
+      "ala": "Tekniikan alat",
+      "taso": "amk",
+      "mediaaniPalkka": 2391,
+      "tyollisyys1v": 71.4
+    },
+    {
+      "koodi": "661101",
+      "nimi": "Agrologi",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "amk",
+      "mediaaniPalkka": 2331,
+      "tyollisyys1v": 86.8
+    },
+    {
+      "koodi": "661201",
+      "nimi": "Hortonomi",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "amk",
+      "mediaaniPalkka": 2565,
+      "tyollisyys1v": 71.8
+    },
+    {
+      "koodi": "661301",
+      "nimi": "Metsätalousinsinööri",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "amk",
+      "mediaaniPalkka": 2711,
+      "tyollisyys1v": 89.8
+    },
+    {
+      "koodi": "661501",
+      "nimi": "Ympäristösuunnittelija; ympäristöohjaaja",
+      "ala": "Luonnontieteet",
+      "taso": "amk",
+      "mediaaniPalkka": 2407,
+      "tyollisyys1v": 77.6
+    },
+    {
+      "koodi": "671101",
+      "nimi": "Sairaanhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2708,
+      "tyollisyys1v": 95.4
+    },
+    {
+      "koodi": "671103",
+      "nimi": "Terveydenhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2511,
+      "tyollisyys1v": 94.3
+    },
+    {
+      "koodi": "671104",
+      "nimi": "Bioanalyytikko; laboratoriohoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2460,
+      "tyollisyys1v": 92.9
+    },
+    {
+      "koodi": "671105",
+      "nimi": "Röntgenhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2477,
+      "tyollisyys1v": 94.4
+    },
+    {
+      "koodi": "671106",
+      "nimi": "Kätilö",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2771,
+      "tyollisyys1v": 96.2
+    },
+    {
+      "koodi": "671107",
+      "nimi": "Suuhygienisti; hammashuoltaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2347,
+      "tyollisyys1v": 92.7
+    },
+    {
+      "koodi": "671108",
+      "nimi": "Hammasteknikko",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2278,
+      "tyollisyys1v": 85.7
+    },
+    {
+      "koodi": "671111",
+      "nimi": "Optometristi; optikko",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2649,
+      "tyollisyys1v": 96.7
+    },
+    {
+      "koodi": "671112",
+      "nimi": "Fysioterapeutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2241,
+      "tyollisyys1v": 88.8
+    },
+    {
+      "koodi": "671113",
+      "nimi": "Jalkaterapeutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2212,
+      "tyollisyys1v": 97.1
+    },
+    {
+      "koodi": "671114",
+      "nimi": "Toimintaterapeutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2339,
+      "tyollisyys1v": 91.5
+    },
+    {
+      "koodi": "671115",
+      "nimi": "Apuvälineteknikko; apuneuvoteknikko",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2267,
+      "tyollisyys1v": 92.9
+    },
+    {
+      "koodi": "671116",
+      "nimi": "Ensihoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2963,
+      "tyollisyys1v": 94.4
+    },
+    {
+      "koodi": "671117",
+      "nimi": "Osteopaatti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 1839,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "671118",
+      "nimi": "Kuntoutuksen ohjaaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2631,
+      "tyollisyys1v": 93.2
+    },
+    {
+      "koodi": "671201",
+      "nimi": "Sosionomi, sosiaaliala",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2545,
+      "tyollisyys1v": 92.5
+    },
+    {
+      "koodi": "671202",
+      "nimi": "Sosiaali- ja terveysalan AMK, rikosseuraamusala",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 3089,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "671901",
+      "nimi": "Geronomi",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "amk",
+      "mediaaniPalkka": 2760,
+      "tyollisyys1v": 93.5
+    },
+    {
+      "koodi": "681101",
+      "nimi": "Restonomi, majoitus- ja ravitsemisala",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2269,
+      "tyollisyys1v": 85.5
+    },
+    {
+      "koodi": "681102",
+      "nimi": "Restonomi, matkailu",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2085,
+      "tyollisyys1v": 83.2
+    },
+    {
+      "koodi": "681103",
+      "nimi": "Restonomi, liikkeenjohto",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2217,
+      "tyollisyys1v": 86.1
+    },
+    {
+      "koodi": "681202",
+      "nimi": "Liikunnanohjaaja",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2060,
+      "tyollisyys1v": 86.3
+    },
+    {
+      "koodi": "681301",
+      "nimi": "Estenomi",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2023,
+      "tyollisyys1v": 84.8
+    },
+    {
+      "koodi": "681401",
+      "nimi": "Merikapteeni",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 3466,
+      "tyollisyys1v": 76.1
+    },
+    {
+      "koodi": "681503",
+      "nimi": "Poliisi -tutkinto",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2917,
+      "tyollisyys1v": 97.4
+    },
+    {
+      "koodi": "681504",
+      "nimi": "Pelastusalan päällystötutkinto",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 3535,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "681901",
+      "nimi": "Tradenomi, turvallisuusala",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2983,
+      "tyollisyys1v": 94.3
+    },
+    {
+      "koodi": "682402",
+      "nimi": "Insinööri, liikenneala",
+      "ala": "Palvelualat",
+      "taso": "amk",
+      "mediaaniPalkka": 2753,
+      "tyollisyys1v": 95.9
+    },
+    {
+      "koodi": "711101",
+      "nimi": "Musiikkipedagogi",
+      "ala": "Kasvatusalat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2986,
+      "tyollisyys1v": 94
+    },
+    {
+      "koodi": "721102",
+      "nimi": "Muotoilija",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3123,
+      "tyollisyys1v": 96.3
+    },
+    {
+      "koodi": "721301",
+      "nimi": "Kuvataiteilija",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2103,
+      "tyollisyys1v": 70.6
+    },
+    {
+      "koodi": "721601",
+      "nimi": "Medianomi",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3251,
+      "tyollisyys1v": 85
+    },
+    {
+      "koodi": "721702",
+      "nimi": "Kulttuurituottaja",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2798,
+      "tyollisyys1v": 96
+    },
+    {
+      "koodi": "721703",
+      "nimi": "Yhteisöpedagogi",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2927,
+      "tyollisyys1v": 99
+    },
+    {
+      "koodi": "731201",
+      "nimi": "Tradenomi, talous, hallinto ja markkinointi",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "yamk",
+      "mediaaniPalkka": 3339,
+      "tyollisyys1v": 91.9
+    },
+    {
+      "koodi": "731207",
+      "nimi": "Tradenomi, tietojenkäsittely",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "yamk",
+      "mediaaniPalkka": 3799,
+      "tyollisyys1v": 96.8
+    },
+    {
+      "koodi": "731299",
+      "nimi": "Tradenomi, muu tai tuntematon ala",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "yamk",
+      "mediaaniPalkka": 3328,
+      "tyollisyys1v": 90.9
+    },
+    {
+      "koodi": "750201",
+      "nimi": "Insinööri, konetekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3974,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "750204",
+      "nimi": "Insinööri, kuljetustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3447,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "750302",
+      "nimi": "Insinööri, automaatiotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3499,
+      "tyollisyys1v": 86.5
+    },
+    {
+      "koodi": "750401",
+      "nimi": "Insinööri, tietotekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "yamk",
+      "mediaaniPalkka": 3927,
+      "tyollisyys1v": 94.3
+    },
+    {
+      "koodi": "750503",
+      "nimi": "Insinööri, ympäristötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3471,
+      "tyollisyys1v": 57.7
+    },
+    {
+      "koodi": "750509",
+      "nimi": "Insinööri, bio- ja elintarviketekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3766,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "750601",
+      "nimi": "Insinööri, rakennustekniikka ja yhdyskuntatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3705,
+      "tyollisyys1v": 91.3
+    },
+    {
+      "koodi": "750701",
+      "nimi": "Insinööri, tuotantotalous",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 4132,
+      "tyollisyys1v": 95
+    },
+    {
+      "koodi": "750702",
+      "nimi": "Insinööri, logistiikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3666,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "750803",
+      "nimi": "Insinööri, teknologiaosaamisen johtaminen",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3793,
+      "tyollisyys1v": 96.5
+    },
+    {
+      "koodi": "750805",
+      "nimi": "Insinööri, projekti-ja myyntijohtaminen",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3771,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "750899",
+      "nimi": "Insinööri, muu tai tuntematon tekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3579,
+      "tyollisyys1v": 91.8
+    },
+    {
+      "koodi": "761101",
+      "nimi": "Agrologi",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3068,
+      "tyollisyys1v": 93.6
+    },
+    {
+      "koodi": "761301",
+      "nimi": "Metsätalousinsinööri",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3202,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771201",
+      "nimi": "Sairaanhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3090,
+      "tyollisyys1v": 97.2
+    },
+    {
+      "koodi": "771203",
+      "nimi": "Terveydenhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3008,
+      "tyollisyys1v": 96.8
+    },
+    {
+      "koodi": "771204",
+      "nimi": "Bioanalyytikko",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3115,
+      "tyollisyys1v": 96.8
+    },
+    {
+      "koodi": "771205",
+      "nimi": "Röntgenhoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3154,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771206",
+      "nimi": "Kätilö",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3202,
+      "tyollisyys1v": 96
+    },
+    {
+      "koodi": "771207",
+      "nimi": "Suuhygienisti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2818,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771211",
+      "nimi": "Optometristi",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3374,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771212",
+      "nimi": "Fysioterapeutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2846,
+      "tyollisyys1v": 96.9
+    },
+    {
+      "koodi": "771214",
+      "nimi": "Toimintaterapeutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3070,
+      "tyollisyys1v": 86.7
+    },
+    {
+      "koodi": "771216",
+      "nimi": "Ensihoitaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3554,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771218",
+      "nimi": "Kuntoutuksen ohjaaja",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2736,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "771301",
+      "nimi": "Sosionomi, sosiaaliala",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2980,
+      "tyollisyys1v": 96.9
+    },
+    {
+      "koodi": "771901",
+      "nimi": "Geronomi",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2848,
+      "tyollisyys1v": 96.4
+    },
+    {
+      "koodi": "781101",
+      "nimi": "Restonomi, majoitus- ja ravitsemisala",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3322,
+      "tyollisyys1v": 90.5
+    },
+    {
+      "koodi": "781102",
+      "nimi": "Restonomi, matkailu",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2970,
+      "tyollisyys1v": 97.6
+    },
+    {
+      "koodi": "781103",
+      "nimi": "Restonomi, liikkeenjohto",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3129,
+      "tyollisyys1v": 91.9
+    },
+    {
+      "koodi": "781202",
+      "nimi": "Liikunnanohjaaja",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 2890,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "781301",
+      "nimi": "Estenomi",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3410,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "781501",
+      "nimi": "Poliisi -tutkinto",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3910,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "781901",
+      "nimi": "Tradenomi, turvallisuusala",
+      "ala": "Palvelualat",
+      "taso": "yamk",
+      "mediaaniPalkka": 3811,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "612101",
+      "nimi": "Varhaiskasvatuksen opettaja",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2432,
+      "tyollisyys1v": 83.2
+    },
+    {
+      "koodi": "612102",
+      "nimi": "Luokanopettaja, ei opettajankelpoisuutta",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1379,
+      "tyollisyys1v": 60.4
+    },
+    {
+      "koodi": "612103",
+      "nimi": "Erityisopettaja, ei opettajankelpoisuutta",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1434,
+      "tyollisyys1v": 65.6
+    },
+    {
+      "koodi": "612104",
+      "nimi": "Kotitalousopettaja, ei opettajankelpoisuutta",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1492,
+      "tyollisyys1v": 60
+    },
+    {
+      "koodi": "612105",
+      "nimi": "Käsityönopettaja, ei opettajankelpoisuutta",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1605,
+      "tyollisyys1v": 55.8
+    },
+    {
+      "koodi": "612201",
+      "nimi": "Kasvatustiede",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1777,
+      "tyollisyys1v": 65.9
+    },
+    {
+      "koodi": "612202",
+      "nimi": "Aikuiskasvatus",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1665,
+      "tyollisyys1v": 64.7
+    },
+    {
+      "koodi": "612203",
+      "nimi": "Erityispedagogiikka",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1681,
+      "tyollisyys1v": 50
+    },
+    {
+      "koodi": "612204",
+      "nimi": "Varhaiskasvatus",
+      "ala": "Kasvatusalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2274,
+      "tyollisyys1v": 73.3
+    },
+    {
+      "koodi": "622101",
+      "nimi": "Taiteen kandidaatti",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1540,
+      "tyollisyys1v": 53.3
+    },
+    {
+      "koodi": "622201",
+      "nimi": "Musiikin kandidaatti",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1363,
+      "tyollisyys1v": 64.8
+    },
+    {
+      "koodi": "622501",
+      "nimi": "Teatteritaiteen kandidaatti",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1877,
+      "tyollisyys1v": 44.4
+    },
+    {
+      "koodi": "623101",
+      "nimi": "Suomen kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1632,
+      "tyollisyys1v": 55.6
+    },
+    {
+      "koodi": "623102",
+      "nimi": "Ruotsin kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1334,
+      "tyollisyys1v": 58.7
+    },
+    {
+      "koodi": "623103",
+      "nimi": "Englannin kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1423,
+      "tyollisyys1v": 43.2
+    },
+    {
+      "koodi": "623104",
+      "nimi": "Saksan kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1439,
+      "tyollisyys1v": 54.3
+    },
+    {
+      "koodi": "623105",
+      "nimi": "Ranskan kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1489,
+      "tyollisyys1v": 43.3
+    },
+    {
+      "koodi": "623106",
+      "nimi": "Venäjän kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1780,
+      "tyollisyys1v": 66.7
+    },
+    {
+      "koodi": "623107",
+      "nimi": "Espanjan kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1458,
+      "tyollisyys1v": 69.6
+    },
+    {
+      "koodi": "623116",
+      "nimi": "Pohjoismaiset kielet",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1653,
+      "tyollisyys1v": 85.2
+    },
+    {
+      "koodi": "623301",
+      "nimi": "Historia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1297,
+      "tyollisyys1v": 42
+    },
+    {
+      "koodi": "623401",
+      "nimi": "Kirjallisuuden tutkimus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1523,
+      "tyollisyys1v": 40
+    },
+    {
+      "koodi": "623402",
+      "nimi": "Kulttuurien tutkimus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1524,
+      "tyollisyys1v": 50.4
+    },
+    {
+      "koodi": "623405",
+      "nimi": "Logopedia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1393,
+      "tyollisyys1v": 51.4
+    },
+    {
+      "koodi": "623501",
+      "nimi": "Taidehistoria ja taidekasvatus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1444,
+      "tyollisyys1v": 43.2
+    },
+    {
+      "koodi": "623502",
+      "nimi": "Musiikkitiede ja musiikkikasvatus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1477,
+      "tyollisyys1v": 63.3
+    },
+    {
+      "koodi": "623601",
+      "nimi": "Viestintätieteet ja informaatiotutkimus",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1651,
+      "tyollisyys1v": 63.6
+    },
+    {
+      "koodi": "623701",
+      "nimi": "Filosofia, humanistinen ala",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1671,
+      "tyollisyys1v": 43.5
+    },
+    {
+      "koodi": "624101",
+      "nimi": "Teologian kandidaatti",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1782,
+      "tyollisyys1v": 51.1
+    },
+    {
+      "koodi": "632101",
+      "nimi": "Liiketaloustieteet",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1927,
+      "tyollisyys1v": 63.4
+    },
+    {
+      "koodi": "632105",
+      "nimi": "Yhteiskuntatieteet",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1851,
+      "tyollisyys1v": 52.3
+    },
+    {
+      "koodi": "632115",
+      "nimi": "Tietojärjestelmätiede",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "alempi",
+      "mediaaniPalkka": 1977,
+      "tyollisyys1v": 66.7
+    },
+    {
+      "koodi": "633101",
+      "nimi": "Politiikkatieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1552,
+      "tyollisyys1v": 51
+    },
+    {
+      "koodi": "633102",
+      "nimi": "Taloustieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1720,
+      "tyollisyys1v": 66.7
+    },
+    {
+      "koodi": "633103",
+      "nimi": "Sosiaalitieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1733,
+      "tyollisyys1v": 61.1
+    },
+    {
+      "koodi": "633105",
+      "nimi": "Psykologia",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1472,
+      "tyollisyys1v": 83.3
+    },
+    {
+      "koodi": "633106",
+      "nimi": "Viestintätieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2013,
+      "tyollisyys1v": 51.7
+    },
+    {
+      "koodi": "633107",
+      "nimi": "Filosofia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1411,
+      "tyollisyys1v": 78.6
+    },
+    {
+      "koodi": "633201",
+      "nimi": "Politiikkatieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1793,
+      "tyollisyys1v": 58.1
+    },
+    {
+      "koodi": "633202",
+      "nimi": "Taloustieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2098,
+      "tyollisyys1v": 76.9
+    },
+    {
+      "koodi": "633203",
+      "nimi": "Sosiaalitieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1756,
+      "tyollisyys1v": 55.8
+    },
+    {
+      "koodi": "633206",
+      "nimi": "Viestintätieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1561,
+      "tyollisyys1v": 46.7
+    },
+    {
+      "koodi": "633210",
+      "nimi": "Alue- ja ympäristötieteet",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1437,
+      "tyollisyys1v": 50
+    },
+    {
+      "koodi": "633301",
+      "nimi": "Hallintotieteet",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1967,
+      "tyollisyys1v": 72.7
+    },
+    {
+      "koodi": "633501",
+      "nimi": "Psykologian kandidaatti",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1338,
+      "tyollisyys1v": 54.1
+    },
+    {
+      "koodi": "634101",
+      "nimi": "Oikeusnotaari",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 2009,
+      "tyollisyys1v": 65.9
+    },
+    {
+      "koodi": "642101",
+      "nimi": "Matematiikka",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1517,
+      "tyollisyys1v": 49.3
+    },
+    {
+      "koodi": "642102",
+      "nimi": "Tilastotiede",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1535,
+      "tyollisyys1v": 55
+    },
+    {
+      "koodi": "642201",
+      "nimi": "Tietojenkäsittelytiede",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "alempi",
+      "mediaaniPalkka": 2203,
+      "tyollisyys1v": 65.5
+    },
+    {
+      "koodi": "642301",
+      "nimi": "Fysiikka",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1426,
+      "tyollisyys1v": 44.9
+    },
+    {
+      "koodi": "642401",
+      "nimi": "Kemia",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1587,
+      "tyollisyys1v": 56.5
+    },
+    {
+      "koodi": "642501",
+      "nimi": "Geologia",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1436,
+      "tyollisyys1v": 40
+    },
+    {
+      "koodi": "642601",
+      "nimi": "Maantiede",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1481,
+      "tyollisyys1v": 50
+    },
+    {
+      "koodi": "642701",
+      "nimi": "Biologia",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1363,
+      "tyollisyys1v": 36.5
+    },
+    {
+      "koodi": "642702",
+      "nimi": "Biotieteet, biokemia",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1411,
+      "tyollisyys1v": 41.7
+    },
+    {
+      "koodi": "642703",
+      "nimi": "Ympäristötiede",
+      "ala": "Luonnontieteet",
+      "taso": "alempi",
+      "mediaaniPalkka": 1434,
+      "tyollisyys1v": 54.3
+    },
+    {
+      "koodi": "655101",
+      "nimi": "Konetekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1716,
+      "tyollisyys1v": 58.2
+    },
+    {
+      "koodi": "655102",
+      "nimi": "Energiatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1710,
+      "tyollisyys1v": 40.7
+    },
+    {
+      "koodi": "655201",
+      "nimi": "Sähkötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1809,
+      "tyollisyys1v": 70.3
+    },
+    {
+      "koodi": "655202",
+      "nimi": "Automaatiotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1716,
+      "tyollisyys1v": 69.2
+    },
+    {
+      "koodi": "655203",
+      "nimi": "Teknillinen fysiikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1742,
+      "tyollisyys1v": 62.5
+    },
+    {
+      "koodi": "655204",
+      "nimi": "Teknis-luonnontieteellinen koulutus",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1769,
+      "tyollisyys1v": 54.7
+    },
+    {
+      "koodi": "655301",
+      "nimi": "Tietotekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "alempi",
+      "mediaaniPalkka": 1861,
+      "tyollisyys1v": 66.5
+    },
+    {
+      "koodi": "655401",
+      "nimi": "Kemian tekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1653,
+      "tyollisyys1v": 43
+    },
+    {
+      "koodi": "655402",
+      "nimi": "Prosessitekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1793,
+      "tyollisyys1v": 35.3
+    },
+    {
+      "koodi": "655403",
+      "nimi": "Ympäristötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1579,
+      "tyollisyys1v": 49.1
+    },
+    {
+      "koodi": "655408",
+      "nimi": "Materiaalitekniikka, kalliotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1579,
+      "tyollisyys1v": 56.5
+    },
+    {
+      "koodi": "655409",
+      "nimi": "Biotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1628,
+      "tyollisyys1v": 46.3
+    },
+    {
+      "koodi": "655501",
+      "nimi": "Rakennustekniikka, yhdyskuntatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1703,
+      "tyollisyys1v": 64.6
+    },
+    {
+      "koodi": "655502",
+      "nimi": "Maanmittaustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1677,
+      "tyollisyys1v": 73.7
+    },
+    {
+      "koodi": "655601",
+      "nimi": "Tuotantotalous",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1815,
+      "tyollisyys1v": 64.1
+    },
+    {
+      "koodi": "655801",
+      "nimi": "Arkkitehtuuri",
+      "ala": "Tekniikan alat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1398,
+      "tyollisyys1v": 48.1
+    },
+    {
+      "koodi": "662101",
+      "nimi": "Maatalous",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1952,
+      "tyollisyys1v": 73.2
+    },
+    {
+      "koodi": "662102",
+      "nimi": "Metsätalous",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1554,
+      "tyollisyys1v": 59.5
+    },
+    {
+      "koodi": "662201",
+      "nimi": "Elintarviketieteiden kandidaatti",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1484,
+      "tyollisyys1v": 59
+    },
+    {
+      "koodi": "672301",
+      "nimi": "Eläinlääketieteen kandidaatti",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1452,
+      "tyollisyys1v": 33.3
+    },
+    {
+      "koodi": "672401",
+      "nimi": "Farmaseutti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2276,
+      "tyollisyys1v": 80.7
+    },
+    {
+      "koodi": "672501",
+      "nimi": "Terveystieteiden kandidaatti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "alempi",
+      "mediaaniPalkka": 2328,
+      "tyollisyys1v": 81.7
+    },
+    {
+      "koodi": "682201",
+      "nimi": "Liikuntatieteiden kandidaatti",
+      "ala": "Palvelualat",
+      "taso": "alempi",
+      "mediaaniPalkka": 1260,
+      "tyollisyys1v": 57.7
+    },
+    {
+      "koodi": "712101",
+      "nimi": "Luokanopettaja",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2627,
+      "tyollisyys1v": 90.8
+    },
+    {
+      "koodi": "712102",
+      "nimi": "Erityisopettaja",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2732,
+      "tyollisyys1v": 96.7
+    },
+    {
+      "koodi": "712104",
+      "nimi": "Kotitalousopettaja",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2652,
+      "tyollisyys1v": 94.8
+    },
+    {
+      "koodi": "712105",
+      "nimi": "Käsityönopettaja",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2749,
+      "tyollisyys1v": 90.1
+    },
+    {
+      "koodi": "712108",
+      "nimi": "Peruskoulun ja lukion opinto-ohjaaja",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2842,
+      "tyollisyys1v": 92.7
+    },
+    {
+      "koodi": "712201",
+      "nimi": "Kasvatustiede",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2519,
+      "tyollisyys1v": 84.5
+    },
+    {
+      "koodi": "712202",
+      "nimi": "Aikuiskasvatus",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2521,
+      "tyollisyys1v": 91.3
+    },
+    {
+      "koodi": "712203",
+      "nimi": "Erityispedagogiikka",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2823,
+      "tyollisyys1v": 94.4
+    },
+    {
+      "koodi": "712204",
+      "nimi": "Varhaiskasvatus",
+      "ala": "Kasvatusalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2623,
+      "tyollisyys1v": 93.3
+    },
+    {
+      "koodi": "722101",
+      "nimi": "Taiteen maisteri",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2430,
+      "tyollisyys1v": 67.8
+    },
+    {
+      "koodi": "723111",
+      "nimi": "Musiikin maisteri",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2574,
+      "tyollisyys1v": 76.3
+    },
+    {
+      "koodi": "724101",
+      "nimi": "Kuvataiteen maisteri",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2298,
+      "tyollisyys1v": 50.8
+    },
+    {
+      "koodi": "725111",
+      "nimi": "Teatteritaiteen maisteri",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2320,
+      "tyollisyys1v": 66
+    },
+    {
+      "koodi": "726101",
+      "nimi": "Suomen kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2714,
+      "tyollisyys1v": 84.7
+    },
+    {
+      "koodi": "726102",
+      "nimi": "Ruotsin kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2593,
+      "tyollisyys1v": 81.8
+    },
+    {
+      "koodi": "726103",
+      "nimi": "Englannin kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2311,
+      "tyollisyys1v": 65.4
+    },
+    {
+      "koodi": "726104",
+      "nimi": "Saksan kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2389,
+      "tyollisyys1v": 80
+    },
+    {
+      "koodi": "726105",
+      "nimi": "Ranskan kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2373,
+      "tyollisyys1v": 71
+    },
+    {
+      "koodi": "726106",
+      "nimi": "Venäjän kieli",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2221,
+      "tyollisyys1v": 75.7
+    },
+    {
+      "koodi": "726116",
+      "nimi": "Pohjoismaiset kielet",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2615,
+      "tyollisyys1v": 75
+    },
+    {
+      "koodi": "726203",
+      "nimi": "Englannin kielen kääntäminen ja tulkkaus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2117,
+      "tyollisyys1v": 61.1
+    },
+    {
+      "koodi": "726299",
+      "nimi": "Muu tai tuntematon kielen kääntäminen ja tulkkaus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2052,
+      "tyollisyys1v": 77.8
+    },
+    {
+      "koodi": "726301",
+      "nimi": "Historia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2420,
+      "tyollisyys1v": 75.6
+    },
+    {
+      "koodi": "726302",
+      "nimi": "Arkeologia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2372,
+      "tyollisyys1v": 76.9
+    },
+    {
+      "koodi": "726401",
+      "nimi": "Kirjallisuuden tutkimus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2375,
+      "tyollisyys1v": 79
+    },
+    {
+      "koodi": "726402",
+      "nimi": "Kulttuurien tutkimus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2260,
+      "tyollisyys1v": 68.3
+    },
+    {
+      "koodi": "726403",
+      "nimi": "Kielentutkimus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2390,
+      "tyollisyys1v": 71.4
+    },
+    {
+      "koodi": "726405",
+      "nimi": "Logopedia",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2851,
+      "tyollisyys1v": 99
+    },
+    {
+      "koodi": "726501",
+      "nimi": "Taidehistoria ja taidekasvatus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2192,
+      "tyollisyys1v": 76.7
+    },
+    {
+      "koodi": "726502",
+      "nimi": "Musiikkitiede ja musiikkikasvatus",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2272,
+      "tyollisyys1v": 72.9
+    },
+    {
+      "koodi": "726601",
+      "nimi": "Viestintätieteet ja informaatiotutkimus",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2477,
+      "tyollisyys1v": 84.2
+    },
+    {
+      "koodi": "726701",
+      "nimi": "Filosofia, humanistinen ala",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2108,
+      "tyollisyys1v": 66.7
+    },
+    {
+      "koodi": "726999",
+      "nimi": "Muu tai tuntematon humanistinen ala",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2489,
+      "tyollisyys1v": 87.5
+    },
+    {
+      "koodi": "727101",
+      "nimi": "Teologian maisteri",
+      "ala": "Humanistiset ja taidealat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2605,
+      "tyollisyys1v": 89
+    },
+    {
+      "koodi": "732101",
+      "nimi": "Liiketaloustieteet",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2967,
+      "tyollisyys1v": 91.8
+    },
+    {
+      "koodi": "732105",
+      "nimi": "Yhteiskuntatieteet",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3010,
+      "tyollisyys1v": 94.2
+    },
+    {
+      "koodi": "732115",
+      "nimi": "Tietojärjestelmätiede",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3062,
+      "tyollisyys1v": 91.6
+    },
+    {
+      "koodi": "733101",
+      "nimi": "Politiikkatieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2669,
+      "tyollisyys1v": 83.6
+    },
+    {
+      "koodi": "733102",
+      "nimi": "Taloustieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2874,
+      "tyollisyys1v": 93.5
+    },
+    {
+      "koodi": "733103",
+      "nimi": "Sosiaalitieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2843,
+      "tyollisyys1v": 86.4
+    },
+    {
+      "koodi": "733105",
+      "nimi": "Psykologia (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2531,
+      "tyollisyys1v": 77.8
+    },
+    {
+      "koodi": "733106",
+      "nimi": "Viestintätieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2705,
+      "tyollisyys1v": 83.8
+    },
+    {
+      "koodi": "733110",
+      "nimi": "Alue- ja ympäristötieteet (valtiot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2354,
+      "tyollisyys1v": 91.7
+    },
+    {
+      "koodi": "733201",
+      "nimi": "Politiikkatieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2449,
+      "tyollisyys1v": 79.5
+    },
+    {
+      "koodi": "733202",
+      "nimi": "Taloustieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2738,
+      "tyollisyys1v": 76.9
+    },
+    {
+      "koodi": "733203",
+      "nimi": "Sosiaalitieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2983,
+      "tyollisyys1v": 90.6
+    },
+    {
+      "koodi": "733205",
+      "nimi": "Psykologia (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2391,
+      "tyollisyys1v": 88.9
+    },
+    {
+      "koodi": "733206",
+      "nimi": "Viestintätieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2738,
+      "tyollisyys1v": 86.4
+    },
+    {
+      "koodi": "733210",
+      "nimi": "Alue- ja ympäristötieteet (yhteiskuntat.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2683,
+      "tyollisyys1v": 95.2
+    },
+    {
+      "koodi": "733211",
+      "nimi": "Matkailu",
+      "ala": "Palvelualat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2422,
+      "tyollisyys1v": 73.7
+    },
+    {
+      "koodi": "733299",
+      "nimi": "Muu tai tuntematon pääaineryhmä",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 1929,
+      "tyollisyys1v": 65.7
+    },
+    {
+      "koodi": "733301",
+      "nimi": "Hallintotieteet",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2813,
+      "tyollisyys1v": 91.5
+    },
+    {
+      "koodi": "733310",
+      "nimi": "Alue- ja ympäristötieteet (hallintot.)",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2571,
+      "tyollisyys1v": 76.2
+    },
+    {
+      "koodi": "733501",
+      "nimi": "Psykologian maisteri",
+      "ala": "Yhteiskunnalliset alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3002,
+      "tyollisyys1v": 95.8
+    },
+    {
+      "koodi": "734101",
+      "nimi": "Oikeustieteen maisteri",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3417,
+      "tyollisyys1v": 94.1
+    },
+    {
+      "koodi": "734102",
+      "nimi": "Kansainvälisen ja vertailevan oikeustieteen maisteri",
+      "ala": "Kauppa, hallinto ja oikeustieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2722,
+      "tyollisyys1v": 75.8
+    },
+    {
+      "koodi": "742101",
+      "nimi": "Matematiikka",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2695,
+      "tyollisyys1v": 87.2
+    },
+    {
+      "koodi": "742102",
+      "nimi": "Tilastotiede, luonnontieteellinen ala",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2796,
+      "tyollisyys1v": 86.1
+    },
+    {
+      "koodi": "742201",
+      "nimi": "Tietojenkäsittelytiede",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3027,
+      "tyollisyys1v": 85.2
+    },
+    {
+      "koodi": "742301",
+      "nimi": "Fysiikka",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2433,
+      "tyollisyys1v": 77.4
+    },
+    {
+      "koodi": "742303",
+      "nimi": "Meteorologia",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2447,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "742401",
+      "nimi": "Kemia",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2452,
+      "tyollisyys1v": 82.1
+    },
+    {
+      "koodi": "742501",
+      "nimi": "Geologia",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2773,
+      "tyollisyys1v": 87.2
+    },
+    {
+      "koodi": "742601",
+      "nimi": "Maantiede",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2587,
+      "tyollisyys1v": 82.8
+    },
+    {
+      "koodi": "742701",
+      "nimi": "Biologia",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2335,
+      "tyollisyys1v": 77
+    },
+    {
+      "koodi": "742702",
+      "nimi": "Biotieteet, biokemia",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2356,
+      "tyollisyys1v": 88.3
+    },
+    {
+      "koodi": "742703",
+      "nimi": "Ympäristötiede",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2414,
+      "tyollisyys1v": 84.1
+    },
+    {
+      "koodi": "742704",
+      "nimi": "Elintarvike- ja ravitsemustieteet",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2582,
+      "tyollisyys1v": 78.6
+    },
+    {
+      "koodi": "742999",
+      "nimi": "Muu tai tuntematon luonnontieteellinen ala",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2366,
+      "tyollisyys1v": 82
+    },
+    {
+      "koodi": "751101",
+      "nimi": "Konetekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2948,
+      "tyollisyys1v": 89.8
+    },
+    {
+      "koodi": "751102",
+      "nimi": "Energiatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3147,
+      "tyollisyys1v": 85.9
+    },
+    {
+      "koodi": "751201",
+      "nimi": "Sähkötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2988,
+      "tyollisyys1v": 91.7
+    },
+    {
+      "koodi": "751202",
+      "nimi": "Automaatiotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2977,
+      "tyollisyys1v": 92.5
+    },
+    {
+      "koodi": "751203",
+      "nimi": "Teknillinen fysiikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2883,
+      "tyollisyys1v": 93.1
+    },
+    {
+      "koodi": "751204",
+      "nimi": "Teknis-luonnontieteellinen koulutus",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2794,
+      "tyollisyys1v": 86.2
+    },
+    {
+      "koodi": "751301",
+      "nimi": "Tietotekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2985,
+      "tyollisyys1v": 86.5
+    },
+    {
+      "koodi": "751302",
+      "nimi": "Tietoliikennetekniikka",
+      "ala": "Tietojenkäsittely ja tietoliikenne",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2822,
+      "tyollisyys1v": 81.7
+    },
+    {
+      "koodi": "751401",
+      "nimi": "Kemian tekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2804,
+      "tyollisyys1v": 90
+    },
+    {
+      "koodi": "751402",
+      "nimi": "Prosessitekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2962,
+      "tyollisyys1v": 93.5
+    },
+    {
+      "koodi": "751403",
+      "nimi": "Ympäristötekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2732,
+      "tyollisyys1v": 90.1
+    },
+    {
+      "koodi": "751408",
+      "nimi": "Materiaalitekniikka, kalliotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2702,
+      "tyollisyys1v": 89.8
+    },
+    {
+      "koodi": "751409",
+      "nimi": "Biotekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2558,
+      "tyollisyys1v": 83.3
+    },
+    {
+      "koodi": "751410",
+      "nimi": "Kaivos- ja rikastustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2690,
+      "tyollisyys1v": 100
+    },
+    {
+      "koodi": "751501",
+      "nimi": "Rakennustekniikka, yhdyskuntatekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2978,
+      "tyollisyys1v": 92.3
+    },
+    {
+      "koodi": "751502",
+      "nimi": "Maanmittaustekniikka",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2888,
+      "tyollisyys1v": 97.3
+    },
+    {
+      "koodi": "751601",
+      "nimi": "Tuotantotalous",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3258,
+      "tyollisyys1v": 93.7
+    },
+    {
+      "koodi": "754101",
+      "nimi": "Arkkitehti",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2785,
+      "tyollisyys1v": 71.7
+    },
+    {
+      "koodi": "754201",
+      "nimi": "Maisema-arkkitehti",
+      "ala": "Tekniikan alat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2937,
+      "tyollisyys1v": 91.7
+    },
+    {
+      "koodi": "762201",
+      "nimi": "Maatalous",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2630,
+      "tyollisyys1v": 93.7
+    },
+    {
+      "koodi": "762202",
+      "nimi": "Metsätalous",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2698,
+      "tyollisyys1v": 83.7
+    },
+    {
+      "koodi": "762203",
+      "nimi": "Ympäristöala",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2738,
+      "tyollisyys1v": 89.5
+    },
+    {
+      "koodi": "762301",
+      "nimi": "Elintarviketieteiden maisteri",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2866,
+      "tyollisyys1v": 85
+    },
+    {
+      "koodi": "772101",
+      "nimi": "Lääketieteen lisensiaatti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 4418,
+      "tyollisyys1v": 97.6
+    },
+    {
+      "koodi": "772201",
+      "nimi": "Hammaslääketieteen lisensiaatti",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 4056,
+      "tyollisyys1v": 95.7
+    },
+    {
+      "koodi": "772301",
+      "nimi": "Eläinlääketieteen lisensiaatti",
+      "ala": "Maa- ja metsätalousalat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 4153,
+      "tyollisyys1v": 97.1
+    },
+    {
+      "koodi": "772401",
+      "nimi": "Proviisori",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 3082,
+      "tyollisyys1v": 94.2
+    },
+    {
+      "koodi": "772501",
+      "nimi": "Terveystieteiden maisteri",
+      "ala": "Terveys- ja hyvinvointialat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2967,
+      "tyollisyys1v": 90.3
+    },
+    {
+      "koodi": "772601",
+      "nimi": "Translationaalinen lääketiede",
+      "ala": "Luonnontieteet",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2442,
+      "tyollisyys1v": 87
+    },
+    {
+      "koodi": "782201",
+      "nimi": "Liikuntatieteiden maisteri",
+      "ala": "Palvelualat",
+      "taso": "ylempi",
+      "mediaaniPalkka": 2572,
+      "tyollisyys1v": 89.2
+    }
+  ]
+}

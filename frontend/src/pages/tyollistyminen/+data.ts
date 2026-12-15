@@ -1,14 +1,10 @@
-import type { AmmattienPalkatData, KoulutusalaPalkatData, TyollistyminenData } from "@/api/dataValidation";
-import { readAmmattienPalkat, readKoulutusalaPalkat, readTyollistyminen } from "@/api/serverData";
+import type { TutkintojenPalkatData } from "@/api/dataValidation";
+import { readTutkintojenPalkat } from "@/api/serverData";
 
 export interface TyollistyminenPageData {
-  tyollistyminen: TyollistyminenData;
-  koulutusalaPalkat: KoulutusalaPalkatData;
-  ammattienPalkat: AmmattienPalkatData;
+  tutkintojenPalkat: TutkintojenPalkatData;
 }
 
 export const data = (): TyollistyminenPageData => ({
-  tyollistyminen: readTyollistyminen(),
-  koulutusalaPalkat: readKoulutusalaPalkat(),
-  ammattienPalkat: readAmmattienPalkat(),
+  tutkintojenPalkat: readTutkintojenPalkat(),
 });

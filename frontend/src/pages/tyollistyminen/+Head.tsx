@@ -1,5 +1,5 @@
 const description =
-  "Katso valmistuneiden työllistyminen kolmen vuoden kuluttua koulutusaloittain sekä kokoaikaisten palkansaajien mediaanipalkat aloittain ja ammateittain.";
+  "Katso korkeakouluista valmistuneiden työllistyminen ja mediaanipalkat tutkinnoittain vuosi valmistumisen jälkeen.";
 
 export function Head() {
   return (

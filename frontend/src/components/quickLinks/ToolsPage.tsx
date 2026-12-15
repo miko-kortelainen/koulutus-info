@@ -34,7 +34,7 @@ const sections = [
       {
         href: "/tyollistyminen/",
         label: "työllistyminen ja palkat",
-        description: "Katso alojen työllistyminen ja palkat",
+        description: "Vertaa tutkintojen työllistymistä ja palkkoja",
         icon: HiOutlineBriefcase,
       },
       {

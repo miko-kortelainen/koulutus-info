@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { expect, test } from "vitest";
-import useFilteredDegrees from "@/pages/koulutukset/hooks/useFilteredDegrees";
+import useFilteredDegrees from "@/hooks/useFilteredDegrees";
 
 const degrees = [
   {
@@ -108,4 +108,26 @@ test("searches filtered degrees and updates when the search, filters or data cha
   expect(ids(result.current)).toEqual(["yo-law", "amk-design", "amk-engineering", "amk-master"]);
   rerender({ data: degrees.slice(0, 1), search: "TAMK", sectors: empty });
   expect(ids(result.current)).toEqual([]);
+});
+
+test("finds Swedish vocational entries by title and filters on their Finnish qualification", () => {
+  const empty = none();
+  const vocational = {
+    ...degrees[1],
+    sektori: "amm",
+    toteutusNimi: { sv: "Grundexamen inom fordonsbranschen" },
+    linjaTaiTutkinto: "Ajoneuvoalan perustutkinto",
+  };
+  const { result } = renderHook(() =>
+    useFilteredDegrees(
+      [vocational],
+      "fordonsbranschen",
+      new Set(["amm"]),
+      empty,
+      empty,
+      empty,
+      new Set(["Ajoneuvoalan perustutkinto"]),
+    ),
+  );
+  expect(result.current).toEqual([vocational]);
 });

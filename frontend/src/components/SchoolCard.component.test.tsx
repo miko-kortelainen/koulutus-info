@@ -44,3 +44,38 @@ test("links Katso alan pisterajat to the ala pisterajat page", () => {
     "/pisterajat/kauppa-hallinto-ja-oikeustieteet/",
   );
 });
+
+test("links only lukio cards to the keskiarvorajat page", () => {
+  const { unmount } = renderWithChakra(<SchoolCard toteutus={{ ...toteutus, sektori: "lk" }} />);
+  expect(screen.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute("href", "/lukiot/");
+  unmount();
+  renderWithChakra(<SchoolCard toteutus={{ ...toteutus, sektori: "amm" }} />);
+  expect(screen.queryByRole("link", { name: "Katso lukioiden keskiarvorajat" })).not.toBeInTheDocument();
+});
+
+test("saves two lukio lines independently while linking to the same Opintopolku toteutus", async () => {
+  const user = userEvent.setup();
+  renderWithChakra(
+    <>
+      <SchoolCard toteutus={{ ...toteutus, toinenAsteId: "general", toteutusNimi: { fi: "Lukio" } }} />
+      <SchoolCard toteutus={{ ...toteutus, toinenAsteId: "music", toteutusNimi: { fi: "Musiikkilinja" } }} />
+    </>,
+  );
+  expect(screen.queryByRole("link", { name: "Testikorkeakoulu" })).not.toBeInTheDocument();
+  for (const link of screen.getAllByRole("link", { name: "Hae opintopolussa" })) {
+    expect(link).toHaveAttribute("href", "https://opintopolku.fi/konfo/fi/toteutus/1.2.3");
+  }
+  await user.click(screen.getAllByRole("button", { name: "Tallenna" })[0]);
+  await user.click(screen.getByRole("button", { name: "Tallenna" }));
+  expect(screen.getAllByRole("button", { name: "Poista tallennetuista" })).toHaveLength(2);
+  await user.click(screen.getAllByRole("button", { name: "Poista tallennetuista" })[0]);
+  await user.click(screen.getByRole("button", { name: "Poista tallennetuista" }));
+});
+
+test("only shows a distinguishing location in the programme title", () => {
+  renderWithChakra(
+    <SchoolCard toteutus={{ ...toteutus, toinenAsteId: "campus", toimipaikka: "Kullervonkadun toimipaikka" }} />,
+  );
+  expect(screen.getByText("Testikoulutus (Kullervonkadun toimipaikka)")).toBeInTheDocument();
+  expect(screen.queryByText("Helsinki")).not.toBeInTheDocument();
+});

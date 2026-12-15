@@ -1,6 +1,7 @@
 package main
 
 import (
+	"datagen/models"
 	"datagen/services"
 	"fmt"
 	"os"
@@ -68,4 +69,31 @@ func writeToinenAsteManifest(dir, path string) error {
 		return err
 	}
 	return os.WriteFile(path, []byte(content), 0644)
+}
+
+func generateToinenAsteProgrammes(haku models.OpintopolkuHaku) error {
+	if err := validateHaut([]models.OpintopolkuHaku{haku}); err != nil {
+		return fmt.Errorf("opintopolku.toinenAsteHaku: %w", err)
+	}
+	apiURL, selection, err := services.BuildOpintopolkuURL(haku.OID, nil)
+	if err != nil {
+		return err
+	}
+	fetched, err := services.FetchOpintopolkuData(apiURL)
+	if err != nil {
+		return err
+	}
+	programmes, err := services.TransformToinenAsteProgrammes(fetched.Hits)
+	if err != nil {
+		return err
+	}
+	path := filepath.Join(toinenAsteDir, "koulutukset-"+haku.ID[:4]+".json")
+	if err := validateRecordCount(path, len(programmes), "Opintopolku toinen aste"); err != nil {
+		return err
+	}
+	if err := writeJSON(path, programmes); err != nil {
+		return err
+	}
+	fmt.Printf("Opintopolku toinen aste: %s generated=%d output=%s\n", selection, len(programmes), path)
+	return nil
 }

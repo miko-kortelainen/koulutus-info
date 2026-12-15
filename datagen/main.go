@@ -35,6 +35,7 @@ var (
 type refreshOptions struct {
 	statistics  bool
 	programmes  bool
+	toinenAste  bool
 	catalog     bool // offline schools.json rebuild; requires on-disk programmes + stats
 	haut        []models.OpintopolkuHaku
 	vipunen     models.VipunenConfig
@@ -121,6 +122,15 @@ func run(args []string) error {
 		return err
 	}
 
+	if options.toinenAste {
+		if err := generateToinenAsteProgrammes(options.opintopolku.ToinenAsteHaku); err != nil {
+			return err
+		}
+		if !options.statistics && !options.programmes {
+			return nil
+		}
+	}
+
 	meta, err := readMeta(metaOutputPath)
 	if err != nil {
 		return err
@@ -200,9 +210,9 @@ func parseRefreshOptions(args []string, cfg models.Config) (refreshOptions, erro
 		case "vipunen":
 			return refreshOptions{statistics: true, vipunen: cfg.Vipunen, opintopolku: cfg.Opintopolku}, nil
 		case "opintopolku":
-			return refreshOptions{programmes: true, haut: cfg.Opintopolku.Haut, vipunen: cfg.Vipunen, opintopolku: cfg.Opintopolku}, nil
+			args = []string{"--programmes"}
 		case "all":
-			return refreshOptions{statistics: true, programmes: true, haut: cfg.Opintopolku.Haut, vipunen: cfg.Vipunen, opintopolku: cfg.Opintopolku}, nil
+			args = []string{"--statistics", "--programmes"}
 		case "catalog":
 			// Offline rebuild of schools.json from on-disk programmes + current stats round.
 			return refreshOptions{catalog: true, vipunen: cfg.Vipunen, opintopolku: cfg.Opintopolku}, nil
@@ -233,11 +243,17 @@ func parseRefreshOptions(args []string, cfg models.Config) (refreshOptions, erro
 	cfg.Vipunen.TilastoVuosi = *year
 	haut := cfg.Opintopolku.Haut
 	oid := strings.TrimSpace(*yhteishakuOID)
+	toinenAste := false
 	if *programmes {
 		if oid == "" && *year != configuredYear {
 			return refreshOptions{}, fmt.Errorf("--programmes for %d requires --yhteishaku-oid because the joint-application OID is sourced manually", *year)
 		}
-		if oid != "" {
+		secondary := cfg.Opintopolku.ToinenAsteHaku
+		toinenAste = secondary != (models.OpintopolkuHaku{}) && (oid == "" || oid == secondary.OID)
+		if toinenAste && oid != "" {
+			haut = nil
+			*programmes = false
+		} else if oid != "" {
 			filtered, err := filterHautByOID(cfg.Opintopolku.Haut, oid)
 			if err != nil {
 				return refreshOptions{}, err
@@ -249,6 +265,7 @@ func parseRefreshOptions(args []string, cfg models.Config) (refreshOptions, erro
 	return refreshOptions{
 		statistics:  *statistics,
 		programmes:  *programmes,
+		toinenAste:  toinenAste,
 		haut:        haut,
 		vipunen:     cfg.Vipunen,
 		opintopolku: cfg.Opintopolku,

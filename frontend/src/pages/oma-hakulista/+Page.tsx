@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 import { HiOutlineHeart } from "react-icons/hi";
 import SchoolCard from "@/components/SchoolCard";
 import ShareButton from "@/components/ShareButton";
-import useFavorites from "@/hooks/useFavorites";
+import useFavorites, { favoriteKey } from "@/hooks/useFavorites";
 import PageContainer from "@/layout/PageContainer";
 import PageIntro from "@/layout/PageIntro";
 import { createHakulistaImageFile } from "@/pages/oma-hakulista/lib/hakulistaImage";
@@ -13,12 +13,12 @@ export default function SavedListPage() {
   const { favorites, moveFavorite } = useFavorites();
   const getShareFile = useCallback(() => createHakulistaImageFile(favorites), [favorites]);
 
-  const move = (oid: string, direction: -1 | 1) => {
+  const move = (key: string, direction: -1 | 1) => {
     if (typeof document.startViewTransition !== "function") {
-      moveFavorite(oid, direction);
+      moveFavorite(key, direction);
       return;
     }
-    document.startViewTransition(() => flushSync(() => moveFavorite(oid, direction)));
+    document.startViewTransition(() => flushSync(() => moveFavorite(key, direction)));
   };
 
   return (
@@ -31,7 +31,7 @@ export default function SavedListPage() {
               Ei vielä tallennettuja koulutuksia.
             </Text>
             <Text color="fg.muted" fontSize="sm" textAlign="center">
-              Voit tallentaa koulutuksia painamalla koulutukset- sivulla koulutuskortin{" "}
+              Voit tallentaa koulutuksia painamalla koulutuskortin{" "}
               <HiOutlineHeart style={{ display: "inline", marginBottom: 3 }} />
               -kuvaketta.
             </Text>
@@ -42,9 +42,9 @@ export default function SavedListPage() {
               {favorites.map((t, i) => (
                 <SchoolCard
                   index={i + 1}
-                  key={t.toteutusOid}
-                  onMoveDown={i < favorites.length - 1 ? () => move(t.toteutusOid, 1) : undefined}
-                  onMoveUp={i > 0 ? () => move(t.toteutusOid, -1) : undefined}
+                  key={favoriteKey(t)}
+                  onMoveDown={i < favorites.length - 1 ? () => move(favoriteKey(t), 1) : undefined}
+                  onMoveUp={i > 0 ? () => move(favoriteKey(t), -1) : undefined}
                   toteutus={t}
                 />
               ))}
@@ -57,13 +57,15 @@ export default function SavedListPage() {
           </Stack>
         )}
 
-        <Text color="fg.muted" fontSize="xs" lineHeight="tall" mt={2} textWrap="pretty">
-          Voit hakea kussakin korkeakoulujen yhteishaussa korkeintaan{" "}
-          <Text as="span" fontWeight="bold">
-            kuuteen
-          </Text>{" "}
-          eri koulutukseen.
-        </Text>
+        {!favorites.some((item) => item.toinenAsteId) && (
+          <Text color="fg.muted" fontSize="xs" lineHeight="tall" mt={2} textWrap="pretty">
+            Voit hakea kussakin korkeakoulujen yhteishaussa korkeintaan{" "}
+            <Text as="span" fontWeight="bold">
+              kuuteen
+            </Text>{" "}
+            eri koulutukseen.
+          </Text>
+        )}
       </PageContainer>
     </>
   );

@@ -644,22 +644,20 @@ test("/koulutukset: filters by sektori, koulutusaste and paginates results", asy
   const initialTotal = await parseCount();
   expect(initialTotal).toBeGreaterThan(20);
 
-  const firstCard = page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("button", { name: "Tallenna" }) })
-    .first();
-  const page1Text = (await firstCard.textContent()) ?? "";
+  // The card's textContent can change during hydration even on the first page.
+  const firstLink = page.getByRole("link", { name: "Hae opintopolussa" }).first();
+  const firstHref = await firstLink.getAttribute("href");
   await expect(async () => {
     await page.getByRole("button", { name: "Seuraava sivu" }).click();
-    await expect(firstCard).not.toHaveText(page1Text, { timeout: 1000 });
+    await expect(firstLink).not.toHaveAttribute("href", firstHref ?? "", { timeout: 1000 });
   }).toPass();
 
-  await page.getByRole("button", { name: "Sektori", exact: true }).click();
+  await openAccordion(page, "Sektori", true);
   await setFilterOption(page, "Sektori", "Yliopisto", true);
   await expect.poll(parseCount).toBeLessThan(initialTotal);
   const yoTotal = await parseCount();
 
-  await page.getByRole("button", { name: "Koulutusaste", exact: true }).click();
+  await openAccordion(page, "Koulutusaste", true);
   await setFilterOption(page, "Koulutusaste", "Ylempi", true);
   await expect.poll(parseCount).toBeLessThan(yoTotal);
 });
@@ -718,10 +716,9 @@ test("/hakijamaarat: koulutusala filter narrows results", async ({ page }) => {
 test("/hakijamaarat: sorts results by acceptance rate", async ({ page }) => {
   await page.goto("/hakijamaarat/korkeakoulut/");
   await expect(page.getByText("Hakijat").first()).toBeVisible({ timeout: 10000 });
-  await page.getByRole("combobox", { name: "Yhteishaku" }).click();
   await Promise.all([
     page.waitForResponse((r) => r.url().includes("hakijamaarat-2026-kevat.json")),
-    page.getByRole("option", { name: "Kevät, 2026", exact: true }).click(),
+    selectOption(page, "Yhteishaku", "Kevät, 2026"),
   ]);
   const cards = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Vertaile", exact: true }) });
   await expect(cards.first()).toBeVisible({ timeout: 10000 });
@@ -1467,58 +1464,28 @@ test("/ennakointi: shows ranked vaje list, paginates, searches, sorts and filter
   await expect(page.getByText("Sosiaalitieteet", { exact: true })).toBeVisible();
 });
 
-test("/tyollistyminen: shows study field employment, salaries, and occupation search, pagination and filters", async ({
-  page,
-}) => {
+test("/tyollistyminen: shows degree cards with sidebar filters, sort, search and pagination", async ({ page }) => {
   await page.goto("/tyollistyminen/");
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Työllistyminen ja palkat" })).toBeVisible();
-  await expect(page.getByRole("tab", { name: "Koulutusalat" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByText("Lääketieteen lisensiaatti", { exact: true })).toBeVisible();
 
-  const tekniikkaTrigger = page.getByRole("button", { name: /Tekniikan alat/ });
-  const tekniikkaItem = page.getByRole("listitem").filter({ has: tekniikkaTrigger });
-  await expect(async () => {
-    if (!(await tekniikkaItem.getByText("Työllistyminen 3 v valmistumisesta").isVisible())) {
-      await tekniikkaTrigger.click();
-    }
-    await expect(tekniikkaItem.getByText("Työllistyminen 3 v valmistumisesta")).toBeVisible({ timeout: 1000 });
-  }).toPass();
-  await expect(tekniikkaItem.getByText("Alan ammatit ja mediaanipalkat")).toBeVisible();
-  await expect(tekniikkaItem.getByText("5 584 €/kk", { exact: true })).toBeVisible();
-
-  const search = page.getByRole("textbox", { name: "Haku" });
-  await fillSearchUntil(search, "ylilääkäri", async () => {
-    await expect(page.getByRole("meter", { name: "Ylilääkärit: 10 795 €/kk" })).toBeVisible({ timeout: 1500 });
+  await openAccordion(page, "Tutkintotaso", true);
+  await setFilterOption(page, "Tutkintotaso", "AMK", true);
+  const search = page.getByRole("textbox", { name: "Hae tutkintoa" });
+  await fillSearchUntil(search, "sairaanhoitaja", async () => {
+    await expect(page.getByText("Sairaanhoitaja", { exact: true })).toBeVisible({ timeout: 1500 });
   });
-  await expect(page.getByRole("heading", { level: 2, name: "Ammatit ja palkat" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Tekniikan alat/ })).toHaveCount(0);
-
   await fillSearchUntil(search, "", async () => {
-    await expect(page.getByRole("button", { name: /Tekniikan alat/ })).toBeVisible({ timeout: 1500 });
+    await expect(page.getByRole("button", { name: "Seuraava sivu" })).toBeEnabled({ timeout: 1500 });
   });
-
-  await page.getByRole("tab", { name: "Ammatit" }).click();
-  await expect(page.getByRole("tab", { name: "Ammatit" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("heading", { level: 2, name: "Ammatit ja palkat" })).toBeVisible();
-  await expect(page.getByText("Toimitusjohtajat ja pääjohtajat", { exact: true })).toBeVisible();
 
   await expect(async () => {
     await page.getByRole("button", { name: "Seuraava sivu" }).click();
-    await expect(page.getByText("Muut hallintojohtajat ja kaupalliset johtajat", { exact: true })).toBeVisible({
-      timeout: 1000,
-    });
+    await expect(page.getByText("Insinööri, energiatekniikka", { exact: true })).toBeVisible({ timeout: 1000 });
   }).toPass();
 
-  const ammatitSearch = page.getByRole("textbox", { name: "Haku" });
-  await fillSearchUntil(ammatitSearch, "sairaanhoitaja", async () => {
-    await expect(page.getByText("Sairaanhoitajat", { exact: true })).toBeVisible({ timeout: 1500 });
-  });
-  await fillSearchUntil(ammatitSearch, "", async () => {
-    await expect(page.getByText("Toimitusjohtajat ja pääjohtajat", { exact: true })).toBeVisible({ timeout: 1500 });
-  });
-
-  await selectOption(page, "Ammattiryhmä", "Muut työntekijät");
   await selectOption(page, "Järjestys", "Matalin palkka");
-  await expect(page.getByText("Maanviljelyn avustavat työntekijät", { exact: true })).toBeVisible();
+  await expect(page.getByText("Tanssinopettaja", { exact: true })).toBeVisible();
 });
 
 test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page }) => {
@@ -1526,9 +1493,7 @@ test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page 
   await expect(page.getByRole("heading", { exact: true, level: 1, name: "Yhteishaku 2027" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveText([
     "Toisen asteen yhteishaku",
-    "Korkeakoulujen kevään 1. yhteishaku",
-    "Korkeakoulujen kevään 2. yhteishaku",
-    "Korkeakoulujen syksyn yhteishaku",
+    "Korkeakoulujen yhteishaut",
   ]);
   await expect(page.getByRole("link", { name: "Opintopolku.fi" })).toHaveAttribute(
     "href",
@@ -1540,28 +1505,101 @@ test("yhteishaku 2027 lists the application schedules with CTAs", async ({ page 
   await expect(page.getByText("16.3.2027 klo 15.00")).toBeVisible();
   await expect(page.getByText("17.6.2027")).toBeVisible();
   await expect(page.getByText("13.8.2027")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Näytä koulutukset" })).toHaveAttribute(
+    "href",
+    "/koulutukset/toinen-aste/",
+  );
   await expect(page.getByRole("link", { name: /Katso lukioiden keskiarvorajat/ })).toHaveAttribute("href", "/lukiot/");
 
-  await openAccordion(page, "Korkeakoulujen kevään 2. yhteishaku");
-  // collapsed panels stay in the DOM, so only match the visible (open) ones
-  const kevat2 = page.locator("dd:visible");
+  await openAccordion(page, "Korkeakoulujen yhteishaut");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText([
+    "Korkeakoulujen kevään 1. yhteishaku",
+    "Korkeakoulujen kevään 2. yhteishaku",
+    "Korkeakoulujen syksyn yhteishaku",
+  ]);
+  const kevat1 = page.getByRole("region", { name: "Korkeakoulujen kevään 1. yhteishaku" });
+  await expect(kevat1.getByText("7.1.2027 klo 8.00")).toBeVisible();
+  await expect(kevat1.getByRole("link")).toHaveCount(0);
+  const kevat2 = page.getByRole("region", { name: "Korkeakoulujen kevään 2. yhteishaku" });
   await expect(kevat2.getByText("9.3.2027 klo 8.00")).toBeVisible();
   await expect(kevat2.getByText("23.3.2027 klo 15.00")).toBeVisible();
   await expect(kevat2.getByText("3.8.2027 klo 15.00")).toBeVisible();
+  await expect(page.getByText("30.8.2027 klo 8.00")).toBeVisible();
 
-  await page.getByRole("link", { name: /Laske todistusvalintapisteesi/ }).click();
+  await expect(kevat2.getByRole("link")).toHaveCount(0);
+  const links = page.getByRole("region", { name: "Korkeakoulujen yhteishaut", exact: true }).getByRole("link");
+  await expect(links).toHaveText(["Laske todistusvalintapisteesi", "Näytä koulutukset"]);
+  await expect(links.last()).toHaveAttribute("href", "/koulutukset/");
+  await links.first().click();
   await expect(page).toHaveURL("/todistusvalintalaskuri/");
 });
 
 test("yhteishaku 2027 accordions toggle independently", async ({ page }) => {
   await page.goto("/yhteishaku-2027/");
-  const first = await openAccordion(page, "Korkeakoulujen kevään 1. yhteishaku");
-  await expect(page.getByText("7.1.2027 klo 8.00")).toBeVisible();
-  const syksy = await openAccordion(page, "Korkeakoulujen syksyn yhteishaku");
+  const toinenAste = await openAccordion(page, "Toisen asteen yhteishaku");
+  const korkeakoulut = await openAccordion(page, "Korkeakoulujen yhteishaut");
+  await expect(toinenAste).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByText("30.8.2027 klo 8.00")).toBeVisible();
-  await expect(first).toHaveAttribute("aria-expanded", "true");
 
-  await syksy.click();
-  await expect(syksy).toHaveAttribute("aria-expanded", "false");
-  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await korkeakoulut.click();
+  await expect(korkeakoulut).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  await expect(toinenAste).toHaveAttribute("aria-expanded", "true");
+});
+
+test("/koulutukset/toinen-aste: lists Lukion normaalilinja first and filters general tracks", async ({ page }) => {
+  await page.goto("/koulutukset/toinen-aste/");
+  await openAccordion(page, "Linja tai tutkinto");
+  const options = page.getByRole("listbox", { name: "Linja tai tutkinto" }).getByRole("option");
+  await expect(options.first()).toHaveAccessibleName("Lukion normaalilinja");
+  await expect(page.getByRole("option", { name: "Lukion yleislinja" })).toHaveCount(0);
+  await options.first().click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Lukion yleislinja" })).toHaveCount(10);
+});
+
+test("/koulutukset/toinen-aste: filters lukiot and vocational programmes", async ({ page }) => {
+  await page.goto("/koulutukset/toinen-aste/");
+  await expect(page.getByRole("heading", { name: "Toisen asteen koulutukset" })).toBeVisible();
+  const search = page.getByPlaceholder("Etsi koulutuksia");
+  await fillSearchUntil(search, "urheilulinja", async () => {
+    await expect(page.getByText(/urheilulinja/i).first()).toBeVisible({ timeout: 1500 });
+  });
+  await openAccordion(page, "Koulutustyyppi");
+  await setFilterOption(page, "Koulutustyyppi", "Ammatillinen perustutkinto", true);
+  await expect(page.getByText("Ei tuloksia valituilla hakuehdoilla.")).toBeVisible();
+  await search.fill("Ajoneuvoalan perustutkinto");
+  await expect(page.getByRole("link", { name: "Hae opintopolussa" }).first()).toHaveAttribute(
+    "href",
+    /^https:\/\/opintopolku\.fi\/konfo\/fi\/toteutus\/1\.2\./,
+  );
+  await expect(page.getByRole("link", { name: "Katso alan pisterajat" })).toHaveCount(0);
+});
+
+test("/koulutukset/toinen-aste: saves and reorders lines from one school on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/koulutukset/toinen-aste/");
+  const search = page.getByPlaceholder("Etsi koulutuksia");
+  await fillSearchUntil(search, "Kouvolan Yhteislyseo", async () => {
+    await expect(page.getByText("Kouvolan Yhteislyseo").first()).toBeVisible({ timeout: 1500 });
+  });
+  const cards = page.getByRole("listitem").filter({ hasText: "Kouvolan Yhteislyseo" });
+  await expect(cards.getByText("Lukion Studies in English -linja", { exact: true })).toBeVisible();
+  await expect(cards.getByText("Kouvola", { exact: true })).toHaveCount(0);
+  const general = cards.filter({ hasText: "Lukion yleislinja" });
+  const sport = cards.filter({ hasText: "urheilulinja" });
+  await expect(general.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute(
+    "href",
+    "/lukiot/",
+  );
+  await general.getByRole("button", { name: "Tallenna" }).click();
+  await sport.getByRole("button", { name: "Tallenna" }).click();
+  await page.goto("/oma-hakulista/");
+  await expect(cards).toHaveCount(2);
+  await sport.getByRole("button", { name: "Siirrä ylöspäin" }).click();
+  await expect(cards.first()).toContainText("urheilulinja");
+  await page.reload();
+  await expect(cards.first()).toContainText("urheilulinja");
+  await expect(sport.getByRole("link", { name: "Katso lukioiden keskiarvorajat" })).toHaveAttribute("href", "/lukiot/");
+  await expect(cards).toHaveCount(2);
+  expect(await page.evaluate<number>("document.documentElement.scrollWidth")).toBeLessThanOrEqual(375);
 });

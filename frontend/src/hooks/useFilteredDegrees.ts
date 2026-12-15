@@ -2,12 +2,16 @@ import Fuse from "fuse.js";
 import { useMemo } from "react";
 import type { ToteutusEntry } from "@/types.gen";
 
-type ToteutusWithSektori = ToteutusEntry & { sektori: string; tutkintotaso: string };
+type ToteutusWithSektori = ToteutusEntry & { sektori: string; tutkintotaso: string; linjaTaiTutkinto?: string };
 
 const FUSE_OPTIONS = {
   keys: [
     { name: "toteutusNimi.fi", weight: 2 },
     { name: "toteutusNimi.en", weight: 2 },
+    "toteutusNimi.sv",
+    "linjaTaiTutkinto",
+    "toimipaikka",
+    "oppilaitosNimi.sv",
     "oppilaitosNimi.fi",
     "oppilaitosNimi.en",
     "toteutusOid",
@@ -24,7 +28,7 @@ function filterDegrees(
   selectedKunnat: Set<string>,
   selectedSchools: Set<string>,
   selectedTasot: Set<string>,
-  selectedKoulutusalat: Set<string>,
+  selectedFields: Set<string>,
 ) {
   return (data ?? []).filter(
     (t) =>
@@ -32,7 +36,10 @@ function filterDegrees(
       (!selectedKunnat.size || t.kunnat.some((k) => selectedKunnat.has(k))) &&
       (!selectedSchools.size || selectedSchools.has(t.oppilaitosNimi.fi ?? "")) &&
       (!selectedTasot.size || selectedTasot.has(t.tutkintotaso)) &&
-      (!selectedKoulutusalat.size || t.koulutusalat?.some((a) => selectedKoulutusalat.has(a))),
+      (!selectedFields.size ||
+        (t.linjaTaiTutkinto
+          ? selectedFields.has(t.linjaTaiTutkinto)
+          : t.koulutusalat?.some((a) => selectedFields.has(a)))),
   );
 }
 
@@ -43,11 +50,11 @@ export default function useFilteredDegrees(
   selectedKunnat: Set<string>,
   selectedSchools: Set<string>,
   selectedTasot: Set<string>,
-  selectedKoulutusalat: Set<string>,
+  selectedFields: Set<string>,
 ) {
   const byFilters = useMemo(
-    () => filterDegrees(data, selectedSektorit, selectedKunnat, selectedSchools, selectedTasot, selectedKoulutusalat),
-    [data, selectedSektorit, selectedKunnat, selectedSchools, selectedTasot, selectedKoulutusalat],
+    () => filterDegrees(data, selectedSektorit, selectedKunnat, selectedSchools, selectedTasot, selectedFields),
+    [data, selectedSektorit, selectedKunnat, selectedSchools, selectedTasot, selectedFields],
   );
   const fuse = useMemo(() => new Fuse(byFilters, FUSE_OPTIONS), [byFilters]);
   const normalizedSearch = searchTerm.trim();

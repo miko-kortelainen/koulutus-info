@@ -1,13 +1,13 @@
 import { Badge, Card, HStack, IconButton, Link, Separator, Stack, Text, VStack } from "@chakra-ui/react";
 import { HiChevronDown, HiChevronUp, HiHeart, HiLocationMarker, HiOutlineHeart } from "react-icons/hi";
-import useFavorites from "@/hooks/useFavorites";
-import { localizedText } from "@/lib/localizedText";
+import useFavorites, { favoriteKey } from "@/hooks/useFavorites";
+import { localizedText, programmeTitle } from "@/lib/localizedText";
 import { slugify } from "@/lib/slug";
 import { COLORS } from "@/theme";
 import type { ToteutusEntry } from "@/types.gen";
 
 interface SchoolCardProps {
-  toteutus: ToteutusEntry;
+  toteutus: ToteutusEntry & { sektori?: string };
   index?: number;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
@@ -16,10 +16,10 @@ interface SchoolCardProps {
 
 export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSaved }: SchoolCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
-  const favorited = isFavorite(toteutus.toteutusOid);
+  const favorited = isFavorite(favoriteKey(toteutus));
   const toteutusURL = `https://opintopolku.fi/konfo/fi/toteutus/${toteutus.toteutusOid}`;
   const schoolName = localizedText(toteutus.oppilaitosNimi);
-  const degreeName = localizedText(toteutus.toteutusNimi);
+  const degreeName = programmeTitle(toteutus);
 
   const schoolBadge = (
     <Badge
@@ -28,20 +28,27 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
       color="brand.fg"
       fontWeight="semibold"
       letterSpacing="wide"
+      maxW="full"
       mb={2}
       size={{ base: "sm", md: "lg" }}
+      whiteSpace="normal"
       width="fit"
     >
-      <a href={`/koulut/${slugify(schoolName)}/`}>
-        <HiLocationMarker aria-hidden="true" /> {schoolName}
-      </a>
+      {toteutus.toinenAsteId ? (
+        <span>
+          <HiLocationMarker aria-hidden="true" /> {schoolName}
+        </span>
+      ) : (
+        <a href={`/koulut/${slugify(schoolName)}/`}>
+          <HiLocationMarker aria-hidden="true" /> {schoolName}
+        </a>
+      )}
     </Badge>
   );
 
-  // koulutusalat is absent on favorites saved before the field existed
-  const pisterajatURL = toteutus.koulutusalat?.length
-    ? `/pisterajat/${slugify(toteutus.koulutusalat[0])}/`
-    : null;
+  const isLukio = toteutus.sektori === "lk";
+  const ala = toteutus.koulutusalat?.[0];
+  const cutoffUrl = isLukio ? "/lukiot/" : ala ? `/pisterajat/${slugify(ala)}/` : null;
 
   const footer = (
     <HStack alignItems="center" justify="space-between">
@@ -60,16 +67,16 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
             Hae opintopolussa
           </Link>
         ) : null}
-        {pisterajatURL ? (
+        {cutoffUrl ? (
           <Link
             fontSize="sm"
-            href={pisterajatURL}
+            href={cutoffUrl}
             letterSpacing="wide"
             textDecoration="underline"
             textDecorationColor="fg.accent"
             textDecorationStyle="dotted"
           >
-            Katso alan pisterajat
+            {isLukio ? "Katso lukioiden keskiarvorajat" : "Katso alan pisterajat"}
           </Link>
         ) : null}
       </VStack>
@@ -96,7 +103,11 @@ export default function SchoolCard({ toteutus, index, onMoveUp, onMoveDown, onSa
       as="li"
       borderColor={favorited ? "fg.accent" : undefined}
       size="md"
-      style={index !== undefined ? { viewTransitionName: `oma-hakulista-${toteutus.toteutusOid}` } : undefined}
+      style={
+        index !== undefined
+          ? { viewTransitionName: `oma-hakulista-${favoriteKey(toteutus).replaceAll(".", "-")}` }
+          : undefined
+      }
     >
       <Card.Header>
         <HStack justify="space-between">
