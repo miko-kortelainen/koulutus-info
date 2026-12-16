@@ -26,6 +26,12 @@ export const quickLinkSections = [
         icon: HiOutlineSparkles,
       },
       {
+        href: "/yhteishakulaskuri/",
+        label: "yhteishakulaskuri",
+        description: "Laske keskiarvosi lukioon ja pisteesi ammattikouluun",
+        icon: HiOutlineCalculator,
+      },
+      {
         href: "/hakijamaarat/toinen-aste/",
         label: "hakijamäärät",
         description: "Katso toisen asteen yhteishaun hakijamääriä",

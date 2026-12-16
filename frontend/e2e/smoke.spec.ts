@@ -146,25 +146,29 @@ test("homepage quick links point to their pages", async ({ page }) => {
     "/yhteishaku-2027/",
   );
 
-  await expect(page.getByRole("tabpanel").getByRole("link", { name: /^keskiarvorajat(\s|$)/ })).toHaveAttribute(
-    "href",
-    "/lukiot/",
-  );
-  await expect(page.getByRole("tabpanel").getByRole("link", { name: /^yo-kokeiden pisterajat(\s|$)/ })).toHaveAttribute(
-    "href",
-    "/yo-pisterajat/",
-  );
+  for (const [label, url] of [
+    ["Selaa toisen asteen koulutuksia", "/koulutukset/toinen-aste/"],
+    ["Lukioiden keskiarvorajat", "/lukiot/"],
+    ["Yhteishakulaskuri", "/yhteishakulaskuri/"],
+    ["Avaa oma hakulista", "/oma-hakulista/"],
+  ] as const) {
+    await expect(page.getByRole("tabpanel").getByRole("link", { exact: true, name: label })).toHaveAttribute(
+      "href",
+      url,
+    );
+  }
 
   await selectTab(page, "Korkeakoulutus");
   for (const [label, url] of [
-    ["hakijamäärät", "/hakijamaarat/korkeakoulut/"],
-    ["koulutukset", "/koulutukset/"],
-    ["todistusvalintalaskuri", "/todistusvalintalaskuri/"],
-    ["koulut", "/koulut/"],
+    ["Selaa korkeakoulujen koulutuksia", "/koulutukset/"],
+    ["Korkeakoulujen pisterajat", "/pisterajat/"],
+    ["Todistusvalintalaskuri", "/todistusvalintalaskuri/"],
+    ["Avaa oma hakulista", "/oma-hakulista/"],
   ] as const) {
-    await expect(
-      page.getByRole("tabpanel").getByRole("link", { name: new RegExp(`^${label}(\\s|$)`) }),
-    ).toHaveAttribute("href", url);
+    await expect(page.getByRole("tabpanel").getByRole("link", { exact: true, name: label })).toHaveAttribute(
+      "href",
+      url,
+    );
   }
 });
 
@@ -1553,7 +1557,12 @@ test("/koulutukset/toinen-aste: lists Lukion normaalilinja first and filters gen
   const options = page.getByRole("listbox", { name: "Linja tai tutkinto" }).getByRole("option");
   await expect(options.first()).toHaveAccessibleName("Lukion normaalilinja");
   await expect(page.getByRole("option", { name: "Lukion yleislinja" })).toHaveCount(0);
-  await options.first().click();
+  await expect(async () => {
+    if ((await options.first().getAttribute("aria-selected")) !== "true") {
+      await options.first().click();
+    }
+    await expect(options.first()).toHaveAttribute("aria-selected", "true", { timeout: 1000 });
+  }).toPass();
   await expect(page.getByRole("listitem").filter({ hasText: "Lukion yleislinja" })).toHaveCount(10);
 });
 

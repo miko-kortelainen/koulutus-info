@@ -48,6 +48,7 @@ const schoolsLastmod = latestModifiedDate([
 
 const hubPaths = new Set([
   "/todistusvalintalaskuri/",
+  "/yhteishakulaskuri/",
   "/pisterajat/",
   "/lukiot/",
   "/yo-pisterajat/",
@@ -115,6 +116,7 @@ const paths = [
   "/koulutukset/toinen-aste/",
   "/polkuopinnot/",
   "/todistusvalintalaskuri/",
+  "/yhteishakulaskuri/",
   "/pisterajat/",
   ...cutoffAlaNames().map((name) => `/pisterajat/${slugify(name)}/`),
   "/lukiot/",

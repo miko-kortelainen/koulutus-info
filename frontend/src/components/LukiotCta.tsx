@@ -1,11 +1,11 @@
 import { Button } from "@chakra-ui/react";
 import { HiOutlineAcademicCap, HiOutlineArrowRight } from "react-icons/hi";
 
-export default function LukiotCta() {
+export default function LukiotCta({ fullWidth = false }: { fullWidth?: boolean }) {
   return (
     <Button
       _active={{ transform: "scale(0.96)" }}
-      alignSelf={{ md: "flex-start" }}
+      alignSelf={fullWidth ? undefined : { md: "flex-start" }}
       asChild
       layerStyle="primaryCta"
       size={{ base: "xs", md: "sm" }}
@@ -13,7 +13,7 @@ export default function LukiotCta() {
       transitionProperty="transform, background-color, color"
       transitionTimingFunction="ease-out"
       variant="solid"
-      width={{ base: "full", md: "auto" }}
+      width={fullWidth ? "full" : { base: "full", md: "auto" }}
     >
       <a href="/lukiot/">
         <HiOutlineAcademicCap aria-hidden="true" />
